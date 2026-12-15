@@ -1,0 +1,544 @@
+'use client';
+
+import { useState, useCallback, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
+import { limits } from '@/config';
+import { FileDropZone } from '@/components/tools/FileDropZone';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Badge } from '@/components/ui/Badge';
+import { Progress } from '@/components/ui/Progress';
+import { Download, X, CheckCircle, AlertCircle, Loader2, FileImage, Trash2, Settings, ChevronRight, Archive } from 'lucide-react';
+import { ImageFile } from '@/types';
+import { processImage, formatFileSize, formatDimension, generateFileName, revokeObjectURLs } from '@/lib/image/utils';
+import JSZip from 'jszip';
+import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+
+interface ConversionResult {
+  id: string;
+  originalName: string;
+  originalSize: number;
+  originalWidth: number;
+  originalHeight: number;
+  processedSize: number;
+  processedWidth: number;
+  processedHeight: number;
+  format: string;
+  reduction: number;
+  blob: Blob;
+  url: string;
+  error?: string;
+}
+
+interface ImageToWebpTranslations {
+  title: string;
+  subtitle: string;
+  features: string[];
+  useCases: string[];
+  faq: Array<{ question: string; answer: string }>;
+}
+
+export default function ImageToWebpPage() {
+  const t = useTranslations('imageToWebp');
+  const common = useTranslations('common');
+  const [files, setFiles] = useState<ImageFile[]>([]);
+  const [results, setResults] = useState<ConversionResult[]>([]);
+  const [quality, setQuality] = useState(85);
+  const [lossless, setLossless] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [currentFileIndex, setCurrentFileIndex] = useState(0);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [previewMode, setPreviewMode] = useState<'grid' | 'list'>('grid');
+
+  const imageToWebpT = t as unknown as ImageToWebpTranslations;
+
+  const handleFilesChange = useCallback((newFiles: ImageFile[]) => {
+    setFiles(newFiles);
+  }, []);
+
+  const handleFileSelect = useCallback((file: ImageFile) => {
+    setFiles(prev => prev.map(f => f.id === file.id ? { ...f, selected: !f.selected } : f));
+  }, []);
+
+  const handleFileRemove = useCallback((id: string) => {
+    setFiles(prev => prev.filter(f => f.id !== id));
+    setResults(prev => prev.filter(r => r.id !== id));
+  }, []);
+
+  const handleClearAll = useCallback(() => {
+    files.forEach(f => URL.revokeObjectURL(f.preview));
+    results.forEach(r => URL.revokeObjectURL(r.url));
+    setFiles([]);
+    setResults([]);
+    setErrors([]);
+  }, [files, results]);
+
+  const handleSelectAll = useCallback(() => {
+    setFiles(prev => prev.map(f => ({ ...f, selected: true })));
+  }, []);
+
+  const handleDeselectAll = useCallback(() => {
+    setFiles(prev => prev.map(f => ({ ...f, selected: false })));
+  }, []);
+
+  const processFiles = useCallback(async () => {
+    const selectedFiles = files.filter(f => f.selected && !f.error);
+    if (selectedFiles.length === 0) {
+      setErrors([common('errors.noFiles')]);
+      return;
+    }
+
+    setIsProcessing(true);
+    setProgress(0);
+    setCurrentFileIndex(0);
+    setErrors([]);
+
+    const newResults: ConversionResult[] = [];
+
+    for (let i = 0; i < selectedFiles.length; i++) {
+      const file = selectedFiles[i];
+      setCurrentFileIndex(i);
+      setProgress(Math.round((i / selectedFiles.length) * 100));
+
+      try {
+        const result = await processImage(file.file, {
+          format: 'webp',
+          quality: lossless ? 1 : quality / 100,
+          maintainAspectRatio: true,
+          operations: { resize: false, compress: true, convert: true, rename: false },
+        });
+        newResults.push({ ...result, format: 'webp' });
+        setFiles(prev => prev.map(f => f.id === file.id ? { ...f, processed: { blob: result.blob, url: result.url, size: result.processedSize, width: result.processedWidth, height: result.processedHeight, format: result.format } } : f));
+      } catch (error) {
+        const errorMsg = error instanceof Error ? error.message : 'Conversion failed';
+        newResults.push({
+          id: crypto.randomUUID(),
+          originalName: file.name,
+          originalSize: file.size,
+          originalWidth: 0,
+          originalHeight: 0,
+          processedSize: 0,
+          processedWidth: 0,
+          processedHeight: 0,
+          format: 'webp',
+          reduction: 0,
+          blob: new Blob(),
+          url: '',
+          error: errorMsg,
+        });
+        setErrors(prev => [...prev, `${file.name}: ${errorMsg}`]);
+      }
+    }
+
+    setResults(newResults);
+    setProgress(100);
+    setIsProcessing(false);
+  }, [files, quality, lossless]);
+
+  const handleCancel = useCallback(() => {
+    setIsProcessing(false);
+  }, []);
+
+  const handleDownloadAll = useCallback(async () => {
+    const validResults = results.filter(r => r.blob && r.blob.size > 0 && !r.error);
+    if (validResults.length === 0) return;
+
+    if (validResults.length === 1) {
+      const result = validResults[0];
+      const url = URL.createObjectURL(result.blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = generateFileName(result.originalName, 'webp', '{name}');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      const zip = new JSZip();
+      validResults.forEach((result, index) => {
+        const name = generateFileName(result.originalName, 'webp', '{name}', index + 1);
+        zip.file(name, result.blob);
+      });
+      const content = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toolora-webp-${new Date().toISOString().split('T')[0]}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  }, [results]);
+
+  const handleDownloadSingle = useCallback((result: ConversionResult) => {
+    if (!result.blob || result.blob.size === 0) return;
+    const url = URL.createObjectURL(result.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = generateFileName(result.originalName, 'webp', '{name}');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, []);
+
+  const totalOriginalSize = results.reduce((sum, r) => sum + r.originalSize, 0);
+  const totalProcessedSize = results.reduce((sum, r) => sum + r.processedSize, 0);
+  const totalReduction = totalOriginalSize > 0 ? ((totalOriginalSize - totalProcessedSize) / totalOriginalSize) * 100 : 0;
+  const avgReduction = results.length > 0 ? results.reduce((sum, r) => sum + r.reduction, 0) / results.length : 0;
+  const selectedCount = files.filter(f => f.selected).length;
+
+  const metrics: MetricItem[] = useMemo(() => [
+    { label: common('filesProcessed') || 'Converted', value: results.filter(r => !r.error).length, icon: <CheckCircle className="h-5 w-5 text-green-500" /> },
+    { label: common('totalReduction') || 'Space Saved', value: formatFileSize(totalOriginalSize - totalProcessedSize), icon: <FileImage className="h-5 w-5 text-indigo-500" /> },
+    { label: common('averageReduction') || 'Avg Reduction', value: `${Math.round(avgReduction)}%`, icon: <Settings className="h-5 w-5 text-green-500" /> },
+    { label: common('error') || 'Errors', value: results.filter(r => r.error).length, icon: <AlertCircle className="h-5 w-5 text-red-500" /> },
+  ], [results, totalOriginalSize, totalProcessedSize, avgReduction]);
+
+  const renderResultCard = (result: ConversionResult, index: number) => (
+    <div key={result.id} className={`border rounded-xl overflow-hidden transition-all hover:shadow-lg ${
+      result.error ? 'border-red-200 bg-red-50' : 'border-gray-200 bg-white'
+    }`}>
+      <div className="aspect-square relative bg-gray-100 flex items-center justify-center">
+        {result.blob && result.blob.size > 0 ? (
+          <img
+            src={result.url}
+            alt={`${result.originalName} converted`}
+            className="max-w-full max-h-full object-contain"
+          />
+        ) : (
+          <div className="text-gray-400">
+            <FileImage className="h-12 w-12" />
+          </div>
+        )}
+        {result.error && (
+          <div className="absolute inset-0 bg-red-500/10 flex items-center justify-center">
+            <AlertCircle className="h-8 w-8 text-red-500" />
+          </div>
+        )}
+      </div>
+      <div className="p-4 space-y-3">
+        <p className="text-sm font-medium text-gray-900 truncate" title={result.originalName}>{result.originalName}</p>
+        <div className="flex items-center justify-between text-xs text-gray-500">
+          <span>{formatDimension(result.originalWidth, result.originalHeight)}</span>
+          <span>{formatFileSize(result.originalSize)}</span>
+        </div>
+        {!result.error && (
+          <div className="flex items-center justify-between text-xs text-green-600 border-t border-gray-100 pt-3">
+            <span>{formatDimension(result.processedWidth, result.processedHeight)}</span>
+            <span>{formatFileSize(result.processedSize)}</span>
+            <Badge variant="success" size="sm">{result.reduction}%</Badge>
+          </div>
+        )}
+        {result.error && (
+          <Badge variant="danger" size="sm" className="w-full justify-center">{common('error')}</Badge>
+        )}
+        {!result.error && (
+          <Button variant="outline" size="sm" className="w-full" onClick={() => handleDownloadSingle(result)}>
+            <Download className="h-3 w-3 mr-1" />
+            {common('download')}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+
+  const renderResultRow = (result: ConversionResult, index: number) => (
+    <tr key={result.id} className={`border-b border-gray-100 hover:bg-gray-50 ${result.error ? 'bg-red-50' : ''}`}>
+      <td className="py-3 pr-4">
+        <div className="flex items-center gap-3">
+          <FileImage className="h-10 w-10 text-indigo-600" />
+          <div>
+            <p className="font-medium text-gray-900 truncate max-w-xs">{result.originalName}</p>
+            <p className="text-xs text-gray-500">{formatDimension(result.originalWidth, result.originalHeight)} · {formatFileSize(result.originalSize)}</p>
+          </div>
+        </div>
+      </td>
+      <td className="py-3 pr-4 text-sm text-gray-600">
+        {result.error ? '—' : `${formatDimension(result.processedWidth, result.processedHeight)} · ${formatFileSize(result.processedSize)}`}
+      </td>
+      <td className="py-3 pr-4 text-sm">
+        {result.error ? '—' : <Badge variant="success" size="sm">{result.reduction}%</Badge>}
+      </td>
+      <td className="py-3 pr-4">
+        {result.error ? (
+          <Badge variant="danger" size="sm">{common('error')}</Badge>
+        ) : (
+          <Badge variant="success" size="sm" dot>{common('complete')}</Badge>
+        )}
+      </td>
+      <td className="py-3">
+        {!result.error && (
+          <Button variant="ghost" size="sm" onClick={() => handleDownloadSingle(result)}>
+            <Download className="h-4 w-4" />
+          </Button>
+        )}
+      </td>
+    </tr>
+  );
+
+  const breadcrumbs = [
+    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
+    { label: 'Image Tools', href: `/${t('locale') || 'en'}/tools/image` },
+    { label: imageToWebpT.title, current: true },
+  ];
+
+  return (
+    <WorkspaceLayout
+      title={imageToWebpT.title}
+      subtitle={imageToWebpT.subtitle}
+      breadcrumbs={breadcrumbs}
+      showPrivacyNotice={true}
+      sidebar={
+        <>
+          <WorkspaceSidebar title="Conversion Settings" description="Configure WebP output options">
+            <div className="space-y-5">
+              <div>
+                <label className="block text-sm text-gray-700 mb-2 flex items-center justify-between">
+                  <span>Quality</span>
+                  <span className="font-mono text-indigo-600">{lossless ? 'Lossless' : `${quality}%`}</span>
+                </label>
+                <input
+                  type="range"
+                  min="10"
+                  max="100"
+                  value={quality}
+                  onChange={e => setQuality(parseInt(e.target.value, 10))}
+                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  disabled={isProcessing || lossless}
+                  aria-label="WebP quality"
+                />
+              </div>
+
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={lossless}
+                  onChange={e => setLossless(e.target.checked)}
+                  className="h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
+                  disabled={isProcessing}
+                />
+                <span className="text-sm text-gray-700">Lossless compression (larger files, perfect quality)</span>
+              </label>
+            </div>
+          </WorkspaceSidebar>
+
+          <WorkspaceSidebar title="Quick Actions" description="">
+            <div className="space-y-2">
+              <Button variant="outline" className="w-full justify-start" onClick={handleSelectAll} disabled={selectedCount === files.length || isProcessing || files.length === 0}>
+                <CheckCircle className="h-4 w-4 mr-2" />
+                {common('selectAll')}
+              </Button>
+              <Button variant="outline" className="w-full justify-start" onClick={handleDeselectAll} disabled={selectedCount === 0 || isProcessing}>
+                <X className="h-4 w-4 mr-2" />
+                {common('deselectAll')}
+              </Button>
+              <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700" onClick={handleClearAll} disabled={files.length === 0 || isProcessing}>
+                <Trash2 className="h-4 w-4 mr-2" />
+                {common('clearAll')}
+              </Button>
+            </div>
+          </WorkspaceSidebar>
+        </>
+      }
+    >
+      <WorkspacePreview
+        title="Results"
+        metrics={metrics}
+        viewMode={previewMode}
+        onViewModeChange={setPreviewMode}
+        toolbar={
+          <div className="flex items-center gap-2">
+            <Button
+              variant={previewMode === 'grid' ? 'primary' : 'ghost'}
+              size="sm"
+              className="p-1.5"
+              onClick={() => setPreviewMode('grid')}
+              aria-label="Grid view"
+              aria-pressed={previewMode === 'grid'}
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </Button>
+            <Button
+              variant={previewMode === 'list' ? 'primary' : 'ghost'}
+              size="sm"
+              className="p-1.5"
+              onClick={() => setPreviewMode('list')}
+              aria-label="List view"
+              aria-pressed={previewMode === 'list'}
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </Button>
+          </div>
+        }
+        emptyState={
+          <>
+            <FileImage className="mx-auto h-12 w-12 text-gray-300 mb-4" />
+            <p>Upload images to convert to WebP</p>
+          </>
+        }
+      >
+        <FileDropZone
+          files={files}
+          onFilesChange={handleFilesChange}
+          onFileSelect={handleFileSelect}
+          onFileRemove={handleFileRemove}
+          onClearAll={handleClearAll}
+          onSelectAll={handleSelectAll}
+          onDeselectAll={handleDeselectAll}
+          disabled={isProcessing}
+        />
+
+        <ProcessingProgress
+          isProcessing={isProcessing}
+          progress={progress}
+          label="Converting to WebP..."
+          currentFile={isProcessing ? files[currentFileIndex]?.name : undefined}
+          processedCount={currentFileIndex}
+          totalCount={selectedCount}
+          onCancel={handleCancel}
+        />
+
+        {!isProcessing && results.length > 0 && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-2xl font-bold text-gray-900">{results.filter(r => !r.error).length}</p>
+                <p className="text-xs text-gray-500">{common('complete')}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-2xl font-bold text-gray-900">{formatFileSize(totalOriginalSize - totalProcessedSize)}</p>
+                <p className="text-xs text-gray-500">{common('totalReduction')}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-2xl font-bold text-gray-900">{Math.round(avgReduction)}%</p>
+                <p className="text-xs text-gray-500">{common('averageReduction')}</p>
+              </div>
+              <div className="text-center p-3 bg-gray-50 rounded-lg">
+                <p className="text-2xl font-bold text-gray-900">{results.filter(r => r.error).length}</p>
+                <p className="text-xs text-gray-500">{common('error')}</p>
+              </div>
+            </div>
+
+            {previewMode === 'grid' ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-96 overflow-y-auto">
+                {results.map((result, index) => renderResultCard(result, index))}
+              </div>
+            ) : (
+              <div className="overflow-x-auto max-h-96">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-left text-sm text-gray-500 border-b border-gray-200">
+                      <th className="pb-2 pr-4">File</th>
+                      <th className="pb-2 pr-4">Original</th>
+                      <th className="pb-2 pr-4">Processed</th>
+                      <th className="pb-2 pr-4">Reduction</th>
+                      <th className="pb-2 pr-4">Status</th>
+                      <th className="pb-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {results.map(renderResultRow)}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-200">
+              <Button variant="outline" onClick={handleClearAll} disabled={results.length === 0 || isProcessing}>
+                <Trash2 className="h-4 w-4 mr-1" />
+                {common('clearAll')}
+              </Button>
+              <Button variant="secondary" onClick={handleDownloadAll} disabled={results.filter(r => !r.error).length === 0 || isProcessing}>
+                <Archive className="h-4 w-4 mr-1" />
+                {common('downloadZip')}
+              </Button>
+              <Button onClick={handleDownloadAll} disabled={results.filter(r => !r.error).length === 0 || isProcessing}>
+                <Download className="h-4 w-4 mr-1" />
+                {common('downloadAll')}
+              </Button>
+            </div>
+          </div>
+        )}
+      </WorkspacePreview>
+
+      {!isProcessing && selectedCount > 0 && (
+        <Button size="lg" className="w-full" onClick={processFiles} disabled={files.filter(f => f.selected && !f.error).length === 0}>
+          <FileImage className="h-5 w-5 mr-2" />
+          Convert to WebP
+        </Button>
+      )}
+
+      {errors.length > 0 && (
+        <Card variant="outlined" padding="md" className="border-red-200 bg-red-50">
+          <h4 className="font-medium text-red-800 mb-2 flex items-center gap-2">
+            <AlertCircle className="h-4 w-4" />
+            {common('error')}
+          </h4>
+          <ul className="text-sm text-red-700 space-y-1">
+            {errors.map((error, index) => (
+              <li key={index} className="flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                <span>{error}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <div className="mt-12 space-y-8 border-t border-gray-200 pt-8">
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Features</h2>
+          <ul className="space-y-3">
+            {imageToWebpT.features.map((feature, index) => (
+              <li key={index} className="flex items-start gap-3">
+                <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Use Cases</h2>
+          <ul className="space-y-3">
+            {imageToWebpT.useCases.map((useCase, index) => (
+              <li key={index} className="flex items-start gap-3">
+                <CheckCircle className="h-5 w-5 text-indigo-500 flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700">{useCase}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">FAQ</h2>
+          <div className="space-y-4">
+            {imageToWebpT.faq.map((faq, index) => (
+              <details key={index} className="group bg-white border border-gray-200 rounded-xl overflow-hidden">
+                <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
+                  <h3 className="text-lg font-medium text-gray-900 pr-4">{faq.question}</h3>
+                  <ChevronRight className="h-5 w-5 text-gray-400 group-open:rotate-90 transition-transform" />
+                </summary>
+                <div className="px-6 pb-6 border-t border-gray-100">
+                  <p className="text-gray-600">{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </WorkspaceLayout>
+  );
+}

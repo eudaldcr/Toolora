@@ -1,0 +1,133 @@
+'use client';
+
+import {
+  Archive,
+  FileImage,
+  Maximize2,
+  Copy,
+  LayoutDashboard,
+  FilePlus,
+  FileMinus,
+  FileText,
+  Type,
+  Code,
+  Calculator,
+  Zap,
+  QrCode,
+  Key,
+  Percent,
+  Image,
+  Braces,
+  Shield,
+  Globe,
+  Search,
+  ChevronDown,
+  Menu,
+  X,
+  Link2,
+  Mail,
+  Phone,
+  Wifi,
+  User,
+  Calendar,
+  Clock,
+  Hash,
+  Minimize,
+  RotateCcw,
+  Settings,
+  Trash2,
+  Download,
+  CheckCircle,
+  AlertCircle,
+  Loader2,
+  ChevronUp,
+  GripVertical,
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+  Scissors,
+  RefreshCw,
+  TrendingUp,
+  TrendingDown,
+  Minus,
+  Plus,
+  ArrowRight,
+  Check,
+  GitBranch,
+  LayoutDashboard as LayoutDashboardIcon,
+} from 'lucide-react';
+import { createElement, ComponentType } from 'react';
+
+export interface IconMap {
+  [key: string]: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+}
+
+export const iconMap: IconMap = {
+  // Category icons
+  Image: Image,
+  FileText: FileText,
+  Type: Type,
+  Code: Code,
+  Calculator: Calculator,
+  Zap: Zap,
+  // Tool icons
+  Archive: Archive,
+  FileImage: FileImage,
+  Maximize2: Maximize2,
+  Copy: Copy,
+  LayoutDashboard: LayoutDashboard,
+  FilePlus: FilePlus,
+  FileMinus: FileMinus,
+  QrCode: QrCode,
+  Key: Key,
+  Percent: Percent,
+  Braces: Braces,
+  // UI icons
+  Shield: Shield,
+  Globe: Globe,
+  Search: Search,
+  ChevronDown: ChevronDown,
+  Menu: Menu,
+  X: X,
+  Link2: Link2,
+  Mail: Mail,
+  Phone: Phone,
+  Wifi: Wifi,
+  User: User,
+  Calendar: Calendar,
+  Clock: Clock,
+  Hash: Hash,
+  Minimize: Minimize,
+  RotateCcw: RotateCcw,
+  Settings: Settings,
+  Trash2: Trash2,
+  Download: Download,
+  CheckCircle: CheckCircle,
+  AlertCircle: AlertCircle,
+  Loader2: Loader2,
+  ChevronUp: ChevronUp,
+  GripVertical: GripVertical,
+  Eye: Eye,
+  EyeOff: EyeOff,
+  ImageIcon: ImageIcon,
+  Scissors: Scissors,
+  RefreshCw: RefreshCw,
+  TrendingUp: TrendingUp,
+  TrendingDown: TrendingDown,
+  Minus: Minus,
+  Plus: Plus,
+  ArrowRight: ArrowRight,
+  Check: Check,
+  GitBranch: GitBranch,
+  LayoutDashboardIcon: LayoutDashboardIcon,
+};
+
+export function getIcon(name: string): ComponentType<{ className?: string; 'aria-hidden'?: boolean }> | null {
+  return iconMap[name] || null;
+}
+
+export function renderIcon(name: string, className?: string): React.ReactElement | null {
+  const Icon = iconMap[name];
+  if (!Icon) return null;
+  return createElement(Icon, { className, 'aria-hidden': true });
+}

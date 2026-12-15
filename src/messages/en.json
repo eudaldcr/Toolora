@@ -1,0 +1,982 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Try again",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "download": "Download",
+    "downloadAll": "Download All",
+    "downloadZip": "Download ZIP",
+    "processing": "Processing...",
+    "complete": "Complete",
+    "ready": "Ready",
+    "new": "New",
+    "featured": "Featured",
+    "viewAll": "View all",
+    "tool": "tool",
+    "tools": "tools",
+    "selected": "selected",
+    "selectFiles": "Select files",
+    "dragDrop": "Drag and drop files here, or click to select",
+    "or": "or",
+    "fileSizeLimit": "Max file size: 50MB",
+    "totalSizeLimit": "Max total size: 500MB",
+    "maxFiles": "Maximum 50 files",
+    "supportedFormats": "Supported formats: JPG, PNG, WebP, GIF, BMP, TIFF",
+    "privacyNotice": "Your files are processed locally in your browser whenever possible.",
+    "noFiles": "No files selected",
+    "fileSelected": "file selected",
+    "filesSelected": "files selected",
+    "removeFile": "Remove file",
+    "clearAll": "Clear all",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "originalSize": "Original size",
+    "finalSize": "Final size",
+    "reduction": "Reduction",
+    "quality": "Quality",
+    "dimensions": "Dimensions",
+    "format": "Format",
+    "width": "Width",
+    "height": "Height",
+    "maintainAspectRatio": "Maintain aspect ratio",
+    "customDimensions": "Custom dimensions",
+    "preset": "Preset",
+    "operations": "Operations",
+    "applyPreset": "Apply preset",
+    "startProcessing": "Start processing",
+    "stopProcessing": "Stop processing",
+    "processingComplete": "Processing complete",
+    "processingFailed": "Processing failed",
+    "downloadReady": "Files ready for download",
+    "zipPreparing": "Preparing ZIP file...",
+    "zipReady": "ZIP file ready",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "copiedToClipboard": "Copied to clipboard",
+    "errors": {
+      "noFiles": "Please add at least one file",
+      "genericError": "An error occurred during processing"
+    },
+    "filesProcessed": "Files processed",
+    "totalReduction": "Total size reduction",
+    "averageReduction": "Average reduction",
+    "error": "Errors"
+  },
+  "header": {
+    "logo": "Toolora",
+    "tagline": "Free Online Tools. Simple. Fast.",
+    "searchPlaceholder": "Search tools...",
+    "tools": "Tools",
+    "categories": "Categories",
+    "imageStudio": "Image Studio",
+    "language": "Language",
+    "english": "English",
+    "spanish": "Spanish"
+  },
+  "footer": {
+    "tagline": "Free Online Tools. Simple. Fast.",
+    "product": "Product",
+    "tools": "All Tools",
+    "imageStudio": "Image Studio",
+    "categories": "Categories",
+    "company": "Company",
+    "about": "About Us",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "terms": "Terms of Service",
+    "resources": "Resources",
+    "blog": "Blog",
+    "help": "Help Center",
+    "copyright": "© 2025 Toolora. All rights reserved.",
+    "madeWith": "Made with care for creators everywhere."
+  },
+  "home": {
+    "hero": {
+      "title": "Free Online Tools",
+      "subtitle": "Simple. Fast. Privacy-First.",
+      "description": "Process images, PDFs, and text without uploads. No registration, no watermarks, no tracking. Your files stay in your browser.",
+      "ctaPrimary": "Start Using Tools",
+      "ctaSecondary": "Explore Image Studio",
+      "trustedBy": "Trusted by creators, developers, and businesses worldwide"
+    },
+    "features": {
+      "title": "Why Choose Toolora?",
+      "items": [
+        {
+          "title": "Local Processing",
+          "description": "Files processed in your browser. No uploads to our servers for most tools."
+        },
+        {
+          "title": "Batch Operations",
+          "description": "Process up to 50 files at once with progress tracking and ZIP download."
+        },
+        {
+          "title": "Smart Presets",
+          "description": "Pre-configured settings for Shopify, Etsy, Instagram, and web optimization."
+        },
+        {
+          "title": "Visual Comparison",
+          "description": "See before/after file sizes, dimensions, and quality reduction instantly."
+        },
+        {
+          "title": "No Registration",
+          "description": "Use all tools immediately. No accounts, no email, no barriers."
+        },
+        {
+          "title": "Multi-Language",
+          "description": "Available in English and Spanish with more languages coming soon."
+        }
+      ]
+    },
+    "categories": {
+      "title": "Tool Categories",
+      "viewAll": "View all tools"
+    },
+    "popularTools": {
+      "title": "Popular Tools",
+      "viewAll": "View all tools"
+    },
+    "imageStudio": {
+      "title": "Toolora Image Studio",
+      "description": "Our flagship tool for professional batch image processing. Resize, compress, convert, and rename multiple images with powerful presets designed for e-commerce and social media.",
+      "features": [
+        "Batch process up to 50 images",
+        "Smart presets for Shopify, Etsy, Instagram",
+        "Convert to WebP, JPEG, PNG",
+        "Custom dimensions & quality control",
+        "Visual before/after comparison",
+        "ZIP download for bulk results"
+      ],
+      "cta": "Open Image Studio"
+    },
+    "privacy": {
+      "title": "Privacy First",
+      "description": "We believe your files belong to you. Most tools process data entirely in your browser using modern Web APIs. Nothing leaves your device unless explicitly required.",
+      "localProcessing": "Local processing by default",
+      "noTracking": "No analytics on file content",
+      "noStorage": "No file storage on our servers",
+      "httpsOnly": "HTTPS encryption always"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "question": "Are my files uploaded to your servers?",
+          "answer": "No. Most tools process files locally in your browser using Web APIs. Your images and documents never leave your device."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "Yes, 50MB per file and 500MB total per batch. For larger files, we recommend processing in smaller batches."
+        },
+        {
+          "question": "Do you add watermarks?",
+          "answer": "Never. Your files remain exactly as you process them, without any branding or watermarks."
+        },
+        {
+          "question": "Do I need to create an account?",
+          "answer": "No. All tools are free to use without registration. Just visit and start working."
+        },
+        {
+          "question": "Which browsers are supported?",
+          "answer": "Modern browsers: Chrome, Firefox, Safari, Edge (latest versions). Some features require WebAssembly or Web Workers support."
+        },
+        {
+          "question": "Can I use Toolora commercially?",
+          "answer": "Yes. Processed files are yours to use however you want, including commercial projects."
+        }
+      ]
+    }
+  },
+  "imageStudio": {
+    "title": "Image Studio",
+    "subtitle": "Professional batch image processing",
+    "uploadArea": {
+      "title": "Add Images",
+      "description": "Drag and drop up to 50 images, or click to browse",
+      "formats": "JPG, PNG, WebP, GIF, BMP, TIFF • Max 50MB each • 500MB total"
+    },
+    "presets": {
+      "title": "Presets",
+      "description": "Choose a preset or customize your own settings",
+      "custom": "Custom Settings"
+    },
+    "operations": {
+      "title": "Operations",
+      "resize": "Resize",
+      "compress": "Compress",
+      "convert": "Convert Format",
+      "rename": "Rename Files",
+      "formatOptions": {
+        "webp": "WebP",
+        "jpeg": "JPEG",
+        "png": "PNG",
+        "original": "Keep Original"
+      }
+    },
+    "preview": {
+      "title": "Preview & Results",
+      "original": "Original",
+      "processed": "Processed",
+      "comparison": "Comparison",
+      "noPreview": "Select files and start processing to see results"
+    },
+    "actions": {
+      "process": "Process Images",
+      "processing": "Processing...",
+      "cancel": "Cancel",
+      "downloadAll": "Download All",
+      "downloadZip": "Download ZIP",
+      "clearResults": "Clear Results"
+    },
+    "stats": {
+      "filesProcessed": "Files processed",
+      "totalReduction": "Total size reduction",
+      "averageReduction": "Average reduction",
+      "timeElapsed": "Time elapsed"
+    },
+    "errors": {
+      "noFiles": "Please add at least one image",
+      "processingFailed": "Failed to process some images",
+      "fileTooLarge": "File exceeds 50MB limit",
+      "unsupportedFormat": "Unsupported file format",
+      "memoryError": "Not enough memory. Try fewer files or smaller images.",
+      "genericError": "An error occurred during processing"
+    }
+  },
+  "imageCompressor": {
+    "title": "Image Compressor",
+    "subtitle": "Reduce image file size while maintaining visual quality",
+    "description": "Compress JPEG, PNG, and WebP images with adjustable quality settings. Perfect for web optimization, email attachments, and storage savings.",
+    "features": [
+      "Adjustable quality slider (10-100%)",
+      "Real-time size comparison",
+      "Batch compression support",
+      "Preserves metadata optionally",
+      "Download individually or as ZIP"
+    ],
+    "useCases": [
+      "Optimize images for faster website loading",
+      "Reduce attachment sizes for email",
+      "Save storage space on devices",
+      "Prepare images for social media"
+    ],
+    "faq": [
+      {
+        "question": "How much can I compress an image?",
+        "answer": "Typically 40-80% reduction with minimal quality loss. Results vary by image content and format."
+      },
+      {
+        "question": "Does compression reduce image dimensions?",
+        "answer": "No. Compression reduces file size by optimizing encoding, not by changing pixel dimensions."
+      },
+      {
+        "question": "Is there a quality preview?",
+        "answer": "Yes, you can compare original and compressed versions side by side before downloading."
+      }
+    ]
+  },
+  "imageToWebp": {
+    "title": "Image to WebP Converter",
+    "subtitle": "Convert images to WebP for optimal web performance",
+    "description": "Convert JPEG, PNG, GIF, BMP, and TIFF images to WebP format. WebP provides superior compression with better quality than JPEG and PNG.",
+    "features": [
+      "Convert from JPG, PNG, GIF, BMP, TIFF",
+      "Lossy and lossless WebP options",
+      "Adjustable quality settings",
+      "Batch conversion support",
+      "Transparent background preservation"
+    ],
+    "useCases": [
+      "Improve website Core Web Vitals",
+      "Reduce bandwidth costs",
+      "Faster page load times",
+      "Modern browser compatibility"
+    ],
+    "faq": [
+      {
+        "question": "What is WebP?",
+        "answer": "WebP is a modern image format developed by Google that provides superior lossless and lossy compression for images on the web."
+      },
+      {
+        "question": "Is WebP supported everywhere?",
+        "answer": "WebP is supported in all modern browsers (Chrome, Firefox, Safari, Edge) since 2018. For older browsers, fallback formats are recommended."
+      },
+      {
+        "question": "Does WebP support transparency?",
+        "answer": "Yes, WebP supports alpha transparency (like PNG) with better compression."
+      }
+    ]
+  },
+  "imageResizer": {
+    "title": "Image Resizer",
+    "subtitle": "Resize images to exact dimensions",
+    "description": "Resize images by pixel dimensions, percentage, or preset sizes. Maintain aspect ratio or crop to fit. Batch resize multiple images at once.",
+    "features": [
+      "Resize by width, height, or percentage",
+      "Maintain aspect ratio option",
+      "Crop to fit exact dimensions",
+      "Preset sizes for social media & web",
+      "Batch processing with ZIP download"
+    ],
+    "useCases": [
+      "Prepare product photos for e-commerce",
+      "Create social media content",
+      "Optimize images for website layouts",
+      "Generate thumbnails"
+    ],
+    "faq": [
+      {
+        "question": "Will resizing reduce image quality?",
+        "answer": "Downscaling maintains quality. Upscaling may introduce blur. For best results, start with high-resolution source images."
+      },
+      {
+        "question": "Can I resize without cropping?",
+        "answer": "Yes, enable 'Maintain aspect ratio' to resize proportionally without cropping."
+      },
+      {
+        "question": "What are the dimension limits?",
+        "answer": "Maximum 8192x8192 pixels. Minimum 1x1 pixel."
+      }
+    ]
+  },
+  "bulkImageConverter": {
+    "title": "Bulk Image Converter",
+    "subtitle": "Convert multiple images between formats",
+    "description": "Convert batches of images between JPEG, PNG, WebP, GIF, BMP, and TIFF formats. Apply consistent settings across all files.",
+    "features": [
+      "Convert between all major image formats",
+      "Batch process up to 50 images",
+      "Consistent quality settings",
+      "Preserve or remove metadata",
+      "ZIP download for results"
+    ],
+    "useCases": [
+      "Standardize image formats for CMS",
+      "Convert legacy formats to modern ones",
+      "Prepare assets for different platforms",
+      "Archive optimization"
+    ],
+    "faq": [
+      {
+        "question": "Can I convert GIF animations?",
+        "answer": "GIF to static formats converts the first frame only. For animated WebP, use specialized tools."
+      },
+      {
+        "question": "Does conversion preserve EXIF data?",
+        "answer": "By default, metadata is preserved. You can choose to strip it for privacy or file size reduction."
+      }
+    ]
+  },
+  "pdfMerger": {
+    "title": "PDF Merger",
+    "subtitle": "Combine multiple PDF files into one",
+    "description": "Merge PDF documents in any order. Reorder pages, remove unwanted pages, and create a single organized PDF. All processing happens locally.",
+    "features": [
+      "Drag to reorder files",
+      "Page-level reordering",
+      "Remove specific pages",
+      "Merge up to 50 PDFs",
+      "No file size limit for local processing"
+    ],
+    "useCases": [
+      "Combine scanned documents",
+      "Merge invoices and receipts",
+      "Create portfolios from multiple PDFs",
+      "Compile research papers"
+    ],
+    "faq": [
+      {
+        "question": "Are my PDFs uploaded?",
+        "answer": "No. All merging happens in your browser using pdf-lib. Your documents never leave your device."
+      },
+      {
+        "question": "Can I reorder pages within a PDF?",
+        "answer": "Yes, you can expand each PDF and drag individual pages to reorder them before merging."
+      },
+      {
+        "question": "Is there a page limit?",
+        "answer": "Practical limit depends on browser memory. For very large PDFs (500+ pages), consider splitting first."
+      }
+    ]
+  },
+  "pdfSplitter": {
+    "title": "PDF Splitter",
+    "subtitle": "Split PDF into separate files",
+    "description": "Extract pages from PDF documents. Split by page ranges, extract individual pages, or split every page into a separate file. Process locally in your browser.",
+    "features": [
+      "Split by page ranges (e.g., 1-5, 8, 10-15)",
+      "Extract every page as separate file",
+      "Remove unwanted pages",
+      "Preview pages before splitting",
+      "Download as ZIP"
+    ],
+    "useCases": [
+      "Extract specific chapters from books",
+      "Separate scanned multi-document PDFs",
+      "Create individual invoices from batch",
+      "Remove confidential pages before sharing"
+    ],
+    "faq": [
+      {
+        "question": "Can I split encrypted PDFs?",
+        "answer": "Password-protected PDFs cannot be processed. Remove protection first using a PDF unlocker."
+      },
+      {
+        "question": "How do I specify page ranges?",
+        "answer": "Use format like '1-5, 8, 10-15' for pages 1 through 5, page 8, and pages 10 through 15."
+      }
+    ]
+  },
+  "wordCounter": {
+    "title": "Word Counter",
+    "subtitle": "Count words, characters, and reading time",
+    "description": "Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for writers, students, and content creators.",
+    "features": [
+      "Real-time counting as you type",
+      "Words, characters, sentences, paragraphs",
+      "Reading time estimation",
+      "Speaking time estimation",
+      "Keyword density analysis",
+      "Copy/paste or type directly"
+    ],
+    "useCases": [
+      "Meet word count requirements",
+      "Optimize content for SEO",
+      "Estimate reading time for articles",
+      "Check character limits for social media"
+    ],
+    "faq": [
+      {
+        "question": "How is reading time calculated?",
+        "answer": "Based on average adult reading speed of 200 words per minute. Adjusted for content complexity."
+      },
+      {
+        "question": "Is my text sent to your servers?",
+        "answer": "No. All counting happens locally in your browser. Your text never leaves your device."
+      }
+    ]
+  },
+  "jsonFormatter": {
+    "title": "JSON Formatter",
+    "subtitle": "Format, validate, and beautify JSON",
+    "description": "Format minified JSON with syntax highlighting, validate JSON structure, minify formatted JSON, and detect errors with line numbers. Essential for developers and API debugging.",
+    "features": [
+      "Pretty print with indentation",
+      "Syntax highlighting",
+      "Error detection with line numbers",
+      "Minify JSON",
+      "Copy formatted result",
+      "Download as .json file"
+    ],
+    "useCases": [
+      "Debug API responses",
+      "Format configuration files",
+      "Validate JSON before deployment",
+      "Read minified production JSON"
+    ],
+    "faq": [
+      {
+        "question": "Can it handle large JSON files?",
+        "answer": "Yes, up to ~10MB depending on browser memory. For larger files, consider desktop tools."
+      },
+      {
+        "question": "Does it support JSON5 or comments?",
+        "answer": "Standard JSON only. Comments and trailing commas will show as errors."
+      }
+    ]
+  },
+  "qrCodeGenerator": {
+    "title": "QR Code Generator",
+    "subtitle": "Create QR codes for URLs, text, WiFi, and more",
+    "description": "Generate QR codes instantly for websites, contact info, WiFi networks, calendar events, SMS, email, and plain text. Customize colors, size, and error correction.",
+    "features": [
+      "Multiple data types (URL, Text, WiFi, vCard, Email, SMS, Calendar)",
+      "Customizable colors and size",
+      "Error correction levels (L, M, Q, H)",
+      "Download as PNG or SVG",
+      "High resolution for print"
+    ],
+    "useCases": [
+      "Marketing materials and business cards",
+      "WiFi network sharing",
+      "Event check-ins and tickets",
+      "Product packaging and labels",
+      "Restaurant menus and ordering"
+    ],
+    "faq": [
+      {
+        "question": "Do QR codes expire?",
+        "answer": "QR codes themselves don't expire. However, if they link to a URL, the destination must remain active."
+      },
+      {
+        "question": "What size should I use for print?",
+        "answer": "Minimum 2x2 cm (0.8x0.8 in) for reliable scanning. Use SVG for infinite scalability."
+      },
+      {
+        "question": "Can I track scans?",
+        "answer": "This tool generates static QR codes. For tracking, use a URL shortener with analytics as the destination."
+      }
+    ]
+  },
+  "passwordGenerator": {
+    "title": "Password Generator",
+    "subtitle": "Generate secure random passwords",
+    "description": "Create cryptographically secure passwords with customizable length, character sets, and entropy. Generate multiple passwords at once. All generation happens locally.",
+    "features": [
+      "Adjustable length (4-128 characters)",
+      "Character set options (uppercase, lowercase, numbers, symbols)",
+      "Exclude ambiguous characters",
+      "Generate multiple passwords",
+      "Entropy/strength indicator",
+      "Copy individually or all at once"
+    ],
+    "useCases": [
+      "Create strong account passwords",
+      "Generate API keys and tokens",
+      "WiFi network passwords",
+      "Database and server credentials"
+    ],
+    "faq": [
+      {
+        "question": "Are passwords sent to your servers?",
+        "answer": "Absolutely not. Generation uses Web Crypto API locally. We never see or store your passwords."
+      },
+      {
+        "question": "What makes a password strong?",
+        "answer": "Length (12+ chars), mixed character types, randomness. This tool uses cryptographically secure random generation."
+      },
+      {
+        "question": "Can I generate pronounceable passwords?",
+        "answer": "Currently only random character passwords. Passphrase generation coming soon."
+      }
+    ]
+  },
+  "percentageCalculator": {
+    "title": "Percentage Calculator",
+    "subtitle": "Calculate percentages, increases, and decreases",
+    "description": "Quick percentage calculations: find percentages of numbers, calculate percentage increase/decrease, find original values, and more. Instant results as you type.",
+    "features": [
+      "X% of Y",
+      "X is what % of Y",
+      "Percentage increase/decrease",
+      "Original value from percentage",
+      "Percentage difference between two values",
+      "Instant calculation"
+    ],
+    "useCases": [
+      "Calculate discounts and sales tax",
+      "Determine grade percentages",
+      "Analyze business metrics",
+      "Financial planning"
+    ],
+    "faq": [
+      {
+        "question": "How do I calculate a tip?",
+        "answer": "Use 'X% of Y' where X is tip percentage (e.g., 15) and Y is bill amount."
+      },
+      {
+        "question": "How to calculate percentage increase?",
+        "answer": "Use 'Percentage increase' with original and new values. Formula: ((New - Original) / Original) × 100"
+      }
+    ]
+  },
+  "pdfMerger": {
+    "title": "PDF Merger",
+    "subtitle": "Combine multiple PDF files into one",
+    "description": "Merge PDF documents in any order. Reorder pages, remove unwanted pages, and create a single organized PDF. All processing happens locally.",
+    "features": [
+      "Drag to reorder files",
+      "Page-level reordering",
+      "Remove specific pages",
+      "Merge up to 50 PDFs",
+      "No file size limit for local processing"
+    ],
+    "useCases": [
+      "Combine scanned documents",
+      "Merge invoices and receipts",
+      "Create portfolios from multiple PDFs",
+      "Compile research papers"
+    ],
+    "faq": [
+      {
+        "question": "Are my PDFs uploaded?",
+        "answer": "No. All merging happens in your browser using pdf-lib. Your documents never leave your device."
+      },
+      {
+        "question": "Can I reorder pages within a PDF?",
+        "answer": "Yes, you can expand each PDF and drag individual pages to reorder them before merging."
+      },
+      {
+        "question": "Is there a page limit?",
+        "answer": "Practical limit depends on browser memory. For very large PDFs (500+ pages), consider splitting first."
+      }
+    ]
+  },
+  "pdfSplitter": {
+    "title": "PDF Splitter",
+    "subtitle": "Split PDF into separate files",
+    "description": "Extract pages from PDF documents. Split by page ranges, extract individual pages, or split every page into a separate file. Process locally in your browser.",
+    "features": [
+      "Split by page ranges (e.g., 1-5, 8, 10-15)",
+      "Extract every page as separate file",
+      "Remove unwanted pages",
+      "Preview pages before splitting",
+      "Download as ZIP"
+    ],
+    "useCases": [
+      "Extract specific chapters from books",
+      "Separate scanned multi-document PDFs",
+      "Create individual invoices from batch",
+      "Remove confidential pages before sharing"
+    ],
+    "faq": [
+      {
+        "question": "Can I split encrypted PDFs?",
+        "answer": "Password-protected PDFs cannot be processed. Remove protection first using a PDF unlocker."
+      },
+      {
+        "question": "How do I specify page ranges?",
+        "answer": "Use format like '1-5, 8, 10-15' for pages 1 through 5, page 8, and pages 10 through 15."
+      }
+    ]
+  },
+  "wordCounter": {
+    "title": "Word Counter",
+    "subtitle": "Count words, characters, and reading time",
+    "description": "Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for writers, students, and content creators.",
+    "features": [
+      "Real-time counting as you type",
+      "Words, characters, sentences, paragraphs",
+      "Reading time estimation",
+      "Speaking time estimation",
+      "Keyword density analysis",
+      "Copy/paste or type directly"
+    ],
+    "useCases": [
+      "Meet word count requirements",
+      "Optimize content for SEO",
+      "Estimate reading time for articles",
+      "Check character limits for social media"
+    ],
+    "faq": [
+      {
+        "question": "How is reading time calculated?",
+        "answer": "Based on average adult reading speed of 200 words per minute. Adjusted for content complexity."
+      },
+      {
+        "question": "Is my text sent to your servers?",
+        "answer": "No. All counting happens locally in your browser. Your text never leaves your device."
+      }
+    ]
+  },
+  "jsonFormatter": {
+    "title": "JSON Formatter",
+    "subtitle": "Format, validate, and beautify JSON",
+    "description": "Format minified JSON with syntax highlighting, validate JSON structure, minify formatted JSON, and detect errors with line numbers. Essential for developers and API debugging.",
+    "features": [
+      "Pretty print with indentation",
+      "Syntax highlighting",
+      "Error detection with line numbers",
+      "Minify JSON",
+      "Copy formatted result",
+      "Download as .json file"
+    ],
+    "useCases": [
+      "Debug API responses",
+      "Format configuration files",
+      "Validate JSON before deployment",
+      "Read minified production JSON"
+    ],
+    "faq": [
+      {
+        "question": "Can it handle large JSON files?",
+        "answer": "Yes, up to ~10MB depending on browser memory. For larger files, consider desktop tools."
+      },
+      {
+        "question": "Does it support JSON5 or comments?",
+        "answer": "Standard JSON only. Comments and trailing commas will show as errors."
+      }
+    ]
+  },
+  "qrCodeGenerator": {
+    "title": "QR Code Generator",
+    "subtitle": "Create QR codes for URLs, text, WiFi, and more",
+    "description": "Generate QR codes instantly for websites, contact info, WiFi networks, calendar events, SMS, email, and plain text. Customize colors, size, and error correction.",
+    "features": [
+      "Multiple data types (URL, Text, WiFi, vCard, Email, SMS, Calendar)",
+      "Customizable colors and size",
+      "Error correction levels (L, M, Q, H)",
+      "Download as PNG or SVG",
+      "High resolution for print"
+    ],
+    "useCases": [
+      "Marketing materials and business cards",
+      "WiFi network sharing",
+      "Event check-ins and tickets",
+      "Product packaging and labels",
+      "Restaurant menus and ordering"
+    ],
+    "faq": [
+      {
+        "question": "Do QR codes expire?",
+        "answer": "QR codes themselves don't expire. However, if they link to a URL, the destination must remain active."
+      },
+      {
+        "question": "What size should I use for print?",
+        "answer": "Minimum 2x2 cm (0.8x0.8 in) for reliable scanning. Use SVG for infinite scalability."
+      },
+      {
+        "question": "Can I track scans?",
+        "answer": "This tool generates static QR codes. For tracking, use a URL shortener with analytics as the destination."
+      }
+    ]
+  },
+  "passwordGenerator": {
+    "title": "Password Generator",
+    "subtitle": "Generate secure random passwords",
+    "description": "Create cryptographically secure passwords with customizable length, character sets, and entropy. Generate multiple passwords at once. All generation happens locally.",
+    "features": [
+      "Adjustable length (4-128 characters)",
+      "Character set options (uppercase, lowercase, numbers, symbols)",
+      "Exclude ambiguous characters",
+      "Generate multiple passwords",
+      "Entropy/strength indicator",
+      "Copy individually or all at once"
+    ],
+    "useCases": [
+      "Create strong account passwords",
+      "Generate API keys and tokens",
+      "WiFi network passwords",
+      "Database and server credentials"
+    ],
+    "faq": [
+      {
+        "question": "Are passwords sent to your servers?",
+        "answer": "Absolutely not. Generation uses Web Crypto API locally. We never see or store your passwords."
+      },
+      {
+        "question": "What makes a password strong?",
+        "answer": "Length (12+ chars), mixed character types, randomness. This tool uses cryptographically secure random generation."
+      },
+      {
+        "question": "Can I generate pronounceable passwords?",
+        "answer": "Currently only random character passwords. Passphrase generation coming soon."
+      }
+    ]
+  },
+  "categories": {
+    "image": {
+      "title": "Image Tools",
+      "description": "Process, convert, and optimize images for web, social media, and print"
+    },
+    "pdf": {
+      "title": "PDF Tools",
+      "description": "Merge, split, and manage PDF documents"
+    },
+    "text": {
+      "title": "Text Tools",
+      "description": "Format, count, and transform text content"
+    },
+    "developer": {
+      "title": "Developer Tools",
+      "description": "Utilities for developers and technical workflows"
+    },
+    "calculators": {
+      "title": "Calculators",
+      "description": "Quick calculations for everyday needs"
+    },
+    "productivity": {
+      "title": "Productivity Tools",
+      "description": "Tools to boost your daily productivity"
+    }
+  },
+  "about": {
+    "title": "About Toolora",
+    "mission": "Our Mission",
+    "missionText": "To provide free, fast, and privacy-respecting online tools that anyone can use without barriers. We believe useful utilities should be accessible to everyone, everywhere.",
+    "values": {
+      "title": "Our Values",
+      "items": [
+        {
+          "title": "Privacy First",
+          "description": "Your data stays on your device. We process locally whenever technically possible."
+        },
+        {
+          "title": "No Barriers",
+          "description": "No accounts, no paywalls, no forced registrations. Just tools that work."
+        },
+        {
+          "title": "Quality Over Quantity",
+          "description": "We build fewer tools but make them exceptionally well. Each tool solves a real problem."
+        },
+        {
+          "title": "Open & Accessible",
+          "description": "Multi-language support, responsive design, and web standards compliance."
+        }
+      ]
+    },
+    "team": {
+      "title": "The Team",
+      "description": "Toolora is built by a small team of developers and designers who love creating useful tools. We're independent, bootstrapped, and committed to keeping our tools free."
+    },
+    "contact": {
+      "title": "Get in Touch",
+      "description": "Have feedback, suggestions, or want to report an issue? We'd love to hear from you.",
+      "email": "hello@toolora.com"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We'd love to hear from you",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send Message",
+      "success": "Message sent successfully!",
+      "error": "Failed to send message. Please try again."
+    },
+    "info": {
+      "email": "Email",
+      "responseTime": "We typically respond within 24-48 hours",
+      "github": "GitHub Issues",
+      "githubDesc": "For bug reports and feature requests"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: January 2025",
+    "intro": "Toolora (\"we\", \"our\", \"us\") is committed to protecting your privacy. This policy explains how we handle information when you use our tools.",
+    "sections": [
+      {
+        "title": "Data We Collect",
+        "content": "We do not collect personal information through our tools. Most tools process data entirely in your browser. We may collect anonymous usage analytics via Umami (see Analytics section)."
+      },
+      {
+        "title": "Local Processing",
+        "content": "Our image, PDF, and text tools process files locally in your browser using Web APIs. Your files are never uploaded to our servers unless explicitly stated for a specific tool."
+      },
+      {
+        "title": "Analytics",
+        "content": "We use Umami Analytics to understand site usage. Umami does not use cookies, does not track personal data, and anonymizes IP addresses. No file content or user input is ever sent to analytics."
+      },
+      {
+        "title": "Third-Party Services",
+        "content": "We use Vercel for hosting and Cloudflare for DNS. These providers may collect standard server logs (IP, user agent, timestamps) for security and performance."
+      },
+      {
+        "title": "Cookies",
+        "content": "We do not set marketing or tracking cookies. Essential cookies may be used for site functionality. See our Cookie Policy for details."
+      },
+      {
+        "title": "Your Rights",
+        "content": "Since we don't collect personal data through tools, there's typically no personal data to access, rectify, or delete. For analytics data, contact us."
+      },
+      {
+        "title": "Changes",
+        "content": "We may update this policy. Changes will be posted here with an updated date. Continued use constitutes acceptance."
+      },
+      {
+        "title": "Contact",
+        "content": "Questions about this policy? Contact us at privacy@toolora.com"
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "lastUpdated": "Last updated: January 2025",
+    "intro": "This policy explains how Toolora uses cookies and similar technologies.",
+    "sections": [
+      {
+        "title": "What Are Cookies",
+        "content": "Cookies are small text files stored on your device when you visit a website. They help sites function and understand usage."
+      },
+      {
+        "title": "Cookies We Use",
+        "content": "We do not use marketing, advertising, or tracking cookies. We may use essential cookies for site functionality (e.g., language preference, consent state). Umami Analytics does not use cookies."
+      },
+      {
+        "title": "Third-Party Cookies",
+        "content": "We do not set third-party cookies. Future AdSense integration would require consent per GDPR/ePrivacy."
+      },
+      {
+        "title": "Managing Cookies",
+        "content": "You can control cookies through your browser settings. Blocking essential cookies may break site functionality."
+      },
+      {
+        "title": "Consent",
+        "content": "We only set non-essential cookies with your explicit consent. Current implementation: no non-essential cookies."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: January 2025",
+    "intro": "By using Toolora, you agree to these terms. Please read them carefully.",
+    "sections": [
+      {
+        "title": "Use of Tools",
+        "content": "Our tools are provided free of charge for personal and commercial use. You may not use them for illegal activities, to harm others, or to violate intellectual property rights."
+      },
+      {
+        "title": "No Warranty",
+        "content": "Tools are provided \"as is\" without warranties of any kind. We do not guarantee accuracy, reliability, or fitness for a particular purpose. Use at your own risk."
+      },
+      {
+        "title": "Limitation of Liability",
+        "content": "We are not liable for any damages arising from use of our tools, including data loss, business interruption, or indirect damages. Maximum liability is limited to the amount you paid (zero)."
+      },
+      {
+        "title": "Intellectual Property",
+        "content": "Toolora brand, design, and code are our property. Processed files and their outputs belong to you. We claim no rights to your content."
+      },
+      {
+        "title": "Modifications",
+        "content": "We may modify, suspend, or discontinue tools at any time without notice. We strive to maintain backward compatibility."
+      },
+      {
+        "title": "Governing Law",
+        "content": "These terms are governed by the laws of Spain. Disputes resolved in courts of Barcelona."
+      },
+      {
+        "title": "Contact",
+        "content": "Questions about these terms? Contact legal@toolora.com"
+      }
+    ]
+  },
+  "seo": {
+    "defaultTitle": "Toolora - Free Online Tools. Simple. Fast.",
+    "defaultDescription": "Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused. Available in English and Spanish.",
+    "ogTitle": "Toolora - Free Online Tools",
+    "ogDescription": "Process images, PDFs, and text without uploads. No registration, no watermarks, no tracking.",
+    "twitterCard": "summary_large_image"
+  },
+  "ads": {
+    "adSlot": "Advertisement",
+    "adLabel": "Sponsored"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Latest updates, tutorials, and tips from the Toolora team.",
+    "morePosts": "More posts coming soon. Check back later!",
+    "tryTools": "Try our tools"
+  },
+  "help": {
+    "title": "Help Center",
+    "subtitle": "Find answers to common questions about Toolora. Learn how to use our tools, troubleshoot issues, and get support.",
+    "searchPlaceholder": "Search help articles...",
+    "contactSupport": "Contact Support",
+    "stillNeedHelp": "Still need help?",
+    "contactDescription": "Can't find what you're looking for? Our team is here to help.",
+    "emailUs": "Email Us",
+    "githubIssues": "GitHub Issues"
+  }
+}

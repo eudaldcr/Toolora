@@ -1,0 +1,982 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ha ocurrido un error",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "download": "Descargar",
+    "downloadAll": "Descargar todo",
+    "downloadZip": "Descargar ZIP",
+    "processing": "Procesando...",
+    "complete": "Completado",
+    "ready": "Listo",
+    "new": "Nuevo",
+    "featured": "Destacado",
+    "viewAll": "Ver todo",
+    "tool": "herramienta",
+    "tools": "herramientas",
+    "selected": "seleccionados",
+    "selectFiles": "Seleccionar archivos",
+    "dragDrop": "Arrastra y suelta archivos aquí, o haz clic para seleccionar",
+    "or": "o",
+    "fileSizeLimit": "Tamaño máx. por archivo: 50MB",
+    "totalSizeLimit": "Tamaño total máx.: 500MB",
+    "maxFiles": "Máximo 50 archivos",
+    "supportedFormats": "Formatos compatibles: JPG, PNG, WebP, GIF, BMP, TIFF",
+    "privacyNotice": "Tus archivos se procesan localmente en tu navegador siempre que sea posible.",
+    "noFiles": "Ningún archivo seleccionado",
+    "fileSelected": "archivo seleccionado",
+    "filesSelected": "archivos seleccionados",
+    "removeFile": "Eliminar archivo",
+    "clearAll": "Limpiar todo",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Deseleccionar todo",
+    "originalSize": "Tamaño original",
+    "finalSize": "Tamaño final",
+    "reduction": "Reducción",
+    "quality": "Calidad",
+    "dimensions": "Dimensiones",
+    "format": "Formato",
+    "width": "Ancho",
+    "height": "Alto",
+    "maintainAspectRatio": "Mantener proporción",
+    "customDimensions": "Dimensiones personalizadas",
+    "preset": "Preajuste",
+    "operations": "Operaciones",
+    "applyPreset": "Aplicar preajuste",
+    "startProcessing": "Iniciar procesamiento",
+    "stopProcessing": "Detener procesamiento",
+    "processingComplete": "Procesamiento completado",
+    "processingFailed": "Error en el procesamiento",
+    "downloadReady": "Archivos listos para descargar",
+    "zipPreparing": "Preparando archivo ZIP...",
+    "zipReady": "Archivo ZIP listo",
+    "copied": "¡Copiado!",
+    "copy": "Copiar",
+    "copiedToClipboard": "Copiado al portapapeles",
+    "errors": {
+      "noFiles": "Por favor, añade al menos un archivo",
+      "genericError": "Error durante el procesamiento"
+    },
+    "filesProcessed": "Archivos procesados",
+    "totalReduction": "Reducción total de tamaño",
+    "averageReduction": "Reducción media",
+    "error": "Errores"
+  },
+  "header": {
+    "logo": "Toolora",
+    "tagline": "Herramientas gratuitas. Fáciles y rápidas.",
+    "searchPlaceholder": "Buscar herramientas...",
+    "tools": "Herramientas",
+    "categories": "Categorías",
+    "imageStudio": "Editor de Imágenes",
+    "language": "Idioma",
+    "english": "Inglés",
+    "spanish": "Español"
+  },
+  "footer": {
+    "tagline": "Herramientas gratuitas. Fáciles y rápidas.",
+    "product": "Producto",
+    "tools": "Todas las herramientas",
+    "imageStudio": "Editor de Imágenes",
+    "categories": "Categorías",
+    "company": "Empresa",
+    "about": "Sobre nosotros",
+    "contact": "Contacto",
+    "legal": "Legal",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "terms": "Términos de servicio",
+    "resources": "Recursos",
+    "blog": "Blog",
+    "help": "Centro de ayuda",
+    "copyright": "© 2025 Toolora. Todos los derechos reservados.",
+    "madeWith": "Hecho con cuidado para creadores de todo el mundo."
+  },
+  "home": {
+    "hero": {
+      "title": "Herramientas online gratuitas",
+      "subtitle": "Fáciles. Rápidas. Privacidad ante todo.",
+      "description": "Procesa imágenes, PDFs y texto sin subidas. Sin registro, sin marcas de agua, sin rastreo. Tus archivos se quedan en tu navegador.",
+      "ctaPrimary": "Empezar a usar herramientas",
+      "ctaSecondary": "Explorar Editor de Imágenes",
+      "trustedBy": "Confiado por creadores, desarrolladores y empresas en todo el mundo"
+    },
+    "features": {
+      "title": "¿Por qué elegir Toolora?",
+      "items": [
+        {
+          "title": "Procesamiento local",
+          "description": "Archivos procesados en tu navegador. Sin subidas a nuestros servidores en la mayoría de herramientas."
+        },
+        {
+          "title": "Operaciones por lotes",
+          "description": "Procesa hasta 50 archivos a la vez con seguimiento de progreso y descarga ZIP."
+        },
+        {
+          "title": "Presets inteligentes",
+          "description": "Configuraciones predefinidas para Shopify, Etsy, Instagram y optimización web."
+        },
+        {
+          "title": "Comparación visual",
+          "description": "Ve tamaños antes/después, dimensiones y reducción de calidad al instante."
+        },
+        {
+          "title": "Sin registro",
+          "description": "Usa todas las herramientas inmediatamente. Sin cuentas, sin email, sin barreras."
+        },
+        {
+          "title": "Multi-idioma",
+          "description": "Disponible en inglés y español, con más idiomas próximamente."
+        }
+      ]
+    },
+    "categories": {
+      "title": "Categorías de herramientas",
+      "viewAll": "Ver todas las herramientas"
+    },
+    "popularTools": {
+      "title": "Herramientas populares",
+      "viewAll": "Ver todas las herramientas"
+    },
+    "imageStudio": {
+      "title": "Toolora Editor de Imágenes",
+      "description": "Nuestra herramienta principal para procesamiento profesional de imágenes por lotes. Redimensiona, comprime, convierte y renombra múltiples imágenes con potentes presets diseñados para ecommerce y redes sociales.",
+      "features": [
+        "Procesa hasta 50 imágenes por lote",
+        "Presets inteligentes para Shopify, Etsy, Instagram",
+        "Convierte a WebP, JPEG, PNG",
+        "Dimensiones y calidad personalizadas",
+        "Comparación visual antes/después",
+        "Descarga ZIP para resultados masivos"
+      ],
+      "cta": "Abrir Editor de Imágenes"
+    },
+    "privacy": {
+      "title": "Privacidad ante todo",
+      "description": "Creemos que tus archivos te pertenecen. La mayoría de herramientas procesan datos enteramente en tu navegador usando APIs web modernas. Nada sale de tu dispositivo a menos que sea explícitamente requerido.",
+      "localProcessing": "Procesamiento local por defecto",
+      "noTracking": "Sin rastreo de contenido de archivos",
+      "noStorage": "Sin almacenamiento de archivos en nuestros servidores",
+      "httpsOnly": "Cifrado HTTPS siempre"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "question": "¿Mis archivos se suben a vuestros servidores?",
+          "answer": "No. La mayoría de herramientas procesan archivos localmente en tu navegador usando APIs Web. Tus imágenes y documentos nunca salen de tu dispositivo."
+        },
+        {
+          "question": "¿Hay límite de tamaño de archivo?",
+          "answer": "Sí, 50MB por archivo y 500MB total por lote. Para archivos mayores, recomendamos procesar en lotes más pequeños."
+        },
+        {
+          "question": "¿Añadís marcas de agua?",
+          "answer": "Nunca. Tus archivos permanecen exactamente como los procesas, sin ninguna marca o branding."
+        },
+        {
+          "question": "¿Necesito crear una cuenta?",
+          "answer": "No. Todas las herramientas son gratuitas sin registro. Solo visita y empieza a trabajar."
+        },
+        {
+          "question": "¿Qué navegadores son compatibles?",
+          "answer": "Navegadores modernos: Chrome, Firefox, Safari, Edge (últimas versiones). Algunas funciones requieren soporte WebAssembly o Web Workers."
+        },
+        {
+          "question": "¿Puedo usar Toolora comercialmente?",
+          "answer": "Sí. Los archivos procesados son tuyos para usarlos como quieras, incluyendo proyectos comerciales."
+        }
+      ]
+    }
+  },
+  "imageStudio": {
+    "title": "Editor de Imágenes",
+    "subtitle": "Procesamiento profesional de imágenes por lotes",
+    "uploadArea": {
+      "title": "Añadir imágenes",
+      "description": "Arrastra y suelta hasta 50 imágenes, o haz clic para examinar",
+      "formats": "JPG, PNG, WebP, GIF, BMP, TIFF • Máx. 50MB cada una • 500MB total"
+    },
+    "presets": {
+      "title": "Presets",
+      "description": "Elige un preset o personaliza tus propios ajustes",
+      "custom": "Ajustes personalizados"
+    },
+    "operations": {
+      "title": "Operaciones",
+      "resize": "Redimensionar",
+      "compress": "Comprimir",
+      "convert": "Convertir formato",
+      "rename": "Renombrar archivos",
+      "formatOptions": {
+        "webp": "WebP",
+        "jpeg": "JPEG",
+        "png": "PNG",
+        "original": "Mantener original"
+      }
+    },
+    "preview": {
+      "title": "Vista previa y resultados",
+      "original": "Original",
+      "processed": "Procesado",
+      "comparison": "Comparación",
+      "noPreview": "Selecciona archivos e inicia el procesamiento para ver resultados"
+    },
+    "actions": {
+      "process": "Procesar imágenes",
+      "processing": "Procesando...",
+      "cancel": "Cancelar",
+      "downloadAll": "Descargar todo",
+      "downloadZip": "Descargar ZIP",
+      "clearResults": "Limpiar resultados"
+    },
+    "stats": {
+      "filesProcessed": "Archivos procesados",
+      "totalReduction": "Reducción total de tamaño",
+      "averageReduction": "Reducción media",
+      "timeElapsed": "Tiempo transcurrido"
+    },
+    "errors": {
+      "noFiles": "Por favor, añade al menos una imagen",
+      "processingFailed": "Error al procesar algunas imágenes",
+      "fileTooLarge": "El archivo supera el límite de 50MB",
+      "unsupportedFormat": "Formato de archivo no compatible",
+      "memoryError": "Memoria insuficiente. Intenta con menos archivos o imágenes más pequeñas.",
+      "genericError": "Error durante el procesamiento"
+    }
+  },
+  "imageCompressor": {
+    "title": "Compresor de Imágenes",
+    "subtitle": "Reduce el tamaño de archivo de imágenes manteniendo la calidad visual",
+    "description": "Comprime imágenes JPEG, PNG y WebP con calidad ajustable. Perfecto para optimización web, adjuntos de email y ahorro de almacenamiento.",
+    "features": [
+      "Control de calidad ajustable (10-100%)",
+      "Comparación de tamaño en tiempo real",
+      "Soporte compresión por lotes",
+      "Preserva metadatos opcionalmente",
+      "Descarga individual o como ZIP"
+    ],
+    "useCases": [
+      "Optimiza imágenes para carga web más rápida",
+      "Reduce tamaño de adjuntos para email",
+      "Ahorra espacio de almacenamiento",
+      "Prepara imágenes para redes sociales"
+    ],
+    "faq": [
+      {
+        "question": "¿Cuánto puedo comprimir una imagen?",
+        "answer": "Típicamente 40-80% de reducción con pérdida mínima de calidad. Los resultados varían según contenido y formato."
+      },
+      {
+        "question": "¿La compresión reduce las dimensiones de la imagen?",
+        "answer": "No. La compresión reduce el tamaño de archivo optimizando la codificación, no cambiando las dimensiones en píxeles."
+      },
+      {
+        "question": "¿Hay vista previa de calidad?",
+        "answer": "Sí, puedes comparar original y comprimido lado a lado antes de descargar."
+      }
+    ]
+  },
+  "imageToWebp": {
+    "title": "Conversor a WebP",
+    "subtitle": "Convierte imágenes a WebP para rendimiento web óptimo",
+    "description": "Convierte imágenes JPEG, PNG, GIF, BMP y TIFF a formato WebP. WebP proporciona compresión superior con mejor calidad que JPEG y PNG.",
+    "features": [
+      "Convierte desde JPG, PNG, GIF, BMP, TIFF",
+      "Opciones WebP con y sin pérdida",
+      "Calidad ajustable",
+      "Conversión por lotes",
+      "Preservación de fondo transparente"
+    ],
+    "useCases": [
+      "Mejora Core Web Vitals del sitio",
+      "Reduce costos de ancho de banda",
+      "Tiempos de carga más rápidos",
+      "Compatibilidad con navegadores modernos"
+    ],
+    "faq": [
+      {
+        "question": "¿Qué es WebP?",
+        "answer": "WebP es un formato de imagen moderno desarrollado por Google que proporciona compresión superior sin pérdida y con pérdida para imágenes web."
+      },
+      {
+        "question": "¿WebP es compatible en todas partes?",
+        "answer": "WebP es compatible en todos los navegadores modernos (Chrome, Firefox, Safari, Edge) desde 2018. Para navegadores antiguos, se recomiendan formatos de respaldo."
+      },
+      {
+        "question": "¿WebP soporta transparencia?",
+        "answer": "Sí, WebP soporta transparencia alfa (como PNG) con mejor compresión."
+      }
+    ]
+  },
+  "imageResizer": {
+    "title": "Redimensionador de Imágenes",
+    "subtitle": "Redimensiona imágenes a dimensiones exactas",
+    "description": "Redimensiona imágenes por dimensiones en píxeles, porcentaje o tamaños predefinidos. Mantén proporción o recorta para ajustar. Procesa múltiples imágenes a la vez.",
+    "features": [
+      "Redimensiona por ancho, alto o porcentaje",
+      "Opción mantener proporción",
+      "Recortar para dimensiones exactas",
+      "Tamaños predefinidos para redes sociales y web",
+      "Procesamiento por lotes con descarga ZIP"
+    ],
+    "useCases": [
+      "Prepara fotos de producto para ecommerce",
+      "Crea contenido para redes sociales",
+      "Optimiza imágenes para layouts web",
+      "Genera miniaturas"
+    ],
+    "faq": [
+      {
+        "question": "¿Redimensionar reduce la calidad?",
+        "answer": "Reducir tamaño mantiene calidad. Agrandar puede introducir borrosidad. Para mejores resultados, usa imágenes de alta resolución como origen."
+      },
+      {
+        "question": "¿Puedo redimensionar sin recortar?",
+        "answer": "Sí, activa 'Mantener proporción' para redimensionar proporcionalmente sin recortar."
+      },
+      {
+        "question": "¿Cuáles son los límites de dimensión?",
+        "answer": "Máximo 8192x8192 píxeles. Mínimo 1x1 píxel."
+      }
+    ]
+  },
+  "bulkImageConverter": {
+    "title": "Conversor de Imágenes Masivo",
+    "subtitle": "Convierte múltiples imágenes entre formatos",
+    "description": "Convierte lotes de imágenes entre formatos JPEG, PNG, WebP, GIF, BMP y TIFF. Aplica ajustes consistentes en todos los archivos.",
+    "features": [
+      "Convierte entre todos los formatos principales",
+      "Procesa hasta 50 imágenes por lote",
+      "Ajustes de calidad consistentes",
+      "Preservar o eliminar metadatos",
+      "Descarga ZIP para resultados"
+    ],
+    "useCases": [
+      "Estandariza formatos para CMS",
+      "Convierte formatos legacy a modernos",
+      "Prepara assets para diferentes plataformas",
+      "Optimización de archivos"
+    ],
+    "faq": [
+      {
+        "question": "¿Puedo convertir GIFs animados?",
+        "answer": "GIF a formatos estáticos convierte solo el primer frame. Para WebP animado, usa herramientas especializadas."
+      },
+      {
+        "question": "¿La conversión preserva datos EXIF?",
+        "answer": "Por defecto, los metadatos se preservan. Puedes elegir eliminarlos por privacidad o reducción de tamaño."
+      }
+    ]
+  },
+  "pdfMerger": {
+    "title": "Combinar PDF",
+    "subtitle": "Une múltiples archivos PDF en uno",
+    "description": "Combina documentos PDF en cualquier orden. Reordena páginas, elimina páginas no deseadas y crea un PDF único organizado. Todo el procesamiento ocurre localmente.",
+    "features": [
+      "Arrastra para reordenar archivos",
+      "Reordenación a nivel de página",
+      "Eliminar páginas específicas",
+      "Combina hasta 50 PDFs",
+      "Sin límite de tamaño para procesamiento local"
+    ],
+    "useCases": [
+      "Combina documentos escaneados",
+      "Une facturas y recibos",
+      "Crea portfolios desde múltiples PDFs",
+      "Compila artículos de investigación"
+    ],
+    "faq": [
+      {
+        "question": "¿Mis PDFs se suben a servidores?",
+        "answer": "No. Toda la combinación ocurre en tu navegador usando pdf-lib. Tus documentos nunca salen de tu dispositivo."
+      },
+      {
+        "question": "¿Puedo reordenar páginas dentro de un PDF?",
+        "answer": "Sí, puedes expandir cada PDF y arrastrar páginas individuales para reordenarlas antes de combinar."
+      },
+      {
+        "question": "¿Hay límite de páginas?",
+        "answer": "Límite práctico depende de memoria del navegador. Para PDFs muy grandes (500+ páginas), considera dividir primero."
+      }
+    ]
+  },
+  "pdfSplitter": {
+    "title": "Dividir PDF",
+    "subtitle": "Separa PDF en archivos individuales",
+    "description": "Extrae páginas de documentos PDF. Divide por rangos de páginas, extrae páginas individuales o separa cada página en un archivo distinto. Procesamiento local en tu navegador.",
+    "features": [
+      "Divide por rangos de páginas (ej. 1-5, 8, 10-15)",
+      "Extrae cada página como archivo separado",
+      "Elimina páginas no deseadas",
+      "Vista previa de páginas antes de dividir",
+      "Descarga como ZIP"
+    ],
+    "useCases": [
+      "Extrae capítulos específicos de libros",
+      "Separa PDFs escaneados multi-documento",
+      "Crea facturas individuales de lote",
+      "Elimina páginas confidenciales antes de compartir"
+    ],
+    "faq": [
+      {
+        "question": "¿Puedo dividir PDFs cifrados?",
+        "answer": "PDFs protegidos con contraseña no pueden procesarse. Elimina la protección primero con un desbloqueador PDF."
+      },
+      {
+        "question": "¿Cómo especifico rangos de páginas?",
+        "answer": "Usa formato como '1-5, 8, 10-15' para páginas 1 a 5, página 8, y páginas 10 a 15."
+      }
+    ]
+  },
+  "wordCounter": {
+    "title": "Contador de Palabras",
+    "subtitle": "Cuenta palabras, caracteres y tiempo de lectura",
+    "description": "Cuenta instantáneamente palabras, caracteres (con y sin espacios), frases, párrafos y tiempo estimado de lectura. Perfecto para escritores, estudiantes y creadores de contenido.",
+    "features": [
+      "Conteo en tiempo real mientras escribes",
+      "Palabras, caracteres, frases, párrafos",
+      "Estimación de tiempo de lectura",
+      "Estimación de tiempo de habla",
+      "Análisis de densidad de palabras clave",
+      "Copiar/pegar o escribir directamente"
+    ],
+    "useCases": [
+      "Cumple requisitos de conteo de palabras",
+      "Optimiza contenido para SEO",
+      "Estima tiempo de lectura para artículos",
+      "Verifica límites de caracteres para redes sociales"
+    ],
+    "faq": [
+      {
+        "question": "¿Cómo se calcula el tiempo de lectura?",
+        "answer": "Basado en velocidad media de lectura adulta de 200 palabras por minuto. Ajustado por complejidad del contenido."
+      },
+      {
+        "question": "¿Mi texto se envía a vuestros servidores?",
+        "answer": "No. Todo el conteo ocurre localmente en tu navegador. Tu texto nunca sale de tu dispositivo."
+      }
+    ]
+  },
+  "jsonFormatter": {
+    "title": "Formateador JSON",
+    "subtitle": "Formatea, valida y embellece JSON",
+    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura JSON, minifica JSON formateado y detecta errores con números de línea. Esencial para desarrolladores y depuración de APIs.",
+    "features": [
+      "Impresión bonita con sangría",
+      "Resaltado de sintaxis",
+      "Detección de errores con números de línea",
+      "Minificar JSON",
+      "Copiar resultado formateado",
+      "Descargar como archivo .json"
+    ],
+    "useCases": [
+      "Depura respuestas de API",
+      "Formatea archivos de configuración",
+      "Valida JSON antes de despliegue",
+      "Lee JSON minificado de producción"
+    ],
+    "faq": [
+      {
+        "question": "¿Maneja archivos JSON grandes?",
+        "answer": "Sí, hasta ~10MB según memoria del navegador. Para archivos mayores, considera herramientas de escritorio."
+      },
+      {
+        "question": "¿Soporta JSON5 o comentarios?",
+        "answer": "Solo JSON estándar. Comentarios y comas finales mostrarán como errores."
+      }
+    ]
+  },
+  "qrCodeGenerator": {
+    "title": "Generador de Códigos QR",
+    "subtitle": "Crea códigos QR para URLs, texto, WiFi y más",
+    "description": "Genera códigos QR instantáneamente para webs, info de contacto, redes WiFi, eventos de calendario, SMS, email y texto plano. Personaliza colores, tamaño y corrección de errores.",
+    "features": [
+      "Múltiples tipos de datos (URL, Texto, WiFi, vCard, Email, SMS, Calendario)",
+      "Colores y tamaño personalizables",
+      "Niveles de corrección de errores (L, M, Q, H)",
+      "Descarga como PNG o SVG",
+      "Alta resolución para impresión"
+    ],
+    "useCases": [
+      "Materiales marketing y tarjetas de visita",
+      "Compartir red WiFi",
+      "Check-in de eventos y entradas",
+      "Embalaje y etiquetas de producto",
+      "Menús de restaurante y pedidos"
+    ],
+    "faq": [
+      {
+        "question": "¿Los códigos QR expiran?",
+        "answer": "Los códigos QR en sí no expiran. Sin embargo, si enlazan a una URL, el destino debe seguir activo."
+      },
+      {
+        "question": "¿Qué tamaño usar para impresión?",
+        "answer": "Mínimo 2x2 cm (0.8x0.8 in) para escaneo fiable. Usa SVG para escalabilidad infinita."
+      },
+      {
+        "question": "¿Puedo rastrear escaneos?",
+        "answer": "Esta herramienta genera códigos QR estáticos. Para rastreo, usa un acortador URL con analíticas como destino."
+      }
+    ]
+  },
+  "passwordGenerator": {
+    "title": "Generador de Contraseñas",
+    "subtitle": "Genera contraseñas seguras aleatorias",
+    "description": "Crea contraseñas criptográficamente seguras con longitud, conjuntos de caracteres y entropía personalizables. Genera múltiples contraseñas a la vez. Toda la generación ocurre localmente.",
+    "features": [
+      "Longitud ajustable (4-128 caracteres)",
+      "Opciones de conjunto de caracteres (mayúsculas, minúsculas, números, símbolos)",
+      "Excluir caracteres ambiguos",
+      "Generar múltiples contraseñas",
+      "Indicador de entropía/fuerza",
+      "Copiar individualmente o todas a la vez"
+    ],
+    "useCases": [
+      "Crea contraseñas fuertes para cuentas",
+      "Genera claves API y tokens",
+      "Contraseñas de red WiFi",
+      "Credenciales de base de datos y servidores"
+    ],
+    "faq": [
+      {
+        "question": "¿Las contraseñas se envían a vuestros servidores?",
+        "answer": "Absolutamente no. La generación usa Web Crypto API localmente. Nunca vemos ni guardamos tus contraseñas."
+      },
+      {
+        "question": "¿Qué hace una contraseña fuerte?",
+        "answer": "Longitud (12+ chars), tipos de caracteres mixtos, aleatoriedad. Esta herramienta usa generación criptográficamente segura."
+      },
+      {
+        "question": "¿Puedo generar contraseñas pronunciables?",
+        "answer": "Actualmente solo contraseñas de caracteres aleatorios. Generación de frases de paso próximamente."
+      }
+    ]
+  },
+  "percentageCalculator": {
+    "title": "Calculadora de Porcentajes",
+    "subtitle": "Calcula porcentajes, aumentos y disminuciones",
+    "description": "Cálculos rápidos de porcentajes: encuentra porcentajes de números, calcula aumento/disminución porcentual, encuentra valores originales y más. Resultados instantáneos mientras escribes.",
+    "features": [
+      "X% de Y",
+      "X es qué % de Y",
+      "Aumento/disminución porcentual",
+      "Valor original desde porcentaje",
+      "Diferencia porcentual entre dos valores",
+      "Cálculo instantáneo"
+    ],
+    "useCases": [
+      "Calcula descuentos e IVA",
+      "Determina porcentajes de notas",
+      "Analiza métricas de negocio",
+      "Planificación financiera"
+    ],
+    "faq": [
+      {
+        "question": "¿Cómo calculo una propina?",
+        "answer": "Usa 'X% de Y' donde X es % de propina (ej. 15) e Y es importe de la cuenta."
+      },
+      {
+        "question": "¿Cómo calcular aumento porcentual?",
+        "answer": "Usa 'Aumento porcentual' con valores original y nuevo. Fórmula: ((Nuevo - Original) / Original) × 100"
+      }
+    ]
+  },
+  "pdfMerger": {
+    "title": "Combinar PDF",
+    "subtitle": "Une múltiples archivos PDF en uno",
+    "description": "Combina documentos PDF en cualquier orden. Reordena páginas, elimina páginas no deseadas y crea un PDF único organizado. Todo el procesamiento ocurre localmente.",
+    "features": [
+      "Arrastra para reordenar archivos",
+      "Reordenación a nivel de página",
+      "Eliminar páginas específicas",
+      "Combina hasta 50 PDFs",
+      "Sin límite de tamaño para procesamiento local"
+    ],
+    "useCases": [
+      "Combina documentos escaneados",
+      "Une facturas y recibos",
+      "Crea portfolios desde múltiples PDFs",
+      "Compila artículos de investigación"
+    ],
+    "faq": [
+      {
+        "question": "¿Mis PDFs se suben a servidores?",
+        "answer": "No. Toda la combinación ocurre en tu navegador usando pdf-lib. Tus documentos nunca salen de tu dispositivo."
+      },
+      {
+        "question": "¿Puedo reordenar páginas dentro de un PDF?",
+        "answer": "Sí, puedes expandir cada PDF y arrastrar páginas individuales para reordenarlas antes de combinar."
+      },
+      {
+        "question": "¿Hay límite de páginas?",
+        "answer": "Límite práctico depende de memoria del navegador. Para PDFs muy grandes (500+ páginas), considera dividir primero."
+      }
+    ]
+  },
+  "pdfSplitter": {
+    "title": "Dividir PDF",
+    "subtitle": "Separa PDF en archivos individuales",
+    "description": "Extrae páginas de documentos PDF. Divide por rangos de páginas, extrae páginas individuales o separa cada página en un archivo distinto. Procesamiento local en tu navegador.",
+    "features": [
+      "Divide por rangos de páginas (ej. 1-5, 8, 10-15)",
+      "Extrae cada página como archivo separado",
+      "Elimina páginas no deseadas",
+      "Vista previa de páginas antes de dividir",
+      "Descarga como ZIP"
+    ],
+    "useCases": [
+      "Extrae capítulos específicos de libros",
+      "Separa PDFs escaneados multi-documento",
+      "Crea facturas individuales de lote",
+      "Elimina páginas confidenciales antes de compartir"
+    ],
+    "faq": [
+      {
+        "question": "¿Puedo dividir PDFs cifrados?",
+        "answer": "PDFs protegidos con contraseña no pueden procesarse. Elimina la protección primero con un desbloqueador PDF."
+      },
+      {
+        "question": "¿Cómo especifico rangos de páginas?",
+        "answer": "Usa formato como '1-5, 8, 10-15' para páginas 1 a 5, página 8, y páginas 10 a 15."
+      }
+    ]
+  },
+  "wordCounter": {
+    "title": "Contador de Palabras",
+    "subtitle": "Cuenta palabras, caracteres y tiempo de lectura",
+    "description": "Cuenta instantáneamente palabras, caracteres (con y sin espacios), frases, párrafos y tiempo estimado de lectura. Perfecto para escritores, estudiantes y creadores de contenido.",
+    "features": [
+      "Conteo en tiempo real mientras escribes",
+      "Palabras, caracteres, frases, párrafos",
+      "Estimación de tiempo de lectura",
+      "Estimación de tiempo de habla",
+      "Análisis de densidad de palabras clave",
+      "Copiar/pegar o escribir directamente"
+    ],
+    "useCases": [
+      "Cumple requisitos de conteo de palabras",
+      "Optimiza contenido para SEO",
+      "Estima tiempo de lectura para artículos",
+      "Verifica límites de caracteres para redes sociales"
+    ],
+    "faq": [
+      {
+        "question": "¿Cómo se calcula el tiempo de lectura?",
+        "answer": "Basado en velocidad media de lectura adulta de 200 palabras por minuto. Ajustado por complejidad del contenido."
+      },
+      {
+        "question": "¿Mi texto se envía a vuestros servidores?",
+        "answer": "No. Todo el conteo ocurre localmente en tu navegador. Tu texto nunca sale de tu dispositivo."
+      }
+    ]
+  },
+  "jsonFormatter": {
+    "title": "Formateador JSON",
+    "subtitle": "Formatea, valida y embellece JSON",
+    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura JSON, minifica JSON formateado y detecta errores con números de línea. Esencial para desarrolladores y depuración de APIs.",
+    "features": [
+      "Impresión bonita con sangría",
+      "Resaltado de sintaxis",
+      "Detección de errores con números de línea",
+      "Minificar JSON",
+      "Copiar resultado formateado",
+      "Descargar como archivo .json"
+    ],
+    "useCases": [
+      "Depura respuestas de API",
+      "Formatea archivos de configuración",
+      "Valida JSON antes de despliegue",
+      "Lee JSON minificado de producción"
+    ],
+    "faq": [
+      {
+        "question": "¿Maneja archivos JSON grandes?",
+        "answer": "Sí, hasta ~10MB según memoria del navegador. Para archivos mayores, considera herramientas de escritorio."
+      },
+      {
+        "question": "¿Soporta JSON5 o comentarios?",
+        "answer": "Solo JSON estándar. Comentarios y comas finales mostrarán como errores."
+      }
+    ]
+  },
+  "qrCodeGenerator": {
+    "title": "Generador de Códigos QR",
+    "subtitle": "Crea códigos QR para URLs, texto, WiFi y más",
+    "description": "Genera códigos QR instantáneamente para webs, info de contacto, redes WiFi, eventos de calendario, SMS, email y texto plano. Personaliza colores, tamaño y corrección de errores.",
+    "features": [
+      "Múltiples tipos de datos (URL, Texto, WiFi, vCard, Email, SMS, Calendario)",
+      "Colores y tamaño personalizables",
+      "Niveles de corrección de errores (L, M, Q, H)",
+      "Descarga como PNG o SVG",
+      "Alta resolución para impresión"
+    ],
+    "useCases": [
+      "Materiales marketing y tarjetas de visita",
+      "Compartir red WiFi",
+      "Check-in de eventos y entradas",
+      "Embalaje y etiquetas de producto",
+      "Menús de restaurante y pedidos"
+    ],
+    "faq": [
+      {
+        "question": "¿Los códigos QR expiran?",
+        "answer": "Los códigos QR en sí no expiran. Sin embargo, si enlazan a una URL, el destino debe seguir activo."
+      },
+      {
+        "question": "¿Qué tamaño usar para impresión?",
+        "answer": "Mínimo 2x2 cm (0.8x0.8 in) para escaneo fiable. Usa SVG para escalabilidad infinita."
+      },
+      {
+        "question": "¿Puedo rastrear escaneos?",
+        "answer": "Esta herramienta genera códigos QR estáticos. Para rastreo, usa un acortador URL con analíticas como destino."
+      }
+    ]
+  },
+  "passwordGenerator": {
+    "title": "Generador de Contraseñas",
+    "subtitle": "Genera contraseñas seguras aleatorias",
+    "description": "Crea contraseñas criptográficamente seguras con longitud, conjuntos de caracteres y entropía personalizables. Genera múltiples contraseñas a la vez. Toda la generación ocurre localmente.",
+    "features": [
+      "Longitud ajustable (4-128 caracteres)",
+      "Opciones de conjunto de caracteres (mayúsculas, minúsculas, números, símbolos)",
+      "Excluir caracteres ambiguos",
+      "Generar múltiples contraseñas",
+      "Indicador de entropía/fuerza",
+      "Copiar individualmente o todas a la vez"
+    ],
+    "useCases": [
+      "Crea contraseñas fuertes para cuentas",
+      "Genera claves API y tokens",
+      "Contraseñas de red WiFi",
+      "Credenciales de base de datos y servidores"
+    ],
+    "faq": [
+      {
+        "question": "¿Las contraseñas se envían a vuestros servidores?",
+        "answer": "Absolutamente no. La generación usa Web Crypto API localmente. Nunca vemos ni guardamos tus contraseñas."
+      },
+      {
+        "question": "¿Qué hace una contraseña fuerte?",
+        "answer": "Longitud (12+ chars), tipos de caracteres mixtos, aleatoriedad. Esta herramienta usa generación criptográficamente segura."
+      },
+      {
+        "question": "¿Puedo generar contraseñas pronunciables?",
+        "answer": "Actualmente solo contraseñas de caracteres aleatorios. Generación de frases de paso próximamente."
+      }
+    ]
+  },
+  "categories": {
+    "image": {
+      "title": "Herramientas de Imagen",
+      "description": "Procesa, convierte y optimiza imágenes para web, redes sociales e impresión"
+    },
+    "pdf": {
+      "title": "Herramientas PDF",
+      "description": "Combina, divide y gestiona documentos PDF"
+    },
+    "text": {
+      "title": "Herramientas de Texto",
+      "description": "Formatea, cuenta y transforma contenido de texto"
+    },
+    "developer": {
+      "title": "Herramientas para Desarrolladores",
+      "description": "Utilidades para desarrolladores y flujos técnicos"
+    },
+    "calculators": {
+      "title": "Calculadoras",
+      "description": "Cálculos rápidos para necesidades diarias"
+    },
+    "productivity": {
+      "title": "Herramientas de Productividad",
+      "description": "Herramientas para impulsar tu productividad diaria"
+    }
+  },
+  "about": {
+    "title": "Sobre Toolora",
+    "mission": "Nuestra Misión",
+    "missionText": "Proporcionar herramientas online gratuitas, rápidas y respetuosas con la privacidad que cualquiera pueda usar sin barreras. Creemos que las utilidades útiles deben ser accesibles para todos, en todas partes.",
+    "values": {
+      "title": "Nuestros Valores",
+      "items": [
+        {
+          "title": "Privacidad ante todo",
+          "description": "Tus datos se quedan en tu dispositivo. Procesamos localmente siempre que es técnicamente posible."
+        },
+        {
+          "title": "Sin barreras",
+          "description": "Sin cuentas, sin muros de pago, sin registros forzados. Solo herramientas que funcionan."
+        },
+        {
+          "title": "Calidad sobre cantidad",
+          "description": "Construimos menos herramientas pero las hacemos excepcionalmente bien. Cada herramienta resuelve un problema real."
+        },
+        {
+          "title": "Abierto y accesible",
+          "description": "Soporte multi-idioma, diseño responsive y cumplimiento de estándares web."
+        }
+      ]
+    },
+    "team": {
+      "title": "El Equipo",
+      "description": "Toolora está construido por un pequeño equipo de desarrolladores y diseñadores que aman crear herramientas útiles. Somos independientes, autofinanciados y comprometidos a mantener nuestras herramientas gratuitas."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "¿Tienes comentarios, sugerencias o quieres reportar un problema? Nos encantaría saber de ti.",
+      "email": "hello@toolora.com"
+    }
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Nos encantaría saber de ti",
+    "form": {
+      "name": "Nombre",
+      "email": "Email",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "success": "¡Mensaje enviado correctamente!",
+      "error": "Error al enviar el mensaje. Por favor, inténtalo de nuevo."
+    },
+    "info": {
+      "email": "Email",
+      "responseTime": "Normalmente respondemos en 24-48 horas",
+      "github": "GitHub Issues",
+      "githubDesc": "Para reportes de bugs y solicitudes de funciones"
+    }
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "lastUpdated": "Última actualización: Enero 2025",
+    "intro": "Toolora (\"nosotros\", \"nuestro\", \"nos\") está comprometido con proteger tu privacidad. Esta política explica cómo manejamos la información cuando usas nuestras herramientas.",
+    "sections": [
+      {
+        "title": "Datos que recopilamos",
+        "content": "No recopilamos información personal a través de nuestras herramientas. La mayoría procesan datos enteramente en tu navegador. Podemos recopilar analíticas anónimas de uso via Umami (ver sección Analíticas)."
+      },
+      {
+        "title": "Procesamiento local",
+        "content": "Nuestras herramientas de imagen, PDF y texto procesan archivos localmente en tu navegador usando APIs Web. Tus archivos nunca se suben a nuestros servidores a menos que se indique explícitamente para una herramienta específica."
+      },
+      {
+        "title": "Analíticas",
+        "content": "Usamos Umami Analytics para entender el uso del sitio. Umami no usa cookies, no rastrea datos personales y anonimiza direcciones IP. Ningún contenido de archivo o entrada de usuario se envía a analíticas."
+      },
+      {
+        "title": "Servicios de terceros",
+        "content": "Usamos Vercel para hosting y Cloudflare para DNS. Estos proveedores pueden recopilar logs estándar de servidor (IP, user agent, timestamps) para seguridad y rendimiento."
+      },
+      {
+        "title": "Cookies",
+        "content": "No usamos cookies de marketing, publicidad o rastreo. Cookies esenciales pueden usarse para funcionalidad del sitio (ej. preferencia de idioma, estado de consentimiento). Ver nuestra Política de Cookies para detalles."
+      },
+      {
+        "title": "Tus derechos",
+        "content": "Como no recopilamos datos personales a través de herramientas, típicamente no hay datos personales para acceder, rectificar o eliminar. Para datos de analíticas, contáctanos."
+      },
+      {
+        "title": "Cambios",
+        "content": "Podemos actualizar esta política. Los cambios se publicarán aquí con fecha actualizada. El uso continuado constituye aceptación."
+      },
+      {
+        "title": "Contacto",
+        "content": "¿Preguntas sobre esta política? Contacta en privacy@toolora.com"
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Política de Cookies",
+    "lastUpdated": "Última actualización: Enero 2025",
+    "intro": "Esta política explica cómo Toolora usa cookies y tecnologías similares.",
+    "sections": [
+      {
+        "title": "Qué son las cookies",
+        "content": "Las cookies son pequeños archivos de texto almacenados en tu dispositivo al visitar una web. Ayudan a que los sitios funcionen y entiendan el uso."
+      },
+      {
+        "title": "Cookies que usamos",
+        "content": "No usamos cookies de marketing, publicidad o rastreo. Podemos usar cookies esenciales para funcionalidad del sitio (ej. preferencia de idioma, estado de consentimiento). Umami Analytics no usa cookies."
+      },
+      {
+        "title": "Cookies de terceros",
+        "content": "No establecemos cookies de terceros. Futura integración AdSense requeriría consentimiento per GDPR/ePrivacy."
+      },
+      {
+        "title": "Gestionar cookies",
+        "content": "Puedes controlar cookies en la configuración de tu navegador. Bloquear cookies esenciales puede romper funcionalidad del sitio."
+      },
+      {
+        "title": "Consentimiento",
+        "content": "Solo establecemos cookies no esenciales con tu consentimiento explícito. Implementación actual: sin cookies no esenciales."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos de Servicio",
+    "lastUpdated": "Última actualización: Enero 2025",
+    "intro": "Al usar Toolora, aceptas estos términos. Por favor, léelos con atención.",
+    "sections": [
+      {
+        "title": "Uso de las herramientas",
+        "content": "Nuestras herramientas se proporcionan gratis para uso personal y comercial. No puedes usarlas para actividades ilegales, dañar a otros o violar derechos de propiedad intelectual."
+      },
+      {
+        "title": "Sin garantía",
+        "content": "Las herramientas se proporcionan \"tal cual\" sin garantías de ningún tipo. No garantizamos exactitud, fiabilidad o idoneidad para un propósito particular. Úsalas bajo tu propio riesgo."
+      },
+      {
+        "title": "Limitación de responsabilidad",
+        "content": "No somos responsables de daños derivados del uso de nuestras herramientas, incluyendo pérdida de datos, interrupción de negocio o daños indirectos. Responsabilidad máxima limitada a lo que pagaste (cero)."
+      },
+      {
+        "title": "Propiedad intelectual",
+        "content": "Marca Toolora, diseño y código son nuestra propiedad. Archivos procesados y sus salidas te pertenecen. No reclamamos derechos sobre tu contenido."
+      },
+      {
+        "title": "Modificaciones",
+        "content": "Podemos modificar, suspender o discontinuar herramientas en cualquier momento sin aviso. Nos esforzamos por mantener compatibilidad."
+      },
+      {
+        "title": "Ley aplicable",
+        "content": "Estos términos se rigen por las leyes de España. Disputas resueltas en juzgados de Barcelona."
+      },
+      {
+        "title": "Contacto",
+        "content": "¿Preguntas sobre estos términos? Contacta en legal@toolora.com"
+      }
+    ]
+  },
+  "seo": {
+    "defaultTitle": "Toolora - Herramientas gratuitas. Fáciles y rápidas.",
+    "defaultDescription": "Herramientas online gratuitas para procesamiento de imágenes, manipulación de PDF y productividad. Sin registro, sin marcas de agua, enfocadas en privacidad. Disponible en inglés y español.",
+    "ogTitle": "Toolora - Herramientas online gratuitas",
+    "ogDescription": "Procesa imágenes, PDFs y texto sin subidas. Sin registro, sin marcas de agua, sin rastreo.",
+    "twitterCard": "summary_large_image"
+  },
+  "ads": {
+    "adSlot": "Publicidad",
+    "adLabel": "Patrocinado"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Últimas actualizaciones, tutoriales y consejos del equipo de Toolora.",
+    "morePosts": "Próximamente más artículos. ¡Vuelve a visitarnos!",
+    "tryTools": "Prueba nuestras herramientas"
+  },
+  "help": {
+    "title": "Centro de Ayuda",
+    "subtitle": "Encuentra respuestas a preguntas frecuentes sobre Toolora. Aprende a usar nuestras herramientas, soluciona problemas y obtén soporte.",
+    "searchPlaceholder": "Buscar artículos de ayuda...",
+    "contactSupport": "Contactar Soporte",
+    "stillNeedHelp": "¿Sigues necesitando ayuda?",
+    "contactDescription": "¿No encuentras lo que buscas? Nuestro equipo está aquí para ayudarte.",
+    "emailUs": "Envíanos un email",
+    "githubIssues": "Issues en GitHub"
+  }
+}
