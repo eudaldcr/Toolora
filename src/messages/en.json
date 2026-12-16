@@ -33,6 +33,7 @@
     "filesSelected": "files selected",
     "removeFile": "Remove file",
     "clearAll": "Clear all",
+    "clear": "Clear",
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "originalSize": "Original size",
@@ -58,6 +59,14 @@
     "copied": "Copied!",
     "copy": "Copy",
     "copiedToClipboard": "Copied to clipboard",
+    "indent": "Indentation",
+    "sortKeys": "Sort keys",
+    "minify": "Minify",
+    "loadFile": "Load from file",
+    "enterJson": "Enter JSON to validate",
+    "valid": "Valid JSON",
+    "readyToCopy": "Ready to copy or download",
+    "lossless": "Lossless compression",
     "errors": {
       "noFiles": "Please add at least one file",
       "genericError": "An error occurred during processing"
@@ -65,7 +74,8 @@
     "filesProcessed": "Files processed",
     "totalReduction": "Total size reduction",
     "averageReduction": "Average reduction",
-    "error": "Errors"
+    "error": "Errors",
+    "cancelled": "Cancelled"
   },
   "header": {
     "logo": "Toolora",
@@ -94,7 +104,7 @@
     "resources": "Resources",
     "blog": "Blog",
     "help": "Help Center",
-    "copyright": "© 2025 Toolora. All rights reserved.",
+    "copyright": "© 2026 Toolora. All rights reserved.",
     "madeWith": "Made with care for creators everywhere."
   },
   "home": {
@@ -213,6 +223,11 @@
       "compress": "Compress",
       "convert": "Convert Format",
       "rename": "Rename Files",
+      "maintainAspectRatio": "Maintain aspect ratio",
+      "customDimensions": "Custom dimensions",
+      "width": "Width",
+      "height": "Height",
+      "format": "Format",
       "formatOptions": {
         "webp": "WebP",
         "jpeg": "JPEG",
@@ -355,7 +370,8 @@
       "Batch process up to 50 images",
       "Consistent quality settings",
       "Preserve or remove metadata",
-      "ZIP download for results"
+      "ZIP download for results",
+      "Privacy-focused local processing"
     ],
     "useCases": [
       "Standardize image formats for CMS",
@@ -371,6 +387,14 @@
       {
         "question": "Does conversion preserve EXIF data?",
         "answer": "By default, metadata is preserved. You can choose to strip it for privacy or file size reduction."
+      },
+      {
+        "question": "What formats are supported?",
+        "answer": "JPEG, PNG, WebP, GIF, BMP, and TIFF formats are supported for conversion."
+      },
+      {
+        "question": "Is there a file size limit?",
+        "answer": "Each file can be up to 50MB, with a total of 500MB per batch."
       }
     ]
   },
@@ -587,6 +611,169 @@
       }
     ]
   },
+  "pdfToWord": {
+    "title": "PDF to Word",
+    "subtitle": "Convert PDF to editable Word document",
+    "description": "Extract text, tables, and formatting from PDF files and convert them to editable .docx documents. All processing happens locally in your browser.",
+    "features": [
+      "Extract text with formatting preserved",
+      "Convert tables to Word tables",
+      "Support for multi-page PDFs",
+      "Download as .docx file",
+      "No file uploads - fully local processing"
+    ],
+    "useCases": [
+      "Edit PDF content in Word",
+      "Extract data from PDF reports",
+      "Convert invoices to editable format",
+      "Modify contracts and agreements"
+    ],
+    "faq": [
+      {
+        "question": "Is my PDF uploaded to a server?",
+        "answer": "No. All conversion happens in your browser using pdf-lib. Your documents never leave your device."
+      },
+      {
+        "question": "Will formatting be perfectly preserved?",
+        "answer": "Text extraction works well for most PDFs. Complex layouts with columns, tables, or special fonts may need manual adjustment after conversion."
+      },
+      {
+        "question": "Can I convert scanned PDFs?",
+        "answer": "Scanned PDFs (images) require OCR first. Use our Image OCR tool for scanned documents."
+      }
+    ]
+  },
+  "wordToPdf": {
+    "title": "Word to PDF",
+    "subtitle": "Convert Word documents and text to PDF",
+    "description": "Convert .docx, .doc, or plain text files to professionally formatted PDF documents. Supports custom margins, page size, and metadata.",
+    "features": [
+      "Convert .docx and .doc files",
+      "Plain text to PDF conversion",
+      "Custom page size and margins",
+      "Add document metadata (title, author)",
+      "High-quality PDF output"
+    ],
+    "useCases": [
+      "Create professional documents for sharing",
+      "Archive text content as PDF",
+      "Generate reports from templates",
+      "Convert resumes and letters to PDF"
+    ],
+    "faq": [
+      {
+        "question": "What Word formats are supported?",
+        "answer": "Both .docx (modern) and .doc (legacy) formats are supported. For best results, use .docx files."
+      },
+      {
+        "question": "Are fonts preserved?",
+        "answer": "Standard fonts are embedded. Custom fonts may be substituted with system equivalents."
+      },
+      {
+        "question": "Is there a file size limit?",
+        "answer": "Up to 50MB per file. Large documents with many images may take longer to process."
+      }
+    ]
+  },
+  "videoToLink": {
+    "title": "Video to Link",
+    "subtitle": "Create instant shareable links for video files",
+    "description": "Upload any video file and get an instant blob URL for sharing. Includes video preview player, metadata extraction, and thumbnail generation.",
+    "features": [
+      "Instant blob URL generation",
+      "Built-in video preview player",
+      "Metadata extraction (duration, resolution, codec)",
+      "Automatic thumbnail generation",
+      "Copy link with one click",
+      "Supports MP4, WebM, MOV, AVI, MKV"
+    ],
+    "useCases": [
+      "Quick video sharing without upload",
+      "Preview videos before sending",
+      "Extract video metadata",
+      "Generate thumbnails for video libraries"
+    ],
+    "faq": [
+      {
+        "question": "How long does the link last?",
+        "answer": "Blob URLs last for the duration of the browser session. They're not permanent links - for permanent sharing, upload to a hosting service."
+      },
+      {
+        "question": "What's the maximum file size?",
+        "answer": "Browser memory limits apply. Recommended max: 500MB for smooth playback."
+      },
+      {
+        "question": "Can I download the video from the link?",
+        "answer": "Yes, the preview player includes a download option. The blob URL can also be used directly in a new tab."
+      }
+    ]
+  },
+  "videoToMp3": {
+    "title": "Video to MP3",
+    "subtitle": "Extract audio from video files",
+    "description": "Extract audio tracks from MP4, WebM, MOV, and other video formats. Convert to MP3 or WAV with adjustable quality. All processing happens in your browser.",
+    "features": [
+      "Extract audio from MP4, WebM, MOV, AVI, MKV",
+      "Output as MP3 or WAV format",
+      "Adjustable bitrate (64-320 kbps)",
+      "Preserve metadata (title, artist, album)",
+      "Batch processing support",
+      "No file uploads - fully local"
+    ],
+    "useCases": [
+      "Extract music from video files",
+      "Create podcast audio from video recordings",
+      "Save audio from lectures and presentations",
+      "Convert video soundtracks to audio files"
+    ],
+    "faq": [
+      {
+        "question": "Is there quality loss?",
+        "answer": "MP3 is lossy compression. For highest quality, choose WAV output or high bitrate MP3 (256-320 kbps)."
+      },
+      {
+        "question": "Can I extract audio from YouTube videos?",
+        "answer": "This tool only works with local video files. Download the video first, then use this tool to extract audio."
+      },
+      {
+        "question": "What audio formats are supported for output?",
+        "answer": "MP3 (widely compatible) and WAV (uncompressed, highest quality)."
+      }
+    ]
+  },
+  "imageOcr": {
+    "title": "Image OCR",
+    "subtitle": "Extract text from images and screenshots",
+    "description": "Use optical character recognition (OCR) to extract text from images, screenshots, photos of documents, and scanned pages. Supports multiple languages with high accuracy.",
+    "features": [
+      "Extract text from JPG, PNG, WebP, BMP, TIFF",
+      "Multiple language support (ENG, SPA, FRA, DEU, etc.)",
+      "High accuracy OCR engine (Tesseract.js)",
+      "Copy extracted text with one click",
+      "Download as .txt file",
+      "Works offline after first load"
+    ],
+    "useCases": [
+      "Digitize printed documents and receipts",
+      "Extract text from screenshots",
+      "Copy text from images without typing",
+      "Process scanned PDF pages (as images)"
+    ],
+    "faq": [
+      {
+        "question": "How accurate is the OCR?",
+        "answer": "Accuracy depends on image quality, font clarity, and contrast. Clean, high-contrast text typically achieves 95%+ accuracy."
+      },
+      {
+        "question": "What languages are supported?",
+        "answer": "English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese, Korean, and many more (100+ languages)."
+      },
+      {
+        "question": "Does it work on handwritten text?",
+        "answer": "Best results with printed/typed text. Handwriting recognition is limited and may produce errors."
+      }
+    ]
+  },
   "pdfMerger": {
     "title": "PDF Merger",
     "subtitle": "Combine multiple PDF files into one",
@@ -777,8 +964,16 @@
       "description": "Process, convert, and optimize images for web, social media, and print"
     },
     "pdf": {
-      "title": "PDF Tools",
-      "description": "Merge, split, and manage PDF documents"
+      "title": "PDF & Documents",
+      "description": "Merge, split, convert PDF and Office documents"
+    },
+    "video": {
+      "title": "Video & Audio",
+      "description": "Extract audio, create links, process video files"
+    },
+    "ocr": {
+      "title": "OCR & Text",
+      "description": "Extract text from images, count words, format text"
     },
     "text": {
       "title": "Text Tools",

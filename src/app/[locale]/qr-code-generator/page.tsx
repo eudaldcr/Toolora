@@ -2,10 +2,12 @@
 
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Download, Copy, Trash2, FileText, ChevronDown, ChevronUp, ChevronRight, CheckCircle, AlertCircle, Loader2, X, QrCode, Image as ImageIcon, Share2, Smartphone } from 'lucide-react';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface QRCodeGeneratorTranslations {
   title: string;
@@ -35,8 +37,21 @@ const QR_TYPES: QRCodeData[] = [
 ];
 
 export default function QRCodeGeneratorPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('qrCodeGenerator');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
   const [selectedType, setSelectedType] = useState('url');
   const [inputValue, setInputValue] = useState('');
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
@@ -51,7 +66,31 @@ export default function QRCodeGeneratorPage() {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const qrCodeGeneratorT = t as unknown as QRCodeGeneratorTranslations;
+  // Build translation object - next-intl v4: call t() for each key
+  const qrCodeGeneratorT: QRCodeGeneratorTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+      t('useCases.4'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+      { question: t('faq.2.question'), answer: t('faq.2.answer') },
+    ],
+  };
 
   const generateQRCode = useCallback(async () => {
     if (!inputValue.trim()) {
@@ -222,8 +261,8 @@ export default function QRCodeGeneratorPage() {
   const currentType = QR_TYPES.find(t => t.type === selectedType);
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Image Tools', href: `/${t('locale') || 'en'}/tools/image` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Image Tools', href: '/tools/image' },
     { label: qrCodeGeneratorT.title, current: true },
   ];
 
@@ -240,7 +279,9 @@ export default function QRCodeGeneratorPage() {
       title={qrCodeGeneratorT.title}
       subtitle={qrCodeGeneratorT.subtitle}
       breadcrumbs={breadcrumbs}
+      locale={locale}
       showPrivacyNotice={true}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="QR Code Type" description="">
@@ -367,6 +408,7 @@ export default function QRCodeGeneratorPage() {
       <WorkspacePreview
         title="QR Code Content"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
@@ -487,6 +529,7 @@ export default function QRCodeGeneratorPage() {
 
       <WorkspacePreview
         title="QR Code Preview"
+        commonTranslations={commonTranslations}
         metrics={[
           { label: 'Dimensions', value: `${size}×${size}px`, icon: <ImageIcon className="h-5 w-5 text-gray-500" /> },
           { label: 'Format', value: 'PNG', icon: <FileText className="h-5 w-5 text-blue-500" /> },
@@ -525,6 +568,7 @@ export default function QRCodeGeneratorPage() {
             processedCount={progress}
             totalCount={100}
             onCancel={() => {}}
+            commonTranslations={commonTranslations}
           />
         )}
 

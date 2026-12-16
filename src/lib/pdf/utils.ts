@@ -186,3 +186,35 @@ export function validatePDFFile(file: File): string | null {
   }
   return null;
 }
+
+export function validateImageFile(file: File): string | null {
+  const allowedTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', 'image/tiff'];
+  const allowedExtensions = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tiff', '.tif'];
+
+  if (!allowedTypes.includes(file.type) && !allowedExtensions.some(ext => file.name.toLowerCase().endsWith(ext))) {
+    return 'File must be an image (PNG, JPG, WebP, GIF, BMP, TIFF)';
+  }
+  if (file.size === 0) {
+    return 'File is empty';
+  }
+  if (file.size > 20 * 1024 * 1024) {
+    return 'File too large (max 20MB)';
+  }
+  return null;
+}
+
+export function validateVideoFile(file: File): string | null {
+  const allowedTypes = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
+  const allowedExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv'];
+
+  if (!allowedTypes.includes(file.type) && !allowedExtensions.some(ext => file.name.toLowerCase().endsWith(ext))) {
+    return 'File must be a video (MP4, WebM, MOV, AVI, MKV)';
+  }
+  if (file.size === 0) {
+    return 'File is empty';
+  }
+  if (file.size > 500 * 1024 * 1024) {
+    return 'File too large (max 500MB)';
+  }
+  return null;
+}

@@ -3,8 +3,8 @@ import withNextIntl from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+  partialPrefetching: false,
 };
 
 // Use Windows-style path for next-intl plugin running in Windows Node.js

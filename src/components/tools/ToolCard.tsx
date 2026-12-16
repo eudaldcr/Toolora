@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from '@/lib/i18n/navigation';
 import { ArrowRight, LayoutDashboard as LayoutDashboardIcon } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -21,8 +20,8 @@ export function ToolCard({ tool, locale, featured = false }: ToolCardProps) {
   const href = tool.href[locale as keyof typeof tool.href] || tool.href.en;
 
   return (
-    <Link
-      href={href as any}
+    <a
+      href={`/${locale}${href}`}
       className="group"
       aria-label={`${name} - ${description}`}
     >
@@ -64,6 +63,6 @@ export function ToolCard({ tool, locale, featured = false }: ToolCardProps) {
           </span>
         </div>
       </Card>
-    </Link>
+    </a>
   );
 }

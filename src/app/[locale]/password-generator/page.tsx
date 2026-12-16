@@ -2,10 +2,12 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Download, Copy, Trash2, FileText, ChevronDown, ChevronUp, ChevronRight, CheckCircle, AlertCircle, Loader2, X, Key, Shield, RefreshCw, Minus, Plus, Eye, EyeOff } from 'lucide-react';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface PasswordGeneratorTranslations {
   title: string;
@@ -31,8 +33,47 @@ const SIMILAR_CHARS = 'il1Lo0O';
 const AMBIGUOUS_CHARS = '{}[]()/\'"`~,;:.<>';
 
 export default function PasswordGeneratorPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('passwordGenerator');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
+  // Build translation object - next-intl v4: call t() for each key
+  const passwordGeneratorT: PasswordGeneratorTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+      t('features.5'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+      { question: t('faq.2.question'), answer: t('faq.2.answer') },
+    ],
+  };
+
   const [passwords, setPasswords] = useState<string[]>([]);
   const [options, setOptions] = useState<PasswordOptions>({
     length: 16,
@@ -49,8 +90,6 @@ export default function PasswordGeneratorPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [showPasswords, setShowPasswords] = useState(true);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-
-  const passwordGeneratorT = t as unknown as PasswordGeneratorTranslations;
 
   const generatePassword = useCallback((opts: PasswordOptions): string => {
     let charset = '';
@@ -164,8 +203,8 @@ export default function PasswordGeneratorPage() {
   ];
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Security Tools', href: `/${t('locale') || 'en'}/tools/security` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Security Tools', href: '/tools/security' },
     { label: passwordGeneratorT.title, current: true },
   ];
 
@@ -175,6 +214,8 @@ export default function PasswordGeneratorPage() {
       subtitle={passwordGeneratorT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Character Options" description="">
@@ -315,6 +356,7 @@ export default function PasswordGeneratorPage() {
       <WorkspacePreview
         title="Generated Passwords"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={generatePasswords} disabled={isProcessing}>
@@ -345,6 +387,7 @@ export default function PasswordGeneratorPage() {
             processedCount={progress}
             totalCount={100}
             onCancel={() => {}}
+            commonTranslations={commonTranslations}
           />
         )}
 
@@ -399,6 +442,7 @@ export default function PasswordGeneratorPage() {
 
       <WorkspacePreview
         title="Security Info"
+        commonTranslations={commonTranslations}
         metrics={[
           { label: 'Generated', value: 'Client-side only', icon: <Shield className="h-5 w-5 text-green-500" /> },
           { label: 'Randomness', value: 'crypto.getRandomValues()', icon: <Key className="h-5 w-5 text-blue-500" /> },

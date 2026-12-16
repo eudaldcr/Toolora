@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
+import { Suspense } from 'react';
 import { routing } from '@/lib/i18n/routing';
 import { getTranslations } from 'next-intl/server';
+import { getPathname } from '@/lib/i18n/navigation';
 import { tools, categories } from '@/config';
 import { ToolCard } from '@/components/tools/ToolCard';
 import { CategoryCard } from '@/components/tools/CategoryCard';
@@ -8,7 +10,8 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { LayoutDashboard, ChevronRight } from 'lucide-react';
-import { Link } from '@/lib/i18n/navigation';
+
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -42,6 +45,14 @@ export default async function ToolsPage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
   const common = await getTranslations({ locale, namespace: 'common' });
 
+  const commonTranslations = {
+    tool: common('tool'),
+    tools: common('tools'),
+    viewAll: common('viewAll'),
+  };
+
+  const imageStudioHref = getPathname({ locale, href: '/image-studio' });
+
   const featuredTools = tools.filter(tool => tool.featured && !tool.isStudio);
   const otherTools = tools.filter(tool => !tool.featured && !tool.isStudio);
   const imageStudioTool = tools.find(tool => tool.isStudio);
@@ -71,12 +82,12 @@ export default async function ToolsPage({ params }: PageProps) {
                     <p className="text-gray-600 mt-1">{getLocalizedString(imageStudioTool.description, locale)}</p>
                   </div>
                 </div>
-                <Link href="/image-studio">
+                <a href={imageStudioHref}>
                   <Button size="lg">
                     Open Image Studio
                     <ChevronRight className="h-4 w-4 ml-2" />
                   </Button>
-                </Link>
+                </a>
               </div>
             </Card>
           </div>
@@ -87,11 +98,15 @@ export default async function ToolsPage({ params }: PageProps) {
             <h2 className="text-2xl font-bold text-gray-900">Categories</h2>
             <Badge variant="outline">{categories.length} categories</Badge>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map(category => (
-              <CategoryCard key={category.id} category={category} locale={locale} />
-            ))}
-          </div>
+          <Suspense fallback={<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="animate-pulse h-48 bg-gray-100 rounded-xl" />
+          ))}</div>}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {categories.map(category => (
+                <CategoryCard key={category.id} category={category} locale={locale} commonTranslations={commonTranslations} />
+              ))}
+            </div>
+          </Suspense>
         </section>
 
         <section className="mb-12">
@@ -99,11 +114,15 @@ export default async function ToolsPage({ params }: PageProps) {
             <h2 className="text-2xl font-bold text-gray-900">Featured Tools</h2>
             <Badge variant="info">{featuredTools.length} tools</Badge>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredTools.map(tool => (
-              <ToolCard key={tool.id} tool={tool} locale={locale} featured />
-            ))}
-          </div>
+          <Suspense fallback={<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="animate-pulse h-48 bg-gray-100 rounded-xl" />
+          ))}</div>}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredTools.map(tool => (
+                <ToolCard key={tool.id} tool={tool} locale={locale} featured />
+              ))}
+            </div>
+          </Suspense>
         </section>
 
         <section>
@@ -111,11 +130,15 @@ export default async function ToolsPage({ params }: PageProps) {
             <h2 className="text-2xl font-bold text-gray-900">All Tools</h2>
             <Badge variant="outline">{otherTools.length} tools</Badge>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherTools.map(tool => (
-              <ToolCard key={tool.id} tool={tool} locale={locale} />
-            ))}
-          </div>
+          <Suspense fallback={<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">{Array.from({ length: 9 }).map((_, i) => (
+            <div key={i} className="animate-pulse h-48 bg-gray-100 rounded-xl" />
+          ))}</div>}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {otherTools.map(tool => (
+                <ToolCard key={tool.id} tool={tool} locale={locale} />
+              ))}
+            </div>
+          </Suspense>
         </section>
       </div>
     </div>

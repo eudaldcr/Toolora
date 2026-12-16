@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, Globe, Search, LayoutDashboard, ChevronDown, Command } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { routing, type Locale } from '@/lib/i18n/routing';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { siteConfig } from '@/config';
 import { Link } from '@/lib/i18n/navigation';
 
@@ -17,34 +16,31 @@ const navigation = [
 
 export function Header() {
   const t = useTranslations('header');
-  const pathname = usePathname();
-  const router = useRouter();
+  const currentLocale = useLocale() as Locale;
+  const locales = routing.locales;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
 
-  const currentLocale = pathname.split('/')[1] as Locale;
-  const locales = routing.locales;
-
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/${currentLocale}/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      const form = e.currentTarget;
+      form.action = `/${currentLocale}/search`;
+      form.submit();
       setSearchOpen(false);
       setSearchQuery('');
     }
   };
 
   const changeLanguage = (locale: Locale) => {
-    const pathParts = pathname.split('/');
-    pathParts[1] = locale;
-    router.push(pathParts.join('/'));
+    window.location.href = `/${locale}`;
     setLanguageMenuOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky)] w-full h-16 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <header className="sticky top-0 z-[var(--z-sticky)] w-full h-16 bg-background/95 backdrop-blur-md border-b border-border">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-8">
@@ -70,16 +66,11 @@ export function Header() {
             <div className="hidden md:flex md:items-center md:gap-6">
               {navigation.map(item => {
                 const itemT = t(item.name as keyof typeof t);
-                const isActive = pathname === `/${currentLocale}${item.href}` || pathname.startsWith(`/${currentLocale}${item.href}/`);
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`
-                      text-sm font-medium transition-colors
-                      ${isActive ? 'text-brand-600' : 'text-foreground-muted hover:text-foreground'}
-                    `}
-                    aria-current={isActive ? 'page' : undefined}
+                    className="text-sm font-medium text-foreground-muted hover:text-foreground transition-colors"
                   >
                     {itemT}
                   </Link>
@@ -101,7 +92,7 @@ export function Header() {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder={t('searchPlaceholder')}
-                  className="w-72 pl-10 pr-10 py-2 text-sm bg-surface-50 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
+                  className="search-input w-72 pr-10"
                   aria-label={t('searchPlaceholder')}
                 />
               </form>
@@ -151,7 +142,7 @@ export function Header() {
 
             <Link
               href="/image-studio"
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors h-9"
+              className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors h-9 shadow-brand-sm"
             >
               <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
               <span>{t('imageStudio')}</span>
@@ -185,17 +176,12 @@ export function Header() {
               </form>
               {navigation.map(item => {
                 const itemT = t(item.name as keyof typeof t);
-                const isActive = pathname === `/${currentLocale}${item.href}` || pathname.startsWith(`/${currentLocale}${item.href}/`);
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`
-                      px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      ${isActive ? 'bg-brand-50 text-brand-600' : 'text-foreground-muted hover:bg-surface-50'}
-                    `}
+                    className="px-3 py-2 rounded-lg text-sm font-medium text-foreground-muted hover:bg-surface-50 transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
-                    aria-current={isActive ? 'page' : undefined}
                   >
                     {itemT}
                   </Link>

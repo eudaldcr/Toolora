@@ -55,6 +55,13 @@ import {
   Check,
   GitBranch,
   LayoutDashboard as LayoutDashboardIcon,
+  Video,
+  Music,
+  ScanText,
+  FileType,
+  FileType2,
+  Send,
+  Link,
 } from 'lucide-react';
 import { createElement, ComponentType } from 'react';
 
@@ -70,18 +77,24 @@ export const iconMap: IconMap = {
   Code: Code,
   Calculator: Calculator,
   Zap: Zap,
+  LayoutDashboard: LayoutDashboard,
+  Video: Video,
+  ScanText: ScanText,
   // Tool icons
   Archive: Archive,
   FileImage: FileImage,
   Maximize2: Maximize2,
   Copy: Copy,
-  LayoutDashboard: LayoutDashboard,
   FilePlus: FilePlus,
   FileMinus: FileMinus,
   QrCode: QrCode,
   Key: Key,
   Percent: Percent,
   Braces: Braces,
+  Link2: Link2,
+  Music: Music,
+  FileType: FileType,
+  FileType2: FileType2,
   // UI icons
   Shield: Shield,
   Globe: Globe,
@@ -89,7 +102,6 @@ export const iconMap: IconMap = {
   ChevronDown: ChevronDown,
   Menu: Menu,
   X: X,
-  Link2: Link2,
   Mail: Mail,
   Phone: Phone,
   Wifi: Wifi,
@@ -120,6 +132,9 @@ export const iconMap: IconMap = {
   Check: Check,
   GitBranch: GitBranch,
   LayoutDashboardIcon: LayoutDashboardIcon,
+  Twitter: Send,
+  GitHub: GitBranch,
+  Linkedin: Link,
 };
 
 export function getIcon(name: string): ComponentType<{ className?: string; 'aria-hidden'?: boolean }> | null {

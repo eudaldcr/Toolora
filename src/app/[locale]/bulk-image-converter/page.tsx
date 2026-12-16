@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { limits } from '@/config';
 import { FileDropZone } from '@/components/tools/FileDropZone';
 import { Button } from '@/components/ui/Button';
@@ -14,6 +15,7 @@ import { ImageFile } from '@/types';
 import { processImage, formatFileSize, formatDimension, generateFileName, revokeObjectURLs } from '@/lib/image/utils';
 import JSZip from 'jszip';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface ConversionResult {
   id: string;
@@ -47,9 +49,51 @@ const FORMAT_OPTIONS = [
   { value: 'original', label: 'Keep Original' },
 ];
 
+function convertBulkImageConverterTranslations(t: (key: string) => string): BulkImageConverterTranslations {
+  return {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+      t('features.5'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+      { question: t('faq.2.question'), answer: t('faq.2.answer') },
+      { question: t('faq.3.question'), answer: t('faq.3.answer') },
+    ],
+  };
+}
+
 export default function BulkImageConverterPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('bulkImageConverter');
   const common = useTranslations('common');
+
+  const bulkT = convertBulkImageConverterTranslations(t);
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
   const [files, setFiles] = useState<ImageFile[]>([]);
   const [results, setResults] = useState<ConversionResult[]>([]);
   const [format, setFormat] = useState<'webp' | 'jpeg' | 'png' | 'original'>('webp');
@@ -60,8 +104,6 @@ export default function BulkImageConverterPage() {
   const [currentFileIndex, setCurrentFileIndex] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
   const [previewMode, setPreviewMode] = useState<'grid' | 'list'>('grid');
-
-  const bulkT = t as unknown as BulkImageConverterTranslations;
 
   const handleFilesChange = useCallback((newFiles: ImageFile[]) => {
     setFiles(newFiles);
@@ -288,8 +330,8 @@ export default function BulkImageConverterPage() {
   );
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Image Tools', href: `/${t('locale') || 'en'}/tools/image` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Image Tools', href: '/tools/image' },
     { label: bulkT.title, current: true },
   ];
 
@@ -299,6 +341,8 @@ export default function BulkImageConverterPage() {
       subtitle={bulkT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Conversion Settings" description="Configure output format and quality">
@@ -365,6 +409,7 @@ export default function BulkImageConverterPage() {
         metrics={metrics}
         viewMode={previewMode}
         onViewModeChange={setPreviewMode}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <Button
@@ -424,6 +469,7 @@ export default function BulkImageConverterPage() {
           processedCount={currentFileIndex}
           totalCount={selectedCount}
           onCancel={handleCancel}
+          commonTranslations={commonTranslations}
         />
 
         {!isProcessing && results.length > 0 && (

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { limits } from '@/config';
 import { FileDropZone } from '@/components/tools/FileDropZone';
 import { Button } from '@/components/ui/Button';
@@ -16,6 +17,7 @@ import { processImage, formatFileSize, formatDimension, generateFileName, revoke
 import { trackEvent, analyticsEvents } from '@/components/analytics/UmamiAnalytics';
 import JSZip from 'jszip';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface CompressionResult {
   id: string;
@@ -50,8 +52,21 @@ const FORMAT_OPTIONS = [
 ];
 
 export default function ImageCompressorPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('imageCompressor');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
   const [files, setFiles] = useState<ImageFile[]>([]);
   const [results, setResults] = useState<CompressionResult[]>([]);
   const [quality, setQuality] = useState(80);
@@ -62,7 +77,30 @@ export default function ImageCompressorPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [previewMode, setPreviewMode] = useState<'grid' | 'list'>('grid');
 
-  const imageCompressorT = t as unknown as ImageCompressorTranslations;
+  // Build translation object - next-intl v4: call t() for each key
+  const imageCompressorT: ImageCompressorTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+      { question: t('faq.2.question'), answer: t('faq.2.answer') },
+    ],
+  };
 
   const handleFilesChange = useCallback((newFiles: ImageFile[]) => {
     setFiles(newFiles);
@@ -297,8 +335,8 @@ export default function ImageCompressorPage() {
   );
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Image Tools', href: `/${t('locale') || 'en'}/tools/image` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Image Tools', href: '/tools/image' },
     { label: imageCompressorT.title, current: true },
   ];
 
@@ -308,6 +346,8 @@ export default function ImageCompressorPage() {
       subtitle={imageCompressorT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Compression Settings" description="Adjust quality and output format">
@@ -366,6 +406,7 @@ export default function ImageCompressorPage() {
         metrics={metrics}
         viewMode={previewMode}
         onViewModeChange={setPreviewMode}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <Button
@@ -425,6 +466,7 @@ export default function ImageCompressorPage() {
           processedCount={currentFileIndex}
           totalCount={selectedCount}
           onCancel={handleCancel}
+          commonTranslations={commonTranslations}
         />
 
         {!isProcessing && results.length > 0 && (

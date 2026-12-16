@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
 import { presets } from '@/config';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -82,9 +81,31 @@ interface ImageStudioTranslations {
   };
 }
 
-export function ImageStudioClient({ locale }: { locale: string }) {
-  const t = useTranslations('imageStudio');
-  const common = useTranslations('common');
+interface CommonTranslations {
+  tools: string;
+  quality: string;
+  download: string;
+  error: string;
+  complete: string;
+  errors: {
+    noFiles: string;
+    genericError: string;
+  };
+  privacyNotice: string;
+  filesProcessed: string;
+  cancelled: string;
+  cancel: string;
+}
+
+interface ImageStudioClientProps {
+  locale: string;
+  imageStudioTranslations: ImageStudioTranslations;
+  commonTranslations: CommonTranslations;
+}
+
+export function ImageStudioClient({ locale, imageStudioTranslations, commonTranslations }: ImageStudioClientProps) {
+  const t = imageStudioTranslations;
+  const common = commonTranslations;
   const [files, setFiles] = useState<ImageFile[]>([]);
   const [results, setResults] = useState<ProcessingResult[]>([]);
   const [selectedPreset, setSelectedPreset] = useState<Preset | null>(imageStudioPresets[0]);
@@ -109,8 +130,6 @@ export function ImageStudioClient({ locale }: { locale: string }) {
   const [previewMode, setPreviewMode] = useState<'grid' | 'list'>('grid');
   const workerRef = useRef<Worker | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
-
-  const imageStudioT = t as unknown as ImageStudioTranslations;
 
   const handleFilesChange = useCallback((newFiles: ImageFile[]) => {
     setFiles(newFiles);
@@ -163,7 +182,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
   const processFiles = useCallback(async () => {
     const selectedFiles = files.filter(f => f.selected && !f.error);
     if (selectedFiles.length === 0) {
-      setErrors([common('errors.noFiles')]);
+      setErrors([common.errors.noFiles]);
       return;
     }
 
@@ -206,7 +225,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
           f.id === file.id ? { ...f, processed: { blob: result.blob, url: result.url, size: result.processedSize, width: result.processedWidth, height: result.processedHeight, format: result.format } } : f
         ));
       } catch (error) {
-        const errorMsg = error instanceof Error ? error.message : common('errors.genericError');
+        const errorMsg = error instanceof Error ? error.message : common.errors.genericError;
         newResults.push({
           id: crypto.randomUUID(),
           originalName: file.name,
@@ -308,17 +327,19 @@ export function ImageStudioClient({ locale }: { locale: string }) {
   ];
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${locale}/tools` },
+    { label: common.tools, href: `/${locale}/tools` },
     { label: 'Image Tools', href: `/${locale}/tools/image` },
-    { label: imageStudioT.title, current: true },
+    { label: t.title, current: true },
   ];
 
   return (
     <WorkspaceLayout
-      title={imageStudioT.title}
-      subtitle={imageStudioT.subtitle}
+      title={t.title}
+      subtitle={t.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={common}
       sidebar={
         <>
           <WorkspaceSidebar title="Upload Images" description="">
@@ -405,7 +426,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                       className="h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
                       disabled={isProcessing}
                     />
-                    <span className="text-sm text-gray-700">{imageStudioT.operations[op.id as keyof ImageStudioTranslations['operations']]}</span>
+                    <span className="text-sm text-gray-700">{t.operations[op.id as keyof ImageStudioTranslations['operations']]}</span>
                   </label>
                 ))}
               </div>
@@ -422,13 +443,13 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                           className="h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
                           disabled={isProcessing}
                         />
-                        <span className="text-sm text-gray-700">{imageStudioT.operations.maintainAspectRatio}</span>
+                        <span className="text-sm text-gray-700">{t.operations.maintainAspectRatio}</span>
                       </label>
                       {showCustomDimensions || (selectedPreset?.isCustom && !operations.resize) ? (
                         <div className="grid grid-cols-2 gap-2 mt-2">
                           <input
                             type="number"
-                            placeholder={imageStudioT.operations.width}
+                            placeholder={t.operations.width}
                             value={customWidth}
                             onChange={e => setCustomWidth(e.target.value)}
                             className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
@@ -436,7 +457,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                           />
                           <input
                             type="number"
-                            placeholder={imageStudioT.operations.height}
+                            placeholder={t.operations.height}
                             value={customHeight}
                             onChange={e => setCustomHeight(e.target.value)}
                             className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
@@ -446,8 +467,8 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                       ) : (
                         <p className="text-sm text-gray-500 mt-1">
                           {selectedPreset && !selectedPreset.isCustom
-                            ? `${imageStudioT.operations.customDimensions}: ${selectedPreset.width > 0 ? selectedPreset.width : 'Auto'} × ${selectedPreset.height > 0 ? selectedPreset.height : 'Auto'}`
-                            : imageStudioT.operations.customDimensions}
+                            ? `${t.operations.customDimensions}: ${selectedPreset.width > 0 ? selectedPreset.width : 'Auto'} × ${selectedPreset.height > 0 ? selectedPreset.height : 'Auto'}`
+                            : t.operations.customDimensions}
                         </p>
                       )}
                     </div>
@@ -455,7 +476,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
 
                   {operations.convert && (
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">{imageStudioT.operations.format}</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">{t.operations.format}</label>
                       <select
                         value={format}
                         onChange={e => setFormat(e.target.value as 'webp' | 'jpeg' | 'png' | 'original')}
@@ -472,7 +493,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                   {(operations.compress || operations.convert) && (
                     <div>
                       <label className="block text-sm text-gray-700 mb-1">
-                        {common('quality')}: {quality}%
+                        {common.quality}: {quality}%
                       </label>
                       <input
                         type="range"
@@ -531,6 +552,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
       <WorkspacePreview
         title="Upload & Preview"
         metrics={metrics}
+        commonTranslations={common}
         toolbar={
           <div className="flex items-center gap-2">
             <input
@@ -617,6 +639,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
 
       <WorkspacePreview
         title="Results"
+        commonTranslations={common}
         metrics={[
           { label: 'Processed', value: results.filter(r => !r.error).length.toString(), icon: <CheckCircle className="h-5 w-5 text-green-500" /> },
           { label: 'Total Reduction', value: formatFileSize(totalOriginalSize - totalProcessedSize), icon: <Archive className="h-5 w-5 text-blue-500" /> },
@@ -636,7 +659,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
         emptyState={
           <>
             <ImageIcon className="mx-auto h-12 w-12 text-gray-300 mb-4" />
-            <p>{imageStudioT.preview.noPreview}</p>
+            <p>{t.preview.noPreview}</p>
           </>
         }
       >
@@ -644,10 +667,11 @@ export function ImageStudioClient({ locale }: { locale: string }) {
           <ProcessingProgress
             isProcessing={isProcessing}
             progress={progress}
-            label={imageStudioT.actions.processing}
+            label={t.actions.processing}
             processedCount={currentFileIndex}
             totalCount={files.filter(f => f.selected).length}
             onCancel={handleCancel}
+            commonTranslations={common}
           />
         )}
 
@@ -697,7 +721,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                           onClick={() => handleDownloadSingle(result)}
                         >
                           <Download className="h-3 w-3 mr-1" />
-                          {common('download')}
+                          {common.download}
                         </Button>
                       )}
                     </div>
@@ -734,9 +758,9 @@ export function ImageStudioClient({ locale }: { locale: string }) {
                         </td>
                         <td className="py-3 pr-4">
                           {result.error ? (
-                            <Badge variant="danger" size="sm">{common('error')}</Badge>
+                            <Badge variant="danger" size="sm">{common.error}</Badge>
                           ) : (
-                            <Badge variant="success" size="sm" dot>{common('complete')}</Badge>
+                            <Badge variant="success" size="sm" dot>{common.complete}</Badge>
                           )}
                         </td>
                         <td className="py-3">
@@ -756,15 +780,15 @@ export function ImageStudioClient({ locale }: { locale: string }) {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-200">
               <Button variant="outline" onClick={handleClearAll}>
                 <Trash2 className="h-4 w-4 mr-1" />
-                {imageStudioT.actions.clearResults}
+                {t.actions.clearResults}
               </Button>
               <Button variant="secondary" onClick={handleDownloadAll} disabled={results.filter(r => !r.error).length === 0}>
                 <Archive className="h-4 w-4 mr-1" />
-                {imageStudioT.actions.downloadZip}
+                {t.actions.downloadZip}
               </Button>
               <Button onClick={handleDownloadAll} disabled={results.filter(r => !r.error).length === 0}>
                 <Download className="h-4 w-4 mr-1" />
-                {imageStudioT.actions.downloadAll}
+                {t.actions.downloadAll}
               </Button>
             </div>
           </div>
@@ -773,7 +797,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
         {!isProcessing && results.length === 0 && files.length === 0 && (
           <div className="text-center py-12 text-gray-500">
             <ImageIcon className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-            <p>{imageStudioT.preview.noPreview}</p>
+            <p>{t.preview.noPreview}</p>
           </div>
         )}
       </WorkspacePreview>
@@ -782,7 +806,7 @@ export function ImageStudioClient({ locale }: { locale: string }) {
         <section>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Features</h2>
           <ul className="space-y-3">
-            {imageStudioT.presets.title && (
+            {t.presets.title && (
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span className="text-gray-700">Smart presets for Shopify, Etsy, Instagram, and web optimization</span>

@@ -119,6 +119,34 @@ export const routing = defineRouting({
       en: '/tools/productivity',
       es: '/herramientas/productividad',
     },
+    '/tools/video': {
+      en: '/tools/video',
+      es: '/herramientas/video',
+    },
+    '/tools/ocr': {
+      en: '/tools/ocr',
+      es: '/herramientas/ocr',
+    },
+    '/pdf-to-word': {
+      en: '/pdf-to-word',
+      es: '/pdf-a-word',
+    },
+    '/word-to-pdf': {
+      en: '/word-to-pdf',
+      es: '/word-a-pdf',
+    },
+    '/video-to-link': {
+      en: '/video-to-link',
+      es: '/video-a-enlace',
+    },
+    '/video-to-mp3': {
+      en: '/video-to-mp3',
+      es: '/video-a-mp3',
+    },
+    '/image-ocr': {
+      en: '/image-ocr',
+      es: '/imagen-ocr',
+    },
   },
 });
 

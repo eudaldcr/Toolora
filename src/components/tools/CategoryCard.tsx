@@ -1,10 +1,8 @@
 'use client';
 
-import { Link } from '@/lib/i18n/navigation';
 import { ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Category } from '@/types';
-import { useTranslations } from 'next-intl';
 import { renderIcon } from '@/lib/icons';
 
 const categoryColors: Record<string, string> = {
@@ -20,18 +18,23 @@ interface CategoryCardProps {
   category: Category;
   locale: string;
   toolCount?: number;
+  commonTranslations: {
+    tool: string;
+    tools: string;
+    viewAll: string;
+  };
 }
 
-export function CategoryCard({ category, locale, toolCount }: CategoryCardProps) {
-  const t = useTranslations('common');
+export function CategoryCard({ category, locale, toolCount, commonTranslations }: CategoryCardProps) {
+  const t = commonTranslations;
   const name = category.name[locale as keyof typeof category.name] || category.name.en;
   const description = category.description[locale as keyof typeof category.description] || category.description.en;
   const href = category.href[locale as keyof typeof category.href] || category.href.en;
   const iconBg = categoryColors[category.id] || 'bg-gradient-to-br from-brand-500 to-brand-600';
 
   return (
-    <Link
-      href={href as any}
+    <a
+      href={`/${locale}${href}`}
       className="group"
       aria-label={`${name} - ${description}`}
     >
@@ -54,15 +57,15 @@ export function CategoryCard({ category, locale, toolCount }: CategoryCardProps)
           <p className="text-sm text-foreground-muted mb-4">{description}</p>
           {toolCount !== undefined && (
             <span className="text-xs text-foreground-muted mb-3 block">
-              {toolCount} {toolCount === 1 ? t('tool') : t('tools')}
+              {toolCount} {toolCount === 1 ? t.tool : t.tools}
             </span>
           )}
           <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 group-hover:underline">
-            {t('viewAll') || 'View all'}
+            {t.viewAll || 'View all'}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </div>
       </Card>
-    </Link>
+    </a>
   );
 }

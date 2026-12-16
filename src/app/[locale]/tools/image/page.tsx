@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { tools, categories } from '@/config';
 import { ToolCard } from '@/components/tools/ToolCard';
@@ -63,11 +64,15 @@ export default async function CategoryToolsPage({ params }: PageProps) {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categoryTools.map(tool => (
-            <ToolCard key={tool.id} tool={tool} locale={locale} featured={tool.featured} />
-          ))}
-        </div>
+        <Suspense fallback={<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="animate-pulse h-48 bg-gray-100 rounded-xl" />
+        ))}</div>}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categoryTools.map(tool => (
+              <ToolCard key={tool.id} tool={tool} locale={locale} featured={tool.featured} />
+            ))}
+          </div>
+        </Suspense>
 
         <div className="mt-12 text-center">
           <Link

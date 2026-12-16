@@ -2,10 +2,12 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Download, Copy, Trash2, FileText, ChevronDown, ChevronUp, ChevronRight, CheckCircle, AlertCircle, Loader2, X, Calculator, Percent, ArrowUpRight, ArrowDownRight, Minus, Plus, Target } from 'lucide-react';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface PercentageCalculatorTranslations {
   title: string;
@@ -78,16 +80,52 @@ const CALCULATION_TYPES: { type: CalculationType; label: string; description: st
 ];
 
 export default function PercentageCalculatorPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('percentageCalculator');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
+  // Build translation object - next-intl v4: call t() for each key
+  const percentageCalculatorT: PercentageCalculatorTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+      t('features.5'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+    ],
+  };
+
   const [calcType, setCalcType] = useState<CalculationType>('percentage-of');
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, number | string>>({});
   const [history, setHistory] = useState<{ type: CalculationType; inputs: Record<string, string>; results: Record<string, number | string>; timestamp: number }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-
-  const percentageCalculatorT = t as unknown as PercentageCalculatorTranslations;
 
   const calculate = useCallback(() => {
     const newErrors: string[] = [];
@@ -221,8 +259,8 @@ export default function PercentageCalculatorPage() {
   );
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Calculator Tools', href: `/${t('locale') || 'en'}/tools/calculator` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Calculator Tools', href: '/tools/calculator' },
     { label: percentageCalculatorT.title, current: true },
   ];
 
@@ -238,6 +276,8 @@ export default function PercentageCalculatorPage() {
       subtitle={percentageCalculatorT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Calculation Type" description="">
@@ -325,6 +365,7 @@ export default function PercentageCalculatorPage() {
       <WorkspacePreview
         title="Calculator"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
@@ -385,6 +426,7 @@ export default function PercentageCalculatorPage() {
 
       <WorkspacePreview
         title="Calculation History"
+        commonTranslations={commonTranslations}
         metrics={[
           { label: 'Calculations', value: history.length.toString(), icon: <FileText className="h-5 w-5 text-gray-500" /> },
           { label: 'Session', value: 'This browser', icon: <Calculator className="h-5 w-5 text-blue-500" /> },

@@ -1,8 +1,6 @@
 'use client';
 
 import { ReactNode, useState, useCallback } from 'react';
-import { Link, usePathname } from '@/lib/i18n/navigation';
-import { useTranslations } from 'next-intl';
 import { ChevronRight, Download, CheckCircle, Loader2, X, Info, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -19,8 +17,18 @@ export interface MetricItem {
 
 interface BreadcrumbItem {
   label: string;
-  href?: string | { en: string; es: string };
+  href?: string;
   current?: boolean;
+}
+
+export interface CommonTranslations {
+  privacyNotice: string;
+  filesProcessed: string;
+  cancelled: string;
+  cancel: string;
+  download: string;
+  error: string;
+  complete: string;
 }
 
 interface WorkspaceLayoutProps {
@@ -31,6 +39,8 @@ interface WorkspaceLayoutProps {
   sidebar?: ReactNode;
   headerActions?: ReactNode;
   showPrivacyNotice?: boolean;
+  locale: string;
+  commonTranslations: CommonTranslations;
 }
 
 interface ProcessingState {
@@ -57,10 +67,10 @@ export function WorkspaceLayout({
   sidebar,
   headerActions,
   showPrivacyNotice = true,
+  locale,
+  commonTranslations,
 }: WorkspaceLayoutProps) {
-  const pathname = usePathname();
-  const locale = pathname.split('/')[1];
-  const t = useTranslations('common');
+  const t = commonTranslations;
   const [downloadFeedback, setDownloadFeedback] = useState<DownloadFeedback>({
     show: false,
     type: 'success',
@@ -81,19 +91,19 @@ export function WorkspaceLayout({
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-sm border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 h-10 text-sm" aria-label="Breadcrumb">
-            <Link href="/" className="flex items-center gap-1.5 text-gray-500 hover:text-gray-700 transition-colors">
+            <a href={`/${locale}`} className="flex items-center gap-1.5 text-gray-500 hover:text-gray-700 transition-colors">
               <span className="font-medium">Toolora</span>
               <ChevronRight className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
-            </Link>
+            </a>
             {breadcrumbs.map((item, index) => (
               <span key={item.label} className="flex items-center gap-1.5">
                 {item.href ? (
-                  <Link
-                    href={item.href as any}
+                  <a
+                    href={`/${locale}${item.href}`}
                     className="text-gray-500 hover:text-gray-700 transition-colors"
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 ) : (
                   <span className="font-medium text-gray-900" aria-current={item.current ? 'page' : undefined}>
                     {item.label}
@@ -139,7 +149,7 @@ export function WorkspaceLayout({
               <div>
                 <h3 className="font-semibold text-indigo-900 mb-1 flex items-center gap-2">
                   <span className="text-sm bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Privacy First</span>
-                  {t('privacyNotice')}
+                  {t.privacyNotice}
                 </h3>
                 <p className="text-indigo-700 text-sm">Your files are processed locally in your browser. No uploads to our servers.</p>
               </div>
@@ -229,6 +239,7 @@ interface WorkspacePreviewProps {
   metrics?: MetricItem[];
   viewMode?: 'grid' | 'list';
   onViewModeChange?: (mode: 'grid' | 'list') => void;
+  commonTranslations: CommonTranslations;
 }
 
 export function WorkspacePreview({
@@ -239,8 +250,9 @@ export function WorkspacePreview({
   metrics,
   viewMode = 'grid',
   onViewModeChange,
+  commonTranslations,
 }: WorkspacePreviewProps) {
-  const t = useTranslations('common');
+  const t = commonTranslations;
 
   return (
     <Card variant="outlined" padding="md">
@@ -328,6 +340,7 @@ interface ProcessingProgressProps {
   totalCount: number;
   onCancel?: () => void;
   cancelled?: boolean;
+  commonTranslations: CommonTranslations;
 }
 
 export function ProcessingProgress({
@@ -339,8 +352,9 @@ export function ProcessingProgress({
   totalCount,
   onCancel,
   cancelled = false,
+  commonTranslations,
 }: ProcessingProgressProps) {
-  const t = useTranslations('common');
+  const t = commonTranslations;
 
   if (!isProcessing && !cancelled) return null;
 
@@ -355,19 +369,19 @@ export function ProcessingProgress({
             </>
           ) : (
             <>
-              {t('filesProcessed') || 'Files processed'}: <span className="font-medium">{processedCount}</span> / {totalCount}
+              {t.filesProcessed}: <span className="font-medium">{processedCount}</span> / {totalCount}
             </>
           )}
         </span>
         {onCancel && !cancelled && (
           <Button variant="danger" size="sm" onClick={onCancel} className="flex items-center gap-1">
             <X className="h-3 w-3" />
-            {cancelled ? t('cancelled') || 'Cancelled' : t('cancel') || 'Cancel'}
+            {t.cancel}
           </Button>
         )}
         {cancelled && (
           <Badge variant="outline" className="text-orange-700 border-orange-300 bg-orange-50">
-            {t('cancelled') || 'Cancelled'}
+            {t.cancelled}
           </Badge>
         )}
       </div>

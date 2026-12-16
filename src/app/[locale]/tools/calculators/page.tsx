@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { getPathname } from '@/lib/i18n/navigation';
 import { tools, categories } from '@/config';
 import { ToolCard } from '@/components/tools/ToolCard';
-import { Link } from '@/lib/i18n/navigation';
 import { ChevronLeft, ArrowRight } from 'lucide-react';
 
 interface PageProps {
@@ -41,16 +41,18 @@ export default async function CategoryToolsPage({ params }: PageProps) {
   const catName = category?.name[locale as keyof typeof category.name] || category?.name.en || 'Calculators';
   const catDesc = category?.description[locale as keyof typeof category.description] || category?.description.en || 'Quick calculations for everyday needs';
 
+  const toolsHref = getPathname({ locale, href: '/tools' });
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <Link
-          href="/tools"
+        <a
+          href={toolsHref}
           className="inline-flex items-center gap-2 text-sm text-foreground-muted hover:text-foreground mb-8"
         >
           <ChevronLeft className="h-4 w-4" />
           {common('tools') || 'All Tools'}
-        </Link>
+        </a>
 
         <header className="mb-12">
           <h1 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-3">
@@ -68,14 +70,14 @@ export default async function CategoryToolsPage({ params }: PageProps) {
         </div>
 
         <div className="mt-12 text-center">
-          <Link
-            href="/tools"
+          <a
+            href={toolsHref}
             className="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-medium"
           >
             <ArrowRight className="h-4 w-4" />
             {common('viewAll') || 'View all tools'}
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </a>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -10,6 +11,7 @@ import { FilePlus, FileMinus, Download, Trash2, GripVertical, ChevronDown, Chevr
 import { PDFDocument } from 'pdf-lib';
 import { loadPDF, mergePDFs, formatFileSize, validatePDFFile } from '@/lib/pdf/utils';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, ResultList, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface PDFFileInfo {
   file: File;
@@ -30,16 +32,52 @@ interface PDFMergerTranslations {
 }
 
 export default function PDFMergerPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('pdfMerger');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
+  // Build translation object - next-intl v4: call t() for each key
+  const pdfMergerT: PDFMergerTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+      { question: t('faq.2.question'), answer: t('faq.2.answer') },
+    ],
+  };
+
   const [files, setFiles] = useState<PDFFileInfo[]>([]);
   const [mergedBlob, setMergedBlob] = useState<Blob | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
-  const pdfMergerT = t as unknown as PDFMergerTranslations;
 
   const handleFilesChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
@@ -249,8 +287,8 @@ export default function PDFMergerPage() {
   const renderResultRow = () => null;
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'PDF Tools', href: `/${t('locale') || 'en'}/tools/pdf` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'PDF Tools', href: '/tools/pdf' },
     { label: pdfMergerT.title, current: true },
   ];
 
@@ -260,6 +298,8 @@ export default function PDFMergerPage() {
       subtitle={pdfMergerT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Quick Actions" description="">
@@ -300,6 +340,7 @@ export default function PDFMergerPage() {
       <WorkspacePreview
         title="PDF Files"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <input
@@ -345,6 +386,7 @@ export default function PDFMergerPage() {
 
       <WorkspacePreview
         title="Merge & Download"
+        commonTranslations={commonTranslations}
         metrics={[
           { label: 'Status', value: mergedBlob ? 'Ready' : files.length >= 2 ? 'Ready to merge' : 'Add more files', icon: mergedBlob ? <CheckCircle className="h-5 w-5 text-green-500" /> : files.length >= 2 ? <FilePlus className="h-5 w-5 text-indigo-500" /> : <AlertCircle className="h-5 w-5 text-gray-400" /> },
           { label: 'Pages', value: totalPages, icon: <FileText className="h-5 w-5 text-gray-500" /> },
@@ -365,6 +407,7 @@ export default function PDFMergerPage() {
           processedCount={progress}
           totalCount={100}
           onCancel={() => {}}
+          commonTranslations={commonTranslations}
         />
 
         {isProcessing ? null : mergedBlob ? (

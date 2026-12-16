@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -9,6 +10,7 @@ import { Progress } from '@/components/ui/Progress';
 import { FileText, Download, Trash2, ChevronDown, ChevronUp, ChevronRight, CheckCircle, AlertCircle, Loader2, Scissors, X, Archive } from 'lucide-react';
 import { loadPDF, splitPDF, formatFileSize, validatePDFFile, extractPages } from '@/lib/pdf/utils';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, ResultList, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface PDFFileInfo {
   file: File;
@@ -29,8 +31,45 @@ interface PDFSplitterTranslations {
 }
 
 export default function PDFSplitterPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('pdfSplitter');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
+  // Build translation object - next-intl v4: call t() for each key
+  const pdfSplitterT: PDFSplitterTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+    ],
+  };
+
   const [file, setFile] = useState<PDFFileInfo | null>(null);
   const [splitBlobs, setSplitBlobs] = useState<{ name: string; blob: Blob }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -39,8 +78,6 @@ export default function PDFSplitterPage() {
   const [expanded, setExpanded] = useState(false);
   const [splitMode, setSplitMode] = useState<'pages' | 'ranges' | 'every'>('pages');
   const [pageRanges, setPageRanges] = useState('');
-
-  const pdfSplitterT = t as unknown as PDFSplitterTranslations;
 
   const handleFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files?.[0]) return;
@@ -219,8 +256,8 @@ export default function PDFSplitterPage() {
   );
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'PDF Tools', href: `/${t('locale') || 'en'}/tools/pdf` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'PDF Tools', href: '/tools/pdf' },
     { label: pdfSplitterT.title, current: true },
   ];
 
@@ -230,6 +267,8 @@ export default function PDFSplitterPage() {
       subtitle={pdfSplitterT.subtitle}
       breadcrumbs={breadcrumbs}
       showPrivacyNotice={true}
+      locale={locale}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Quick Actions" description="">
@@ -327,6 +366,7 @@ export default function PDFSplitterPage() {
       <WorkspacePreview
         title="PDF Pages"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <input
@@ -397,6 +437,7 @@ export default function PDFSplitterPage() {
 
       <WorkspacePreview
         title="Split & Download"
+        commonTranslations={commonTranslations}
         metrics={[
           { label: 'Status', value: splitBlobs.length > 0 ? 'Ready' : totalPages > 0 ? 'Ready to split' : 'Select pages', icon: splitBlobs.length > 0 ? <CheckCircle className="h-5 w-5 text-green-500" /> : totalPages > 0 ? <Scissors className="h-5 w-5 text-indigo-500" /> : <AlertCircle className="h-5 w-5 text-gray-400" /> },
           { label: 'Output Files', value: splitBlobs.length || (splitMode === 'every' ? totalPages : splitMode === 'ranges' ? pageRanges.split(',').length : 1), icon: <FileText className="h-5 w-5 text-gray-500" /> },
@@ -417,6 +458,7 @@ export default function PDFSplitterPage() {
           processedCount={progress}
           totalCount={100}
           onCancel={() => {}}
+          commonTranslations={commonTranslations}
         />
 
         {isProcessing ? null : splitBlobs.length > 0 ? (

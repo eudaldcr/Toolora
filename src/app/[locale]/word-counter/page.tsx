@@ -2,10 +2,12 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Download, Copy, Trash2, FileText, ChevronDown, ChevronUp, ChevronRight, CheckCircle, AlertCircle, Loader2, X } from 'lucide-react';
 import { WorkspaceLayout, WorkspaceSidebar, WorkspacePreview, ProcessingProgress, MetricItem } from '@/components/tools/WorkspaceLayout';
+import { CommonTranslations } from '@/components/tools/WorkspaceLayout';
 
 interface WordCounterTranslations {
   title: string;
@@ -17,15 +19,51 @@ interface WordCounterTranslations {
 }
 
 export default function WordCounterPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1];
   const t = useTranslations('wordCounter');
   const common = useTranslations('common');
+
+  const commonTranslations: CommonTranslations = {
+    privacyNotice: common('privacyNotice'),
+    filesProcessed: common('filesProcessed'),
+    cancelled: common('cancelled'),
+    cancel: common('cancel'),
+    download: common('download'),
+    error: common('error'),
+    complete: common('complete'),
+  };
+
+  // Build translation object - next-intl v4: call t() for each key
+  const wordCounterT: WordCounterTranslations = {
+    title: t('title'),
+    subtitle: t('subtitle'),
+    description: t('description'),
+    features: [
+      t('features.0'),
+      t('features.1'),
+      t('features.2'),
+      t('features.3'),
+      t('features.4'),
+      t('features.5'),
+    ],
+    useCases: [
+      t('useCases.0'),
+      t('useCases.1'),
+      t('useCases.2'),
+      t('useCases.3'),
+    ],
+    faq: [
+      { question: t('faq.0.question'), answer: t('faq.0.answer') },
+      { question: t('faq.1.question'), answer: t('faq.1.answer') },
+    ],
+  };
+
   const [text, setText] = useState('');
   const [fileText, setFileText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
-
-  const wordCounterT = t as unknown as WordCounterTranslations;
 
   const handleTextChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value);
@@ -110,8 +148,8 @@ export default function WordCounterPage() {
   ];
 
   const breadcrumbs = [
-    { label: common('tools'), href: `/${t('locale') || 'en'}/tools` },
-    { label: 'Text Tools', href: `/${t('locale') || 'en'}/tools/text` },
+    { label: common('tools'), href: '/tools' },
+    { label: 'Text Tools', href: '/tools/text' },
     { label: wordCounterT.title, current: true },
   ];
 
@@ -120,7 +158,9 @@ export default function WordCounterPage() {
       title={wordCounterT.title}
       subtitle={wordCounterT.subtitle}
       breadcrumbs={breadcrumbs}
+      locale={locale}
       showPrivacyNotice={true}
+      commonTranslations={commonTranslations}
       sidebar={
         <>
           <WorkspaceSidebar title="Input Options" description="">
@@ -181,6 +221,7 @@ export default function WordCounterPage() {
       <WorkspacePreview
         title="Text Input"
         metrics={metrics}
+        commonTranslations={commonTranslations}
         toolbar={
           <div className="flex items-center gap-2">
             <input
@@ -220,6 +261,7 @@ export default function WordCounterPage() {
 
       <WorkspacePreview
         title="Detailed Statistics"
+        commonTranslations={commonTranslations}
         metrics={moreMetrics}
         emptyState={
           <>

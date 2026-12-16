@@ -33,6 +33,7 @@
     "filesSelected": "archivos seleccionados",
     "removeFile": "Eliminar archivo",
     "clearAll": "Limpiar todo",
+    "clear": "Limpiar",
     "selectAll": "Seleccionar todo",
     "deselectAll": "Deseleccionar todo",
     "originalSize": "Tamaño original",
@@ -58,6 +59,14 @@
     "copied": "¡Copiado!",
     "copy": "Copiar",
     "copiedToClipboard": "Copiado al portapapeles",
+    "indent": "Sangría",
+    "sortKeys": "Ordenar claves",
+    "minify": "Minificar",
+    "loadFile": "Cargar desde archivo",
+    "enterJson": "Introduce JSON para validar",
+    "valid": "JSON válido",
+    "readyToCopy": "Listo para copiar o descargar",
+    "lossless": "Compresión sin pérdida",
     "errors": {
       "noFiles": "Por favor, añade al menos un archivo",
       "genericError": "Error durante el procesamiento"
@@ -65,7 +74,8 @@
     "filesProcessed": "Archivos procesados",
     "totalReduction": "Reducción total de tamaño",
     "averageReduction": "Reducción media",
-    "error": "Errores"
+    "error": "Errores",
+    "cancelled": "Cancelado"
   },
   "header": {
     "logo": "Toolora",
@@ -94,7 +104,7 @@
     "resources": "Recursos",
     "blog": "Blog",
     "help": "Centro de ayuda",
-    "copyright": "© 2025 Toolora. Todos los derechos reservados.",
+    "copyright": "© 2026 Toolora. Todos los derechos reservados.",
     "madeWith": "Hecho con cuidado para creadores de todo el mundo."
   },
   "home": {
@@ -213,6 +223,11 @@
       "compress": "Comprimir",
       "convert": "Convertir formato",
       "rename": "Renombrar archivos",
+      "maintainAspectRatio": "Mantener proporción",
+      "customDimensions": "Dimensiones personalizadas",
+      "width": "Ancho",
+      "height": "Alto",
+      "format": "Formato",
       "formatOptions": {
         "webp": "WebP",
         "jpeg": "JPEG",
@@ -355,7 +370,8 @@
       "Procesa hasta 50 imágenes por lote",
       "Ajustes de calidad consistentes",
       "Preservar o eliminar metadatos",
-      "Descarga ZIP para resultados"
+      "Descarga ZIP para resultados",
+      "Procesamiento local enfocado en privacidad"
     ],
     "useCases": [
       "Estandariza formatos para CMS",
@@ -371,6 +387,14 @@
       {
         "question": "¿La conversión preserva datos EXIF?",
         "answer": "Por defecto, los metadatos se preservan. Puedes elegir eliminarlos por privacidad o reducción de tamaño."
+      },
+      {
+        "question": "¿Qué formatos son compatibles?",
+        "answer": "Se admiten JPEG, PNG, WebP, GIF, BMP y TIFF para la conversión."
+      },
+      {
+        "question": "¿Hay límite de tamaño de archivo?",
+        "answer": "Cada archivo puede ser de hasta 50 MB, con un total de 500 MB por lote."
       }
     ]
   },
@@ -587,6 +611,169 @@
       }
     ]
   },
+  "pdfToWord": {
+    "title": "PDF a Word",
+    "subtitle": "Convierte PDF a documento Word editable",
+    "description": "Extrae texto, tablas y formato de archivos PDF y conviértelos a documentos .docx editables. Todo el procesamiento ocurre localmente en tu navegador.",
+    "features": [
+      "Extrae texto preservando el formato",
+      "Convierte tablas a tablas de Word",
+      "Soporte para PDFs de múltiples páginas",
+      "Descarga como archivo .docx",
+      "Sin subida de archivos - procesamiento totalmente local"
+    ],
+    "useCases": [
+      "Edita contenido de PDF en Word",
+      "Extrae datos de informes PDF",
+      "Convierte facturas a formato editable",
+      "Modifica contratos y acuerdos"
+    ],
+    "faq": [
+      {
+        "question": "¿Mi PDF se sube a un servidor?",
+        "answer": "No. Toda la conversión ocurre en tu navegador usando pdf-lib. Tus documentos nunca salen de tu dispositivo."
+      },
+      {
+        "question": "¿Se preservará el formato perfectamente?",
+        "answer": "La extracción de texto funciona bien para la mayoría de PDFs. Diseños complejos con columnas, tablas o fuentes especiales pueden requerir ajuste manual tras la conversión."
+      },
+      {
+        "question": "¿Puedo convertir PDFs escaneados?",
+        "answer": "Los PDFs escaneados (imágenes) requieren OCR primero. Usa nuestra herramienta OCR de Imagen para documentos escaneados."
+      }
+    ]
+  },
+  "wordToPdf": {
+    "title": "Word a PDF",
+    "subtitle": "Convierte documentos Word y texto a PDF",
+    "description": "Convierte archivos .docx, .doc o texto plano a documentos PDF con formato profesional. Soporta márgenes personalizados, tamaño de página y metadatos.",
+    "features": [
+      "Convierte archivos .docx y .doc",
+      "Conversión de texto plano a PDF",
+      "Tamaño de página y márgenes personalizados",
+      "Añade metadatos del documento (título, autor)",
+      "Salida PDF de alta calidad"
+    ],
+    "useCases": [
+      "Crear documentos profesionales para compartir",
+      "Archivar contenido de texto como PDF",
+      "Generar informes desde plantillas",
+      "Convertir currículums y cartas a PDF"
+    ],
+    "faq": [
+      {
+        "question": "¿Qué formatos Word son compatibles?",
+        "answer": "Se admiten tanto .docx (moderno) como .doc (legacy). Para mejores resultados, usa archivos .docx."
+      },
+      {
+        "question": "¿Se preservan las fuentes?",
+        "answer": "Las fuentes estándar se incrustan. Las fuentes personalizadas pueden sustituirse por equivalentes del sistema."
+      },
+      {
+        "question": "¿Hay límite de tamaño de archivo?",
+        "answer": "Hasta 50MB por archivo. Documentos grandes con muchas imágenes pueden tardar más en procesarse."
+      }
+    ]
+  },
+  "videoToLink": {
+    "title": "Vídeo a Enlace",
+    "subtitle": "Crea enlaces compartibles instantáneos para archivos de vídeo",
+    "description": "Sube cualquier archivo de vídeo y obtén una URL blob instantánea para compartir. Incluye reproductor de vista previa, extracción de metadatos y generación de miniaturas.",
+    "features": [
+      "Generación instantánea de URL blob",
+      "Reproductor de vista previa integrado",
+      "Extracción de metadatos (duración, resolución, códec)",
+      "Generación automática de miniaturas",
+      "Copiar enlace con un clic",
+      "Soporta MP4, WebM, MOV, AVI, MKV"
+    ],
+    "useCases": [
+      "Compartir vídeos rápidamente sin subida",
+      "Vista previa de vídeos antes de enviar",
+      "Extraer metadatos de vídeo",
+      "Generar miniaturas para bibliotecas de vídeo"
+    ],
+    "faq": [
+      {
+        "question": "¿Cuánto dura el enlace?",
+        "answer": "Las URLs blob duran mientras dure la sesión del navegador. No son enlaces permanentes - para compartir permanente, sube a un servicio de hosting."
+      },
+      {
+        "question": "¿Cuál es el tamaño máximo de archivo?",
+        "answer": "Aplican límites de memoria del navegador. Recomendado máx: 500MB para reproducción fluida."
+      },
+      {
+        "question": "¿Puedo descargar el vídeo desde el enlace?",
+        "answer": "Sí, el reproductor de vista previa incluye opción de descarga. La URL blob también puede usarse directamente en una pestaña nueva."
+      }
+    ]
+  },
+  "videoToMp3": {
+    "title": "Vídeo a MP3",
+    "subtitle": "Extrae audio de archivos de vídeo",
+    "description": "Extrae pistas de audio de MP4, WebM, MOV y otros formatos de vídeo. Convierte a MP3 o WAV con calidad ajustable. Todo el procesamiento ocurre en tu navegador.",
+    "features": [
+      "Extrae audio de MP4, WebM, MOV, AVI, MKV",
+      "Salida en formato MP3 o WAV",
+      "Bitrate ajustable (64-320 kbps)",
+      "Preserva metadatos (título, artista, álbum)",
+      "Soporte para procesamiento por lotes",
+      "Sin subida de archivos - totalmente local"
+    ],
+    "useCases": [
+      "Extraer música de archivos de vídeo",
+      "Crear audio de podcast desde grabaciones de vídeo",
+      "Guardar audio de conferencias y presentaciones",
+      "Convertir bandas sonoras de vídeo a archivos de audio"
+    ],
+    "faq": [
+      {
+        "question": "¿Hay pérdida de calidad?",
+        "answer": "MP3 es compresión con pérdida. Para máxima calidad, elige salida WAV o MP3 de alto bitrate (256-320 kbps)."
+      },
+      {
+        "question": "¿Puedo extraer audio de vídeos de YouTube?",
+        "answer": "Esta herramienta solo funciona con archivos de vídeo locales. Descarga el vídeo primero y luego usa esta herramienta para extraer el audio."
+      },
+      {
+        "question": "¿Qué formatos de audio de salida son compatibles?",
+        "answer": "MP3 (ampliamente compatible) y WAV (sin compresión, máxima calidad)."
+      }
+    ]
+  },
+  "imageOcr": {
+    "title": "OCR de Imagen",
+    "subtitle": "Extrae texto de imágenes y capturas de pantalla",
+    "description": "Usa reconocimiento óptico de caracteres (OCR) para extraer texto de imágenes, capturas de pantalla, fotos de documentos y páginas escaneadas. Soporta múltiples idiomas con alta precisión.",
+    "features": [
+      "Extrae texto de JPG, PNG, WebP, BMP, TIFF",
+      "Soporte multi-idioma (ING, ESP, FRA, DEU, etc.)",
+      "Motor OCR de alta precisión (Tesseract.js)",
+      "Copia texto extraído con un clic",
+      "Descarga como archivo .txt",
+      "Funciona offline tras la primera carga"
+    ],
+    "useCases": [
+      "Digitalizar documentos impresos y recibos",
+      "Extraer texto de capturas de pantalla",
+      "Copiar texto de imágenes sin teclear",
+      "Procesar páginas de PDF escaneado (como imágenes)"
+    ],
+    "faq": [
+      {
+        "question": "¿Qué precisión tiene el OCR?",
+        "answer": "La precisión depende de la calidad de la imagen, claridad de la fuente y contraste. Texto limpio y de alto contraste suele lograr 95%+ de precisión."
+      },
+      {
+        "question": "¿Qué idiomas son compatibles?",
+        "answer": "Inglés, español, francés, alemán, italiano, portugués, chino, japonés, coreano, y muchos más (100+ idiomas)."
+      },
+      {
+        "question": "¿Funciona con texto manuscrito?",
+        "answer": "Mejores resultados con texto impreso/mecanografiado. El reconocimiento de escritura a mano es limitado y puede producir errores."
+      }
+    ]
+  },
   "pdfMerger": {
     "title": "Combinar PDF",
     "subtitle": "Une múltiples archivos PDF en uno",
@@ -777,8 +964,16 @@
       "description": "Procesa, convierte y optimiza imágenes para web, redes sociales e impresión"
     },
     "pdf": {
-      "title": "Herramientas PDF",
-      "description": "Combina, divide y gestiona documentos PDF"
+      "title": "PDF y Documentos",
+      "description": "Combina, divide, convierte PDF y documentos de Office"
+    },
+    "video": {
+      "title": "Vídeo y Audio",
+      "description": "Extrae audio, crea enlaces, procesa archivos de vídeo"
+    },
+    "ocr": {
+      "title": "OCR y Texto",
+      "description": "Extrae texto de imágenes, cuenta palabras, formatea texto"
     },
     "text": {
       "title": "Herramientas de Texto",
