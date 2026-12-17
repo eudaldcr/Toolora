@@ -8,18 +8,43 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const t = await getTranslations({ locale, namespace: 'contact' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `${await t('title')} | ${seo('defaultTitle')}`;
+  const description = await t('subtitle');
+  const canonical = `${baseUrl}/${locale}/contact`;
 
   return {
-    title: `Contact - ${t('defaultTitle')}`,
-    description: 'Contact the ZeroUp team. We\'d love to hear your feedback, suggestions, or bug reports.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/contact`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/contact',
-        es: 'https://zeroup.com/es/contacto',
-        'x-default': 'https://zeroup.com/en/contact',
+        en: `${baseUrl}/en/contact`,
+        es: `${baseUrl}/es/contacto`,
+        'x-default': `${baseUrl}/en/contact`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

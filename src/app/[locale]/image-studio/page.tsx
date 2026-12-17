@@ -151,18 +151,43 @@ function convertCommonTranslations(t: (key: string) => string): CommonTranslatio
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const t = await getTranslations({ locale, namespace: 'imageStudio' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `${await t('title')} | ${seo('defaultTitle')}`;
+  const description = await t('subtitle');
+  const canonical = `${baseUrl}/${locale}/image-studio`;
 
   return {
-    title: `Image Studio - ${t('defaultTitle')}`,
-    description: 'Professional batch image processing tool. Resize, compress, convert, and rename multiple images with powerful presets.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/image-studio`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/image-studio',
-        es: 'https://zeroup.com/es/editor-imagenes',
-        'x-default': 'https://zeroup.com/en/image-studio',
+        en: `${baseUrl}/en/image-studio`,
+        es: `${baseUrl}/es/editor-imagenes`,
+        'x-default': `${baseUrl}/en/image-studio`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

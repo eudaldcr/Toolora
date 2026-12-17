@@ -14,20 +14,44 @@ const categoryId = 'image';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
-  const cat = categories.find(c => c.id === categoryId);
-  const catName = cat?.name[locale as keyof typeof cat.name] || cat?.name.en || 'Image Tools';
+  const t = await getTranslations({ locale, namespace: `categories.${categoryId}` });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const catName = await t('title');
+  const title = `${catName} | ${seo('defaultTitle')}`;
+  const description = await t('description');
+  const canonical = `${baseUrl}/${locale}/tools/image`;
 
   return {
-    title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for image processing, conversion, and optimization.`,
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/tools/image`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/tools/image',
-        es: 'https://zeroup.com/es/herramientas/imagen',
-        'x-default': 'https://zeroup.com/en/tools/image',
+        en: `${baseUrl}/en/tools/image`,
+        es: `${baseUrl}/es/herramientas/imagen`,
+        'x-default': `${baseUrl}/en/tools/image`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

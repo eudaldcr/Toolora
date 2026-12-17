@@ -25,17 +25,41 @@ interface LocaleConfig {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `All Tools | ${await t('defaultTitle')}`;
+  const description = 'Browse all free online tools available on ZeroUp. Image processing, PDF tools, text utilities, developer tools, and more.';
+  const canonical = `${baseUrl}/${locale}/tools`;
 
   return {
-    title: `All Tools - ${t('defaultTitle')}`,
-    description: 'Browse all free online tools available on ZeroUp. Image processing, PDF tools, text utilities, developer tools, and more.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/tools`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/tools',
-        es: 'https://zeroup.com/es/herramientas',
-        'x-default': 'https://zeroup.com/en/tools',
+        en: `${baseUrl}/en/tools`,
+        es: `${baseUrl}/es/herramientas`,
+        'x-default': `${baseUrl}/en/tools`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

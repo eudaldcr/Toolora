@@ -14,20 +14,44 @@ const categoryId = 'video';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
-  const cat = categories.find(c => c.id === categoryId);
-  const catName = cat?.name[locale as keyof typeof cat.name] || cat?.name.en || 'Video & Audio Tools';
+  const t = await getTranslations({ locale, namespace: `categories.${categoryId}` });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const catName = await t('title');
+  const title = `${catName} | ${seo('defaultTitle')}`;
+  const description = await t('description');
+  const canonical = `${baseUrl}/${locale}/tools/video`;
 
   return {
-    title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for video processing, conversion, and audio extraction.`,
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/tools/video`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/tools/video',
-        es: 'https://zeroup.com/es/herramientas/video',
-        'x-default': 'https://zeroup.com/en/tools/video',
+        en: `${baseUrl}/en/tools/video`,
+        es: `${baseUrl}/es/herramientas/video`,
+        'x-default': `${baseUrl}/en/tools/video`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

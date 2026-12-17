@@ -14,20 +14,44 @@ const categoryId = 'ocr';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
-  const cat = categories.find(c => c.id === categoryId);
-  const catName = cat?.name[locale as keyof typeof cat.name] || cat?.name.en || 'OCR & Text Tools';
+  const t = await getTranslations({ locale, namespace: `categories.${categoryId}` });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const catName = await t('title');
+  const title = `${catName} | ${seo('defaultTitle')}`;
+  const description = await t('description');
+  const canonical = `${baseUrl}/${locale}/tools/ocr`;
 
   return {
-    title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for text extraction from images, screenshots, and documents.`,
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/tools/ocr`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/tools/ocr',
-        es: 'https://zeroup.com/es/herramientas/ocr',
-        'x-default': 'https://zeroup.com/en/tools/ocr',
+        en: `${baseUrl}/en/tools/ocr`,
+        es: `${baseUrl}/es/herramientas/ocr`,
+        'x-default': `${baseUrl}/en/tools/ocr`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

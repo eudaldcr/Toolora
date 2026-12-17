@@ -35,18 +35,43 @@ interface AboutTranslations {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const t = await getTranslations({ locale, namespace: 'about' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `${await t('title')} | ${seo('defaultTitle')}`;
+  const description = await t('missionText');
+  const canonical = `${baseUrl}/${locale}/about`;
 
   return {
-    title: `About Us - ${t('defaultTitle')}`,
-    description: 'Learn about ZeroUp - our mission, values, and the team behind the free online tools platform.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/about`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/about',
-        es: 'https://zeroup.com/es/acerca-de',
-        'x-default': 'https://zeroup.com/en/about',
+        en: `${baseUrl}/en/about`,
+        es: `${baseUrl}/es/acerca-de`,
+        'x-default': `${baseUrl}/en/about`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

@@ -17,18 +17,43 @@ interface PrivacyTranslations {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const t = await getTranslations({ locale, namespace: 'privacy' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `${await t('title')} | ${seo('defaultTitle')}`;
+  const description = await t('intro');
+  const canonical = `${baseUrl}/${locale}/privacy`;
 
   return {
-    title: `Privacy Policy - ${t('defaultTitle')}`,
-    description: 'ZeroUp Privacy Policy - How we handle your data, local processing, analytics, and your rights.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/privacy`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/privacy',
-        es: 'https://zeroup.com/es/privacidad',
-        'x-default': 'https://zeroup.com/en/privacy',
+        en: `${baseUrl}/en/privacy`,
+        es: `${baseUrl}/es/privacidad`,
+        'x-default': `${baseUrl}/en/privacy`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

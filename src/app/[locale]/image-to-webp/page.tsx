@@ -9,18 +9,43 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const t = await getTranslations({ locale, namespace: 'imageToWebp' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const baseUrl = 'https://zeroup.vercel.app';
+
+  const title = `${await t('title')} | ${seo('defaultTitle')}`;
+  const description = await t('description');
+  const canonical = `${baseUrl}/${locale}/image-to-webp`;
 
   return {
-    title: `Image to WebP Converter - ${t('defaultTitle')}`,
-    description: 'Convert JPEG, PNG, GIF, BMP, and TIFF images to WebP format. Lossy and lossless options, adjustable quality, batch conversion.',
+    title,
+    description,
     alternates: {
-      canonical: `https://zeroup.com/${locale}/image-to-webp`,
+      canonical,
       languages: {
-        en: 'https://zeroup.com/en/image-to-webp',
-        es: 'https://zeroup.com/es/convertir-a-webp',
-        'x-default': 'https://zeroup.com/en/image-to-webp',
+        en: `${baseUrl}/en/image-to-webp`,
+        es: `${baseUrl}/es/imagen-a-webp`,
+        'x-default': `${baseUrl}/en/image-to-webp`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'ZeroUp',
+      type: 'website',
+      locale,
+      images: [{ url: `${baseUrl}/images/og-image.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${baseUrl}/images/og-image.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
