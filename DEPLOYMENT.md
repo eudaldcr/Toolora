@@ -2,7 +2,7 @@
 
 ## Overview
 
-Toolora is designed for deployment on **Vercel** with **Cloudflare** for DNS.
+Polset is designed for deployment on **Vercel** with **Cloudflare** for DNS.
 
 ## Vercel Deployment
 
@@ -75,7 +75,7 @@ BING_SITE_VERIFICATION=your-code
 
 - Every push to main = production
 - Every PR = preview deployment
-- Preview URLs: `toolora-git-branch-username.vercel.app`
+- Preview URLs: `polset-git-branch-username.vercel.app`
 
 ## Domain Configuration
 
@@ -90,7 +90,7 @@ BING_SITE_VERIFICATION=your-code
 | CNAME | @ | cname.vercel-dns.com | Proxied |
 | CNAME | www | cname.vercel-dns.com | Proxied |
 
-4. In Vercel: Settings → Domains → Add `toolora.com` and `www.toolora.com`
+4. In Vercel: Settings → Domains → Add `polset.com` and `www.polset.com`
 5. Vercel auto-configures SSL
 
 ### Cloudflare Settings
@@ -103,8 +103,8 @@ BING_SITE_VERIFICATION=your-code
 **Early Hints**: On
 
 **Page Rules** (optional):
-- `toolora.com/api/*` → Cache Level: Bypass
-- `toolora.com/*` → Cache Level: Standard
+- `polset.com/api/*` → Cache Level: Bypass
+- `polset.com/*` → Cache Level: Standard
 
 ## CI/CD Pipeline
 

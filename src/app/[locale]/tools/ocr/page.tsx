@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online tools for text extraction from images, screenshots, and documents.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for text extraction from images, screenshots, and documents.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/ocr`,
+      canonical: `https://polset.com/${locale}/tools/ocr`,
       languages: {
-        en: 'https://toolora.com/en/tools/ocr',
-        es: 'https://toolora.com/es/herramientas/ocr',
-        'x-default': 'https://toolora.com/en/tools/ocr',
+        en: 'https://polset.com/en/tools/ocr',
+        es: 'https://polset.com/es/herramientas/ocr',
+        'x-default': 'https://polset.com/en/tools/ocr',
       },
     },
   };

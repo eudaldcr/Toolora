@@ -38,17 +38,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: t('defaultTitle'),
     description: t('defaultDescription'),
     alternates: {
-      canonical: `https://toolora.com/${locale}`,
+      canonical: `https://polset.com/${locale}`,
       languages: {
-        en: 'https://toolora.com/en',
-        es: 'https://toolora.com/es',
-        'x-default': 'https://toolora.com/en',
+        en: 'https://polset.com/en',
+        es: 'https://polset.com/es',
+        'x-default': 'https://polset.com/en',
       },
     },
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
-      url: `https://toolora.com/${locale}`,
+      url: `https://polset.com/${locale}`,
       locale,
       alternateLocale: ['en', 'es'],
     },
@@ -268,7 +268,7 @@ export default async function HomePage({ params }: PageProps) {
             {locale === 'es' ? '¿Listo para empezar?' : 'Ready to get started?'}
           </h2>
           <p className="text-slate-400 text-base mb-6 max-w-xl mx-auto">
-            {locale === 'es' ? 'Únete a miles de creadores y desarrolladores que usan Toolora a diario. Sin cuenta requerida.' : 'Join thousands of creators and developers using Toolora daily. No account required.'}
+            {locale === 'es' ? 'Únete a miles de creadores y desarrolladores que usan Polset a diario. Sin cuenta requerida.' : 'Join thousands of creators and developers using Polset daily. No account required.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button size="lg" variant="secondary" className="w-full sm:w-auto gap-2">

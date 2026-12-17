@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Privacy Policy - ${t('defaultTitle')}`,
-    description: 'Toolora Privacy Policy - How we handle your data, local processing, analytics, and your rights.',
+    description: 'Polset Privacy Policy - How we handle your data, local processing, analytics, and your rights.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/privacy`,
+      canonical: `https://polset.com/${locale}/privacy`,
       languages: {
-        en: 'https://toolora.com/en/privacy',
-        es: 'https://toolora.com/es/privacidad',
-        'x-default': 'https://toolora.com/en/privacy',
+        en: 'https://polset.com/en/privacy',
+        es: 'https://polset.com/es/privacidad',
+        'x-default': 'https://polset.com/en/privacy',
       },
     },
   };

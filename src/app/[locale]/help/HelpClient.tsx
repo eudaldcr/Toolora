@@ -40,7 +40,7 @@ export function HelpClient({ locale, helpTranslations, commonTranslations }: Hel
     {
       icon: BookOpen,
       title: { en: 'Getting Started', es: 'Primeros Pasos' },
-      description: { en: 'Learn the basics of using Toolora tools', es: 'Aprende lo básico para usar las herramientas de Toolora' },
+      description: { en: 'Learn the basics of using Polset tools', es: 'Aprende lo básico para usar las herramientas de Polset' },
       articles: [
         { en: 'How to use Image Compressor', es: 'Cómo usar el Compresor de Imágenes' },
         { en: 'Batch processing multiple files', es: 'Procesamiento por lotes de múltiples archivos' },
@@ -62,7 +62,7 @@ export function HelpClient({ locale, helpTranslations, commonTranslations }: Hel
     {
       icon: MessageSquare,
       title: { en: 'Features & Tips', es: 'Funciones y Consejos' },
-      description: { en: 'Get the most out of Toolora', es: 'Saca el máximo provecho de Toolora' },
+      description: { en: 'Get the most out of Polset', es: 'Saca el máximo provecho de Polset' },
       articles: [
         { en: 'Using Image Studio presets', es: 'Usando los presets de Image Studio' },
         { en: 'PDF merge vs split guide', es: 'Guía: combinar vs dividir PDF' },

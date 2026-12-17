@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online tools for video processing, conversion, and audio extraction.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for video processing, conversion, and audio extraction.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/video`,
+      canonical: `https://polset.com/${locale}/tools/video`,
       languages: {
-        en: 'https://toolora.com/en/tools/video',
-        es: 'https://toolora.com/es/herramientas/video',
-        'x-default': 'https://toolora.com/en/tools/video',
+        en: 'https://polset.com/en/tools/video',
+        es: 'https://polset.com/es/herramientas/video',
+        'x-default': 'https://polset.com/en/tools/video',
       },
     },
   };

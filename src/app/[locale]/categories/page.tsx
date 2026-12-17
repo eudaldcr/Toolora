@@ -17,13 +17,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Categories - ${t('defaultTitle')}`,
-    description: 'Browse tools by category on Toolora. Image tools, PDF tools, text utilities, developer tools, calculators, and productivity tools.',
+    description: 'Browse tools by category on Polset. Image tools, PDF tools, text utilities, developer tools, calculators, and productivity tools.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/categories`,
+      canonical: `https://polset.com/${locale}/categories`,
       languages: {
-        en: 'https://toolora.com/en/categories',
-        es: 'https://toolora.com/es/categorias',
-        'x-default': 'https://toolora.com/en/categories',
+        en: 'https://polset.com/en/categories',
+        es: 'https://polset.com/es/categorias',
+        'x-default': 'https://polset.com/en/categories',
       },
     },
   };

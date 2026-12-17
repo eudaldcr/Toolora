@@ -39,13 +39,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `About Us - ${t('defaultTitle')}`,
-    description: 'Learn about Toolora - our mission, values, and the team behind the free online tools platform.',
+    description: 'Learn about Polset - our mission, values, and the team behind the free online tools platform.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/about`,
+      canonical: `https://polset.com/${locale}/about`,
       languages: {
-        en: 'https://toolora.com/en/about',
-        es: 'https://toolora.com/es/acerca-de',
-        'x-default': 'https://toolora.com/en/about',
+        en: 'https://polset.com/en/about',
+        es: 'https://polset.com/es/acerca-de',
+        'x-default': 'https://polset.com/en/about',
       },
     },
   };
@@ -123,7 +123,7 @@ export default async function AboutPage({ params }: PageProps) {
                 <X className="h-5 w-5" />
                 X
               </a>
-              <a href="mailto:hello@toolora.com" className="text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+              <a href="mailto:hello@polset.com" className="text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
                 <Mail className="h-5 w-5" />
                 Email
               </a>
@@ -175,7 +175,7 @@ export default async function AboutPage({ params }: PageProps) {
           </h2>
           <Card variant="outlined" padding="lg">
             <p className="text-gray-600 mb-6">{aboutT.contact.description}</p>
-            <a href="mailto:hello@toolora.com" className="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1">
+            <a href="mailto:hello@polset.com" className="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1">
               <Mail className="h-5 w-5" />
               {aboutT.contact.email}
             </a>

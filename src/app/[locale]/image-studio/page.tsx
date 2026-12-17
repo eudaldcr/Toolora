@@ -157,11 +157,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `Image Studio - ${t('defaultTitle')}`,
     description: 'Professional batch image processing tool. Resize, compress, convert, and rename multiple images with powerful presets.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/image-studio`,
+      canonical: `https://polset.com/${locale}/image-studio`,
       languages: {
-        en: 'https://toolora.com/en/image-studio',
-        es: 'https://toolora.com/es/editor-imagenes',
-        'x-default': 'https://toolora.com/en/image-studio',
+        en: 'https://polset.com/en/image-studio',
+        es: 'https://polset.com/es/editor-imagenes',
+        'x-default': 'https://polset.com/en/image-studio',
       },
     },
   };

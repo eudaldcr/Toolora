@@ -2,7 +2,7 @@
 
 ## Overview
 
-Toolora's monetization strategy follows a user-first approach: free tools, privacy-respecting, with non-intrusive revenue streams.
+Polset's monetization strategy follows a user-first approach: free tools, privacy-respecting, with non-intrusive revenue streams.
 
 ## Revenue Streams
 
@@ -59,7 +59,7 @@ ADSENSE_SLOT_TOOL_FOOTER=1234567890
 **Disclosure**:
 ```tsx
 <AffiliateLink
-  href="https://example.com/ref=toolora"
+  href="https://example.com/ref=polset"
   label="Recommended Hosting"
   description="Fast hosting for optimized images"
 />

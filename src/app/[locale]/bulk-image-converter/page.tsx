@@ -216,7 +216,7 @@ export default function BulkImageConverterPage() {
       const url = URL.createObjectURL(content);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `toolora-converted-${new Date().toISOString().split('T')[0]}.zip`;
+      a.download = `polset-converted-${new Date().toISOString().split('T')[0]}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

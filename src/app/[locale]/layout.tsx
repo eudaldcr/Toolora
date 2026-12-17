@@ -18,16 +18,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://toolora.com'),
+  metadataBase: new URL('https://polset.com'),
   title: {
-    default: 'Toolora - Free Online Tools. Simple. Fast.',
-    template: '%s | Toolora',
+    default: 'Polset - Free Online Tools. Simple. Fast.',
+    template: '%s | Polset',
   },
   description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
   keywords: ['free tools', 'image compressor', 'pdf merger', 'qr code generator', 'json formatter', 'password generator', 'word counter'],
-  authors: [{ name: 'Toolora' }],
-  creator: 'Toolora',
-  publisher: 'Toolora',
+  authors: [{ name: 'Polset' }],
+  creator: 'Polset',
+  publisher: 'Polset',
   robots: {
     index: true,
     follow: true,
@@ -42,31 +42,31 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://toolora.com',
-    siteName: 'Toolora',
-    title: 'Toolora - Free Online Tools. Simple. Fast.',
+    url: 'https://polset.com',
+    siteName: 'Polset',
+    title: 'Polset - Free Online Tools. Simple. Fast.',
     description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Toolora - Free Online Tools',
+        alt: 'Polset - Free Online Tools',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Toolora - Free Online Tools',
+    title: 'Polset - Free Online Tools',
     description: 'Free online tools for image processing, PDF manipulation, and productivity.',
     images: ['/images/og-image.png'],
   },
   alternates: {
-    canonical: 'https://toolora.com',
+    canonical: 'https://polset.com',
     languages: {
-      en: 'https://toolora.com/en',
-      es: 'https://toolora.com/es',
-      'x-default': 'https://toolora.com/en',
+      en: 'https://polset.com/en',
+      es: 'https://polset.com/es',
+      'x-default': 'https://polset.com/en',
     },
   },
   verification: {

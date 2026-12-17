@@ -12,13 +12,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Contact - ${t('defaultTitle')}`,
-    description: 'Contact the Toolora team. We\'d love to hear your feedback, suggestions, or bug reports.',
+    description: 'Contact the Polset team. We\'d love to hear your feedback, suggestions, or bug reports.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/contact`,
+      canonical: `https://polset.com/${locale}/contact`,
       languages: {
-        en: 'https://toolora.com/en/contact',
-        es: 'https://toolora.com/es/contacto',
-        'x-default': 'https://toolora.com/en/contact',
+        en: 'https://polset.com/en/contact',
+        es: 'https://polset.com/es/contacto',
+        'x-default': 'https://polset.com/en/contact',
       },
     },
   };

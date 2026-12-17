@@ -28,13 +28,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `All Tools - ${t('defaultTitle')}`,
-    description: 'Browse all free online tools available on Toolora. Image processing, PDF tools, text utilities, developer tools, and more.',
+    description: 'Browse all free online tools available on Polset. Image processing, PDF tools, text utilities, developer tools, and more.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools`,
+      canonical: `https://polset.com/${locale}/tools`,
       languages: {
-        en: 'https://toolora.com/en/tools',
-        es: 'https://toolora.com/es/herramientas',
-        'x-default': 'https://toolora.com/en/tools',
+        en: 'https://polset.com/en/tools',
+        es: 'https://polset.com/es/herramientas',
+        'x-default': 'https://polset.com/en/tools',
       },
     },
   };

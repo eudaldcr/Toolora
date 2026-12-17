@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online tools for text formatting, counting, and transformation.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for text formatting, counting, and transformation.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/text`,
+      canonical: `https://polset.com/${locale}/tools/text`,
       languages: {
-        en: 'https://toolora.com/en/tools/text',
-        es: 'https://toolora.com/es/herramientas/texto',
-        'x-default': 'https://toolora.com/en/tools/text',
+        en: 'https://polset.com/en/tools/text',
+        es: 'https://polset.com/es/herramientas/texto',
+        'x-default': 'https://polset.com/en/tools/text',
       },
     },
   };

@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online tools for PDF merging, splitting, and management.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for PDF merging, splitting, and management.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/pdf`,
+      canonical: `https://polset.com/${locale}/tools/pdf`,
       languages: {
-        en: 'https://toolora.com/en/tools/pdf',
-        es: 'https://toolora.com/es/herramientas/pdf',
-        'x-default': 'https://toolora.com/en/tools/pdf',
+        en: 'https://polset.com/en/tools/pdf',
+        es: 'https://polset.com/es/herramientas/pdf',
+        'x-default': 'https://polset.com/en/tools/pdf',
       },
     },
   };

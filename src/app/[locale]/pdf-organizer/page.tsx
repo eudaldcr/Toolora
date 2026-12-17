@@ -217,7 +217,7 @@ export default function PdfOrganizerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
-              <a href="/" className="text-xl font-bold text-slate-50">Toolora</a>
+              <a href="/" className="text-xl font-bold text-slate-50">Polset</a>
               <span className="hidden sm:block text-slate-600">/</span>
               <span className="hidden sm:block text-slate-400">{t('title')}</span>
             </div>
@@ -456,7 +456,7 @@ export default function PdfOrganizerPage() {
 
       <footer className="border-t border-slate-800 bg-slate-950/80 py-8">
         <div className="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
-          © 2025 Toolora. {common('allRightsReserved')}
+          © 2025 Polset. {common('allRightsReserved')}
         </div>
       </footer>
     </div>

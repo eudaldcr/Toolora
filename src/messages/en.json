@@ -82,7 +82,7 @@
     "cancelled": "Cancelled"
   },
   "header": {
-    "logo": "Toolora",
+    "logo": "Polset",
     "tagline": "Free Online Tools. Simple. Fast.",
     "searchPlaceholder": "Search tools...",
     "tools": "Tools",
@@ -110,7 +110,7 @@
     "resources": "Resources",
     "blog": "Blog",
     "help": "Help Center",
-    "copyright": "© 2026 Toolora. All rights reserved.",
+    "copyright": "© 2026 Polset. All rights reserved.",
     "madeWith": "Made with care for creators everywhere."
   },
   "home": {
@@ -123,7 +123,7 @@
       "trustedBy": "Trusted by creators, developers, and businesses worldwide"
     },
     "features": {
-      "title": "Why Choose Toolora?",
+      "title": "Why Choose Polset?",
       "items": [
         {
           "title": "Local Processing",
@@ -160,7 +160,7 @@
       "viewAll": "View all tools"
     },
     "imageStudio": {
-      "title": "Toolora Image Studio",
+      "title": "Polset Image Studio",
       "description": "Our flagship tool for professional batch image processing. Resize, compress, convert, and rename multiple images with powerful presets designed for e-commerce and social media.",
       "features": [
         "Batch process up to 50 images",
@@ -204,7 +204,7 @@
           "answer": "Modern browsers: Chrome, Firefox, Safari, Edge (latest versions). Some features require WebAssembly or Web Workers support."
         },
         {
-          "question": "Can I use Toolora commercially?",
+          "question": "Can I use Polset commercially?",
           "answer": "Yes. Processed files are yours to use however you want, including commercial projects."
         }
       ]
@@ -1174,7 +1174,7 @@
     }
   },
   "about": {
-    "title": "About Toolora",
+    "title": "About Polset",
     "mission": "Our Mission",
     "missionText": "To provide free, fast, and privacy-respecting online tools that anyone can use without barriers. We believe useful utilities should be accessible to everyone, everywhere.",
     "values": {
@@ -1200,12 +1200,12 @@
     },
     "team": {
       "title": "The Team",
-      "description": "Toolora is built by a small team of developers and designers who love creating useful tools. We're independent, bootstrapped, and committed to keeping our tools free."
+      "description": "Polset is built by a small team of developers and designers who love creating useful tools. We're independent, bootstrapped, and committed to keeping our tools free."
     },
     "contact": {
       "title": "Get in Touch",
       "description": "Have feedback, suggestions, or want to report an issue? We'd love to hear from you.",
-      "email": "hello@toolora.com"
+      "email": "hello@polset.com"
     }
   },
   "contact": {
@@ -1230,7 +1230,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "lastUpdated": "Last updated: January 2025",
-    "intro": "Toolora (\"we\", \"our\", \"us\") is committed to protecting your privacy. This policy explains how we handle information when you use our tools.",
+    "intro": "Polset (\"we\", \"our\", \"us\") is committed to protecting your privacy. This policy explains how we handle information when you use our tools.",
     "sections": [
       {
         "title": "Data We Collect",
@@ -1262,14 +1262,14 @@
       },
       {
         "title": "Contact",
-        "content": "Questions about this policy? Contact us at privacy@toolora.com"
+        "content": "Questions about this policy? Contact us at privacy@polset.com"
       }
     ]
   },
   "cookies": {
     "title": "Cookie Policy",
     "lastUpdated": "Last updated: January 2025",
-    "intro": "This policy explains how Toolora uses cookies and similar technologies.",
+    "intro": "This policy explains how Polset uses cookies and similar technologies.",
     "sections": [
       {
         "title": "What Are Cookies",
@@ -1296,7 +1296,7 @@
   "terms": {
     "title": "Terms of Service",
     "lastUpdated": "Last updated: January 2025",
-    "intro": "By using Toolora, you agree to these terms. Please read them carefully.",
+    "intro": "By using Polset, you agree to these terms. Please read them carefully.",
     "sections": [
       {
         "title": "Use of Tools",
@@ -1312,7 +1312,7 @@
       },
       {
         "title": "Intellectual Property",
-        "content": "Toolora brand, design, and code are our property. Processed files and their outputs belong to you. We claim no rights to your content."
+        "content": "Polset brand, design, and code are our property. Processed files and their outputs belong to you. We claim no rights to your content."
       },
       {
         "title": "Modifications",
@@ -1324,14 +1324,14 @@
       },
       {
         "title": "Contact",
-        "content": "Questions about these terms? Contact legal@toolora.com"
+        "content": "Questions about these terms? Contact legal@polset.com"
       }
     ]
   },
   "seo": {
-    "defaultTitle": "Toolora - Free Online Tools. Simple. Fast.",
+    "defaultTitle": "Polset - Free Online Tools. Simple. Fast.",
     "defaultDescription": "Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused. Available in English and Spanish.",
-    "ogTitle": "Toolora - Free Online Tools",
+    "ogTitle": "Polset - Free Online Tools",
     "ogDescription": "Process images, PDFs, and text without uploads. No registration, no watermarks, no tracking.",
     "twitterCard": "summary_large_image"
   },
@@ -1341,13 +1341,13 @@
   },
   "blog": {
     "title": "Blog",
-    "subtitle": "Latest updates, tutorials, and tips from the Toolora team.",
+    "subtitle": "Latest updates, tutorials, and tips from the Polset team.",
     "morePosts": "More posts coming soon. Check back later!",
     "tryTools": "Try our tools"
   },
   "help": {
     "title": "Help Center",
-    "subtitle": "Find answers to common questions about Toolora. Learn how to use our tools, troubleshoot issues, and get support.",
+    "subtitle": "Find answers to common questions about Polset. Learn how to use our tools, troubleshoot issues, and get support.",
     "searchPlaceholder": "Search help articles...",
     "contactSupport": "Contact Support",
     "stillNeedHelp": "Still need help?",

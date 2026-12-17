@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'Toolora',
+  name: 'Polset',
   tagline: {
     en: 'Free Online Tools. Simple. Fast.',
     es: 'Herramientas gratuitas. Fáciles y rápidas.',
@@ -8,7 +8,7 @@ export const siteConfig = {
     en: 'Free online tools for image processing, PDF manipulation, video tools, OCR, and productivity. No registration, no watermarks, privacy-focused.',
     es: 'Herramientas online gratuitas para procesamiento de imágenes, manipulación de PDF, herramientas de video, OCR y productividad. Sin registro, sin marcas de agua, enfocadas en la privacidad.',
   },
-  url: 'https://toolora.com',
+  url: 'https://polset.com',
   ogImage: '/images/og-image.png',
   locale: 'en',
   locales: ['en', 'es'] as const,

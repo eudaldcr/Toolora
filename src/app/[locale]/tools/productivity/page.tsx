@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online tools for QR codes, passwords, and productivity utilities.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for QR codes, passwords, and productivity utilities.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/productivity`,
+      canonical: `https://polset.com/${locale}/tools/productivity`,
       languages: {
-        en: 'https://toolora.com/en/tools/productivity',
-        es: 'https://toolora.com/es/herramientas/productividad',
-        'x-default': 'https://toolora.com/en/tools/productivity',
+        en: 'https://polset.com/en/tools/productivity',
+        es: 'https://polset.com/es/herramientas/productividad',
+        'x-default': 'https://polset.com/en/tools/productivity',
       },
     },
   };

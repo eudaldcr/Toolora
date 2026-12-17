@@ -283,7 +283,7 @@ export function ImageStudioClient({ locale, imageStudioTranslations, commonTrans
       const url = URL.createObjectURL(content);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `toolora-images-${new Date().toISOString().split('T')[0]}.zip`;
+      a.download = `polset-images-${new Date().toISOString().split('T')[0]}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

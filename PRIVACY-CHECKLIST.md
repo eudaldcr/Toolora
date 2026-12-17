@@ -2,7 +2,7 @@
 
 ## Overview
 
-This checklist ensures Toolora complies with GDPR, ePrivacy, CCPA/CPRA, and other privacy regulations.
+This checklist ensures Polset complies with GDPR, ePrivacy, CCPA/CPRA, and other privacy regulations.
 
 ## Legal Basis
 
@@ -159,7 +159,7 @@ This checklist ensures Toolora complies with GDPR, ePrivacy, CCPA/CPRA, and othe
 
 ### Contact
 
-- **DPO/Privacy Lead**: privacy@toolora.com
+- **DPO/Privacy Lead**: privacy@polset.com
 - **Authority**: AEPD (Spain) / relevant EU authority
 
 ## Privacy by Design

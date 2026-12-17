@@ -2,7 +2,7 @@
 
 ## Overview
 
-Toolora uses **Umami Analytics** for privacy-friendly, cookie-less web analytics.
+Polset uses **Umami Analytics** for privacy-friendly, cookie-less web analytics.
 
 ## Why Umami?
 

@@ -25,13 +25,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Blog - ${t('defaultTitle')}`,
-    description: 'Latest updates, tutorials, and tips from the Toolora team.',
+    description: 'Latest updates, tutorials, and tips from the Polset team.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/blog`,
+      canonical: `https://polset.com/${locale}/blog`,
       languages: {
-        en: 'https://toolora.com/en/blog',
-        es: 'https://toolora.com/es/blog',
-        'x-default': 'https://toolora.com/en/blog',
+        en: 'https://polset.com/en/blog',
+        es: 'https://polset.com/es/blog',
+        'x-default': 'https://polset.com/en/blog',
       },
     },
   };

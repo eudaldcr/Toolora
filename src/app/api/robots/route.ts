@@ -1,5 +1,5 @@
 export async function GET() {
-  const baseUrl = 'https://toolora.com';
+  const baseUrl = 'https://polset.com';
 
   const robots = `User-agent: *
 Allow: /

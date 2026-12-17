@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Terms of Service - ${t('defaultTitle')}`,
-    description: 'Toolora Terms of Service - Terms and conditions for using our free online tools.',
+    description: 'Polset Terms of Service - Terms and conditions for using our free online tools.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/terms`,
+      canonical: `https://polset.com/${locale}/terms`,
       languages: {
-        en: 'https://toolora.com/en/terms',
-        es: 'https://toolora.com/es/terminos',
-        'x-default': 'https://toolora.com/en/terms',
+        en: 'https://polset.com/en/terms',
+        es: 'https://polset.com/es/terminos',
+        'x-default': 'https://polset.com/en/terms',
       },
     },
   };

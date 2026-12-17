@@ -19,13 +19,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Toolora. Free online calculators for quick calculations and everyday needs.`,
+    description: `Browse all ${catName.toLowerCase()} on Polset. Free online calculators for quick calculations and everyday needs.`,
     alternates: {
-      canonical: `https://toolora.com/${locale}/tools/calculators`,
+      canonical: `https://polset.com/${locale}/tools/calculators`,
       languages: {
-        en: 'https://toolora.com/en/tools/calculators',
-        es: 'https://toolora.com/es/herramientas/calculadoras',
-        'x-default': 'https://toolora.com/en/tools/calculators',
+        en: 'https://polset.com/en/tools/calculators',
+        es: 'https://polset.com/es/herramientas/calculadoras',
+        'x-default': 'https://polset.com/en/tools/calculators',
       },
     },
   };

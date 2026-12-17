@@ -1,4 +1,4 @@
-# Toolora - Free Online Tools. Simple. Fast.
+# Polset - Free Online Tools. Simple. Fast.
 
 A privacy-focused platform of free online tools for image processing, PDF manipulation, and productivity. Built with Next.js 15, TypeScript, and Tailwind CSS.
 
@@ -33,8 +33,8 @@ A privacy-focused platform of free online tools for image processing, PDF manipu
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/toolora.git
-cd toolora
+git clone https://github.com/yourusername/polset.git
+cd polset
 
 # Install dependencies
 npm install

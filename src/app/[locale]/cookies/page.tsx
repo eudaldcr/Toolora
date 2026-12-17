@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Cookie Policy - ${t('defaultTitle')}`,
-    description: 'Toolora Cookie Policy - How we use cookies and similar technologies on our website.',
+    description: 'Polset Cookie Policy - How we use cookies and similar technologies on our website.',
     alternates: {
-      canonical: `https://toolora.com/${locale}/cookies`,
+      canonical: `https://polset.com/${locale}/cookies`,
       languages: {
-        en: 'https://toolora.com/en/cookies',
-        es: 'https://toolora.com/es/cookies',
-        'x-default': 'https://toolora.com/en/cookies',
+        en: 'https://polset.com/en/cookies',
+        es: 'https://polset.com/es/cookies',
+        'x-default': 'https://polset.com/en/cookies',
       },
     },
   };
