@@ -357,8 +357,17 @@ export default function VideoToLinkPage() {
               <div className="text-sm text-foreground-muted">
                 {files.length} video(s) • {formatDuration(totalDuration)} total
               </div>
-              <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm text-indigo-800">
-                <strong>Privacy:</strong> Blob URLs only work in this browser session. They expire when you close this tab.
+              <div className="p-3 bg-amber-500/20 border border-amber-500/40 rounded-lg text-sm text-amber-300">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <strong className="block mb-1">Important:</strong>
+                    <span>Blob URLs are local to this browser session. They are not permanent links and will expire when you close this tab.</span>
+                  </div>
+                </div>
+              </div>
+              <div className="p-3 bg-indigo-500/20 border border-indigo-500/30 rounded-lg text-sm text-indigo-300">
+                <strong>Privacy:</strong> Videos never leave your device. All processing happens locally.
               </div>
             </div>
           </WorkspaceSidebar>
@@ -425,6 +434,14 @@ export default function VideoToLinkPage() {
             <Link2 className="mx-auto h-12 w-12 text-surface-300 mb-4" />
             <p>Add videos to generate shareable links</p>
           </>
+        }
+        toolbar={
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 px-3 py-2 bg-amber-500/20 border border-amber-500/40 rounded-lg text-amber-300 text-sm">
+              <AlertCircle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+              <span>Blob URLs are local & temporary — they expire when you close this tab</span>
+            </div>
+          </div>
         }
       >
         <div className="space-y-4">

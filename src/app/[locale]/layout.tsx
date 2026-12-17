@@ -92,7 +92,7 @@ export default async function LocaleLayout({
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
       </head>
-      <body className="min-h-screen font-sans antialiased flex flex-col">
+      <body className="min-h-screen font-sans antialiased flex flex-col bg-slate-950 text-slate-100">
         <Suspense fallback={null}>
           <UmamiAnalytics />
         </Suspense>

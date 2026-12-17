@@ -22,6 +22,7 @@
     "selected": "seleccionados",
     "selectFiles": "Seleccionar archivos",
     "dragDrop": "Arrastra y suelta archivos aquí, o haz clic para seleccionar",
+    "dragDropOrClick": "Arrastra y suelta archivos aquí, o haz clic para seleccionar",
     "or": "o",
     "fileSizeLimit": "Tamaño máx. por archivo: 50MB",
     "totalSizeLimit": "Tamaño total máx.: 500MB",
@@ -67,6 +68,9 @@
     "valid": "JSON válido",
     "readyToCopy": "Listo para copiar o descargar",
     "lossless": "Compresión sin pérdida",
+    "features": "Características",
+    "faq": "Preguntas frecuentes",
+    "allRightsReserved": "Todos los derechos reservados.",
     "errors": {
       "noFiles": "Por favor, añade al menos un archivo",
       "genericError": "Error durante el procesamiento"
@@ -94,6 +98,8 @@
     "tools": "Todas las herramientas",
     "imageStudio": "Editor de Imágenes",
     "categories": "Categorías",
+    "search": "Buscar",
+    "popularTools": "Herramientas populares",
     "company": "Empresa",
     "about": "Sobre nosotros",
     "contact": "Contacto",
@@ -267,8 +273,8 @@
   },
   "imageCompressor": {
     "title": "Compresor de Imágenes",
-    "subtitle": "Reduce el tamaño de archivo de imágenes manteniendo la calidad visual",
-    "description": "Comprime imágenes JPEG, PNG y WebP con calidad ajustable. Perfecto para optimización web, adjuntos de email y ahorro de almacenamiento.",
+    "subtitle": "Reduce el tamaño manteniendo la calidad",
+    "description": "Comprime JPEG, PNG, WebP con calidad ajustable. Ideal para web, email y almacenamiento.",
     "features": [
       "Control de calidad ajustable (10-100%)",
       "Comparación de tamaño en tiempo real",
@@ -298,9 +304,9 @@
     ]
   },
   "imageToWebp": {
-    "title": "Conversor a WebP",
-    "subtitle": "Convierte imágenes a WebP para rendimiento web óptimo",
-    "description": "Convierte imágenes JPEG, PNG, GIF, BMP y TIFF a formato WebP. WebP proporciona compresión superior con mejor calidad que JPEG y PNG.",
+    "title": "Imagen a WebP",
+    "subtitle": "Convierte a WebP para carga web más rápida",
+    "description": "Convierte JPG, PNG, GIF, BMP, TIFF a WebP. Archivos más pequeños, mejor calidad que JPEG/PNG.",
     "features": [
       "Convierte desde JPG, PNG, GIF, BMP, TIFF",
       "Opciones WebP con y sin pérdida",
@@ -331,8 +337,8 @@
   },
   "imageResizer": {
     "title": "Redimensionador de Imágenes",
-    "subtitle": "Redimensiona imágenes a dimensiones exactas",
-    "description": "Redimensiona imágenes por dimensiones en píxeles, porcentaje o tamaños predefinidos. Mantén proporción o recorta para ajustar. Procesa múltiples imágenes a la vez.",
+    "subtitle": "Redimensiona a píxeles exactos",
+    "description": "Redimensiona por píxeles, porcentaje o presets. Mantén proporción o recorta. Procesa varias a la vez.",
     "features": [
       "Redimensiona por ancho, alto o porcentaje",
       "Opción mantener proporción",
@@ -363,8 +369,8 @@
   },
   "bulkImageConverter": {
     "title": "Conversor de Imágenes Masivo",
-    "subtitle": "Convierte múltiples imágenes entre formatos",
-    "description": "Convierte lotes de imágenes entre formatos JPEG, PNG, WebP, GIF, BMP y TIFF. Aplica ajustes consistentes en todos los archivos.",
+    "subtitle": "Convierte muchas imágenes entre formatos",
+    "description": "Conversión por lotes de JPG, PNG, WebP, GIF, BMP, TIFF con ajustes consistentes. Descarga ZIP.",
     "features": [
       "Convierte entre todos los formatos principales",
       "Procesa hasta 50 imágenes por lote",
@@ -400,8 +406,8 @@
   },
   "pdfMerger": {
     "title": "Combinar PDF",
-    "subtitle": "Une múltiples archivos PDF en uno",
-    "description": "Combina documentos PDF en cualquier orden. Reordena páginas, elimina páginas no deseadas y crea un PDF único organizado. Todo el procesamiento ocurre localmente.",
+    "subtitle": "Une varios PDFs en uno solo",
+    "description": "Combina PDFs en cualquier orden. Reordena páginas, elimina las que no quieras. 100% local.",
     "features": [
       "Arrastra para reordenar archivos",
       "Reordenación a nivel de página",
@@ -432,8 +438,8 @@
   },
   "pdfSplitter": {
     "title": "Dividir PDF",
-    "subtitle": "Separa PDF en archivos individuales",
-    "description": "Extrae páginas de documentos PDF. Divide por rangos de páginas, extrae páginas individuales o separa cada página en un archivo distinto. Procesamiento local en tu navegador.",
+    "subtitle": "Divide PDF en archivos o páginas sueltas",
+    "description": "Extrae páginas por rango, divide cada página o elimina páginas. 100% local en tu navegador.",
     "features": [
       "Divide por rangos de páginas (ej. 1-5, 8, 10-15)",
       "Extrae cada página como archivo separado",
@@ -460,8 +466,8 @@
   },
   "wordCounter": {
     "title": "Contador de Palabras",
-    "subtitle": "Cuenta palabras, caracteres y tiempo de lectura",
-    "description": "Cuenta instantáneamente palabras, caracteres (con y sin espacios), frases, párrafos y tiempo estimado de lectura. Perfecto para escritores, estudiantes y creadores de contenido.",
+    "subtitle": "Cuenta palabras, caracteres, líneas, párrafos",
+    "description": "Cuenta palabras, caracteres (con/sin espacios), líneas, párrafos, frases. Límites para Twitter, LinkedIn, SMS. Solo local.",
     "features": [
       "Conteo en tiempo real mientras escribes",
       "Palabras, caracteres, frases, párrafos",
@@ -489,8 +495,8 @@
   },
   "jsonFormatter": {
     "title": "Formateador JSON",
-    "subtitle": "Formatea, valida y embellece JSON",
-    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura JSON, minifica JSON formateado y detecta errores con números de línea. Esencial para desarrolladores y depuración de APIs.",
+    "subtitle": "Formatea, valida, minifica JSON con resaltado",
+    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura, minifica, detecta errores con líneas. Para devs y APIs. Solo local.",
     "features": [
       "Impresión bonita con sangría",
       "Resaltado de sintaxis",
@@ -518,8 +524,8 @@
   },
   "qrCodeGenerator": {
     "title": "Generador de Códigos QR",
-    "subtitle": "Crea códigos QR para URLs, texto, WiFi y más",
-    "description": "Genera códigos QR instantáneamente para webs, info de contacto, redes WiFi, eventos de calendario, SMS, email y texto plano. Personaliza colores, tamaño y corrección de errores.",
+    "subtitle": "Crea QR para URLs, WiFi, vCard, eventos, texto",
+    "description": "Genera QR para web, WiFi, contacto, calendario, SMS, email, texto. Personaliza colores, tamaño, corrección de errores. PNG/SVG. Solo local.",
     "features": [
       "Múltiples tipos de datos (URL, Texto, WiFi, vCard, Email, SMS, Calendario)",
       "Colores y tamaño personalizables",
@@ -551,8 +557,8 @@
   },
   "passwordGenerator": {
     "title": "Generador de Contraseñas",
-    "subtitle": "Genera contraseñas seguras aleatorias",
-    "description": "Crea contraseñas criptográficamente seguras con longitud, conjuntos de caracteres y entropía personalizables. Genera múltiples contraseñas a la vez. Toda la generación ocurre localmente.",
+    "subtitle": "Crea contraseñas seguras criptográficamente",
+    "description": "Genera contraseñas seguras con longitud 4-128, mayúsculas/minúsculas/números/símbolos, excluye ambiguas, múltiples a la vez, indicador entropía. Web Crypto API. Solo local.",
     "features": [
       "Longitud ajustable (4-128 caracteres)",
       "Opciones de conjunto de caracteres (mayúsculas, minúsculas, números, símbolos)",
@@ -584,8 +590,8 @@
   },
   "percentageCalculator": {
     "title": "Calculadora de Porcentajes",
-    "subtitle": "Calcula porcentajes, aumentos y disminuciones",
-    "description": "Cálculos rápidos de porcentajes: encuentra porcentajes de números, calcula aumento/disminución porcentual, encuentra valores originales y más. Resultados instantáneos mientras escribes.",
+    "subtitle": "Calcula %, aumentos, descuentos, valor original",
+    "description": "X% de Y, X es qué % de Y, aumento/disminución %, valor original, diferencia %. Resultados instantáneos. Solo local.",
     "features": [
       "X% de Y",
       "X es qué % de Y",
@@ -611,10 +617,185 @@
       }
     ]
   },
+  "heicToJpg": {
+    "title": "HEIC a JPG",
+    "subtitle": "Convierte fotos HEIC/HEIF a JPG o PNG",
+    "description": "Convierte fotos HEIC/HEIF de Apple a JPG o PNG. Ajusta calidad, convierte múltiples archivos en lote. 100% local con heic2any.",
+    "supportedFormats": "HEIC, HEIF",
+    "maxFiles": "Máximo 50 archivos",
+    "fileSelected": "archivo seleccionado",
+    "filesSelected": "archivos seleccionados",
+    "outputFormat": "Formato de salida",
+    "quality": "Calidad",
+    "preserveExif": "Preservar metadatos EXIF",
+    "converting": "Convirtiendo...",
+    "convert": "Convertir",
+    "errorConversion": "Error en la conversión. Inténtalo de nuevo.",
+    "results": "Resultados",
+    "features": [
+      "Convierte HEIC/HEIF a JPG o PNG",
+      "Conversión por lotes de múltiples fotos",
+      "Calidad de salida ajustable",
+      "Opción de preservar metadatos EXIF",
+      "100% local - sin subidas"
+    ],
+    "useCases": [
+      "Compartir fotos de iPhone en dispositivos no Apple",
+      "Subir fotos HEIC a webs",
+      "Archivar fotos en formato universal"
+    ],
+    "faq": [
+      {
+        "question": "¿Mis fotos se suben a un servidor?",
+        "answer": "No. La conversión ocurre totalmente en tu navegador con heic2any. Tus fotos nunca salen de tu dispositivo."
+      },
+      {
+        "question": "¿Preserva datos EXIF?",
+        "answer": "Sí, puedes elegir preservar metadatos EXIF (ubicación, ajustes de cámara, fecha) en el JPG convertido."
+      },
+      {
+        "question": "¿Qué formatos soporta?",
+        "answer": "Entrada: HEIC, HEIF. Salida: JPG, PNG."
+      }
+    ]
+  },
+  "pdfCompressor": {
+    "title": "Compresor de PDF",
+    "subtitle": "Reduce tamaño de PDF con presets de calidad",
+    "description": "Comprime PDFs con presets (pantalla, ebook, impresora, preimpresión). Submuestrea imágenes, elimina objetos no usados. Local con pdf-lib.",
+    "supportedFormats": "PDF",
+    "maxFiles": "Máximo 50 archivos",
+    "fileSelected": "archivo seleccionado",
+    "filesSelected": "archivos seleccionados",
+    "qualityPreset": "Preset de calidad",
+    "qualityScreen": "Tamaño mínimo, ideal para ver en web",
+    "qualityEbook": "Equilibrio calidad/tamaño, ideal para e-readers",
+    "qualityPrinter": "Alta calidad, ideal para imprimir",
+    "qualityPrepress": "Máxima calidad, ideal para preimpresión",
+    "compressing": "Comprimiendo...",
+    "compress": "Comprimir",
+    "errorCompression": "Error en la compresión. Inténtalo de nuevo.",
+    "results": "Resultados",
+    "originalSize": "Tamaño original",
+    "compressedSize": "Tamaño comprimido",
+    "saved": "Ahorrado",
+    "features": [
+      "Presets de calidad: Pantalla, eBook, Impresora, Preimpresión",
+      "Submuestrea y comprime imágenes",
+      "Elimina objetos y metadatos no usados",
+      "Comprime múltiples PDFs en lote",
+      "100% local - sin subidas"
+    ],
+    "useCases": [
+      "Enviar PDFs grandes por email dentro de límites",
+      "Optimizar PDFs para subida web",
+      "Reducir espacio de almacenamiento"
+    ],
+    "faq": [
+      {
+        "question": "¿Hay pérdida de calidad?",
+        "answer": "Presets pantalla/ebook reducen calidad de imagen para archivos menores. Impresora/preimpresión mantienen mayor calidad. El PDF original nunca se modifica."
+      },
+      {
+        "question": "¿Cuál es el tamaño máximo?",
+        "answer": "Hasta 50MB por archivo, 500MB total por sesión, limitado por memoria del navegador."
+      }
+    ]
+  },
+  "imagesToPdf": {
+    "title": "Imágenes a PDF",
+    "subtitle": "Combina múltiples imágenes en un solo PDF",
+    "description": "Combina JPG, PNG, WebP, BMP, TIFF en un PDF. Reordena páginas, define tamaño, márgenes, auto-rotación. Local con pdf-lib.",
+    "supportedFormats": "JPG, PNG, WebP, BMP, TIFF",
+    "maxFiles": "Máximo 50 archivos",
+    "imageSelected": "imagen seleccionada",
+    "imagesSelected": "imágenes seleccionadas",
+    "pageSize": "Tamaño de página",
+    "customSize": "Tamaño personalizado",
+    "widthMm": "Ancho (mm)",
+    "heightMm": "Alto (mm)",
+    "marginMm": "Margen (mm)",
+    "autoRotate": "Auto-rotar para mejor ajuste",
+    "outputName": "Nombre del archivo de salida",
+    "generatePdf": "Generar PDF",
+    "generating": "Generando PDF...",
+    "errorGeneration": "Error al generar PDF. Inténtalo de nuevo.",
+    "result": "Resultado",
+    "imagesCombined": "{count} imágenes combinadas en PDF",
+    "features": [
+      "Combina múltiples imágenes en un PDF",
+      "Soporte: JPG, PNG, WebP, BMP, TIFF",
+      "Arrastra para reordenar páginas",
+      "Tamaño de página personalizado (A4, Carta, custom)",
+      "Opciones de márgenes y auto-rotación",
+      "100% local - sin subidas"
+    ],
+    "useCases": [
+      "Escanear múltiples páginas a un PDF",
+      "Crear álbumes de fotos como PDF",
+      "Compilar capturas en documento"
+    ],
+    "faq": [
+      {
+        "question": "¿Puedo reordenar imágenes?",
+        "answer": "Sí, arrastra y suelta para reordenar páginas antes de generar el PDF."
+      },
+      {
+        "question": "¿Qué tamaños de página soporta?",
+        "answer": "A4, Carta, Legal y dimensiones personalizadas. Las imágenes se ajustan a la página con márgenes opcionales."
+      }
+    ]
+  },
+  "pdfOrganizer": {
+    "title": "Organizador de PDF",
+    "subtitle": "Reordena, rota, elimina páginas en PDFs",
+    "description": "Reordena, rota, elimina páginas en PDFs. Arrastra para reordenar, rota en incrementos de 90°, elimina páginas. Local con pdf-lib.",
+    "supportedFormats": "PDF",
+    "singleFile": "Solo un archivo PDF",
+    "pagesTotal": "páginas total",
+    "pagesActive": "páginas activas",
+    "page": "Página",
+    "rotated": "Rotada",
+    "moveUp": "Mover arriba",
+    "moveDown": "Mover abajo",
+    "rotate": "Rotar",
+    "delete": "Eliminar",
+    "restore": "Restaurar",
+    "outputName": "Nombre del archivo de salida",
+    "organizePdf": "Organizar PDF",
+    "organizing": "Organizando...",
+    "errorLoading": "Error al cargar PDF. Inténtalo de nuevo.",
+    "errorGeneration": "Error al organizar PDF. Inténtalo de nuevo.",
+    "errorNoPages": "Debe mantenerse al menos una página.",
+    "result": "Resultado",
+    "pagesInResult": "{count} páginas en resultado",
+    "features": [
+      "Arrastra para reordenar páginas",
+      "Rota páginas 90°/180°/270°",
+      "Elimina páginas no deseadas",
+      "Vista previa de todas las páginas",
+      "100% local - sin subidas"
+    ],
+    "useCases": [
+      "Arreglar orden de páginas en PDFs combinados",
+      "Eliminar páginas en blanco o no deseadas",
+      "Rotar páginas escaneadas"
+    ],
+    "faq": [
+      {
+        "question": "¿Puedo guardar múltiples versiones?",
+        "answer": "Sí, descarga el PDF organizado. El archivo original no cambia - puedes re-subir y reorganizar diferente."
+      },
+      {
+        "question": "¿Funciona con PDFs con contraseña?",
+        "answer": "No, los PDFs protegidos deben desbloquearse primero. pdf-lib no puede leer PDFs encriptados."
+      }
+    ]
+  },
   "pdfToWord": {
     "title": "PDF a Word",
-    "subtitle": "Convierte PDF a documento Word editable",
-    "description": "Extrae texto, tablas y formato de archivos PDF y conviértelos a documentos .docx editables. Todo el procesamiento ocurre localmente en tu navegador.",
+    "subtitle": "Convierte PDF a Word editable (.docx)",
+    "description": "Extrae texto, tablas, formato de PDF a Word editable. 100% local, sin subidas.",
     "features": [
       "Extrae texto preservando el formato",
       "Convierte tablas a tablas de Word",
@@ -645,8 +826,8 @@
   },
   "wordToPdf": {
     "title": "Word a PDF",
-    "subtitle": "Convierte documentos Word y texto a PDF",
-    "description": "Convierte archivos .docx, .doc o texto plano a documentos PDF con formato profesional. Soporta márgenes personalizados, tamaño de página y metadatos.",
+    "subtitle": "Convierte Word o texto a PDF",
+    "description": "Convierte .docx, .doc o texto a PDF. Márgenes, tamaño, metadatos personalizables. Procesamiento local.",
     "features": [
       "Convierte archivos .docx y .doc",
       "Conversión de texto plano a PDF",
@@ -677,8 +858,8 @@
   },
   "videoToLink": {
     "title": "Vídeo a Enlace",
-    "subtitle": "Crea enlaces compartibles instantáneos para archivos de vídeo",
-    "description": "Sube cualquier archivo de vídeo y obtén una URL blob instantánea para compartir. Incluye reproductor de vista previa, extracción de metadatos y generación de miniaturas.",
+    "subtitle": "Crea enlaces compartibles al instante",
+    "description": "Suelta un vídeo, obtén un enlace blob instantáneo con vista previa. Sin subida, funciona al momento.",
     "features": [
       "Generación instantánea de URL blob",
       "Reproductor de vista previa integrado",
@@ -710,8 +891,8 @@
   },
   "videoToMp3": {
     "title": "Vídeo a MP3",
-    "subtitle": "Extrae audio de archivos de vídeo",
-    "description": "Extrae pistas de audio de MP4, WebM, MOV y otros formatos de vídeo. Convierte a MP3 o WAV con calidad ajustable. Todo el procesamiento ocurre en tu navegador.",
+    "subtitle": "Extrae audio de vídeo como MP3 o WAV",
+    "description": "Extrae audio de MP4, WebM, MOV, AVI, MKV. Salida MP3 o WAV, bitrate ajustable. Solo local.",
     "features": [
       "Extrae audio de MP4, WebM, MOV, AVI, MKV",
       "Salida en formato MP3 o WAV",
@@ -776,8 +957,8 @@
   },
   "pdfMerger": {
     "title": "Combinar PDF",
-    "subtitle": "Une múltiples archivos PDF en uno",
-    "description": "Combina documentos PDF en cualquier orden. Reordena páginas, elimina páginas no deseadas y crea un PDF único organizado. Todo el procesamiento ocurre localmente.",
+    "subtitle": "Une varios PDFs en uno solo",
+    "description": "Combina PDFs en cualquier orden. Reordena páginas, elimina las que no quieras. 100% local.",
     "features": [
       "Arrastra para reordenar archivos",
       "Reordenación a nivel de página",
@@ -808,8 +989,8 @@
   },
   "pdfSplitter": {
     "title": "Dividir PDF",
-    "subtitle": "Separa PDF en archivos individuales",
-    "description": "Extrae páginas de documentos PDF. Divide por rangos de páginas, extrae páginas individuales o separa cada página en un archivo distinto. Procesamiento local en tu navegador.",
+    "subtitle": "Divide PDF en archivos o páginas sueltas",
+    "description": "Extrae páginas por rango, divide cada página o elimina páginas. 100% local en tu navegador.",
     "features": [
       "Divide por rangos de páginas (ej. 1-5, 8, 10-15)",
       "Extrae cada página como archivo separado",
@@ -836,8 +1017,8 @@
   },
   "wordCounter": {
     "title": "Contador de Palabras",
-    "subtitle": "Cuenta palabras, caracteres y tiempo de lectura",
-    "description": "Cuenta instantáneamente palabras, caracteres (con y sin espacios), frases, párrafos y tiempo estimado de lectura. Perfecto para escritores, estudiantes y creadores de contenido.",
+    "subtitle": "Cuenta palabras, caracteres, líneas, párrafos",
+    "description": "Cuenta palabras, caracteres (con/sin espacios), líneas, párrafos, frases. Límites para Twitter, LinkedIn, SMS. Solo local.",
     "features": [
       "Conteo en tiempo real mientras escribes",
       "Palabras, caracteres, frases, párrafos",
@@ -865,8 +1046,8 @@
   },
   "jsonFormatter": {
     "title": "Formateador JSON",
-    "subtitle": "Formatea, valida y embellece JSON",
-    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura JSON, minifica JSON formateado y detecta errores con números de línea. Esencial para desarrolladores y depuración de APIs.",
+    "subtitle": "Formatea, valida, minifica JSON con resaltado",
+    "description": "Formatea JSON minificado con resaltado de sintaxis, valida estructura, minifica, detecta errores con líneas. Para devs y APIs. Solo local.",
     "features": [
       "Impresión bonita con sangría",
       "Resaltado de sintaxis",
@@ -894,8 +1075,8 @@
   },
   "qrCodeGenerator": {
     "title": "Generador de Códigos QR",
-    "subtitle": "Crea códigos QR para URLs, texto, WiFi y más",
-    "description": "Genera códigos QR instantáneamente para webs, info de contacto, redes WiFi, eventos de calendario, SMS, email y texto plano. Personaliza colores, tamaño y corrección de errores.",
+    "subtitle": "Crea QR para URLs, WiFi, vCard, eventos, texto",
+    "description": "Genera QR para web, WiFi, contacto, calendario, SMS, email, texto. Personaliza colores, tamaño, corrección de errores. PNG/SVG. Solo local.",
     "features": [
       "Múltiples tipos de datos (URL, Texto, WiFi, vCard, Email, SMS, Calendario)",
       "Colores y tamaño personalizables",
@@ -927,8 +1108,8 @@
   },
   "passwordGenerator": {
     "title": "Generador de Contraseñas",
-    "subtitle": "Genera contraseñas seguras aleatorias",
-    "description": "Crea contraseñas criptográficamente seguras con longitud, conjuntos de caracteres y entropía personalizables. Genera múltiples contraseñas a la vez. Toda la generación ocurre localmente.",
+    "subtitle": "Crea contraseñas seguras criptográficamente",
+    "description": "Genera contraseñas seguras con longitud 4-128, mayúsculas/minúsculas/números/símbolos, excluye ambiguas, múltiples a la vez, indicador entropía. Web Crypto API. Solo local.",
     "features": [
       "Longitud ajustable (4-128 caracteres)",
       "Opciones de conjunto de caracteres (mayúsculas, minúsculas, números, símbolos)",

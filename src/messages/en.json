@@ -22,6 +22,7 @@
     "selected": "selected",
     "selectFiles": "Select files",
     "dragDrop": "Drag and drop files here, or click to select",
+    "dragDropOrClick": "Drag & drop files here, or click to select",
     "or": "or",
     "fileSizeLimit": "Max file size: 50MB",
     "totalSizeLimit": "Max total size: 500MB",
@@ -67,6 +68,9 @@
     "valid": "Valid JSON",
     "readyToCopy": "Ready to copy or download",
     "lossless": "Lossless compression",
+    "features": "Features",
+    "faq": "FAQ",
+    "allRightsReserved": "All rights reserved.",
     "errors": {
       "noFiles": "Please add at least one file",
       "genericError": "An error occurred during processing"
@@ -94,6 +98,8 @@
     "tools": "All Tools",
     "imageStudio": "Image Studio",
     "categories": "Categories",
+    "search": "Search",
+    "popularTools": "Popular Tools",
     "company": "Company",
     "about": "About Us",
     "contact": "Contact",
@@ -267,8 +273,8 @@
   },
   "imageCompressor": {
     "title": "Image Compressor",
-    "subtitle": "Reduce image file size while maintaining visual quality",
-    "description": "Compress JPEG, PNG, and WebP images with adjustable quality settings. Perfect for web optimization, email attachments, and storage savings.",
+    "subtitle": "Reduce image file size while keeping quality",
+    "description": "Compress JPEG, PNG, WebP with adjustable quality. Perfect for web, email, and storage.",
     "features": [
       "Adjustable quality slider (10-100%)",
       "Real-time size comparison",
@@ -298,9 +304,9 @@
     ]
   },
   "imageToWebp": {
-    "title": "Image to WebP Converter",
-    "subtitle": "Convert images to WebP for optimal web performance",
-    "description": "Convert JPEG, PNG, GIF, BMP, and TIFF images to WebP format. WebP provides superior compression with better quality than JPEG and PNG.",
+    "title": "Image to WebP",
+    "subtitle": "Convert images to WebP for faster web loading",
+    "description": "Convert JPG, PNG, GIF, BMP, TIFF to WebP. Smaller files, better quality than JPEG/PNG.",
     "features": [
       "Convert from JPG, PNG, GIF, BMP, TIFF",
       "Lossy and lossless WebP options",
@@ -331,8 +337,8 @@
   },
   "imageResizer": {
     "title": "Image Resizer",
-    "subtitle": "Resize images to exact dimensions",
-    "description": "Resize images by pixel dimensions, percentage, or preset sizes. Maintain aspect ratio or crop to fit. Batch resize multiple images at once.",
+    "subtitle": "Resize images to exact pixel dimensions",
+    "description": "Resize by pixels, percentage, or presets. Keep aspect ratio or crop. Batch process multiple images.",
     "features": [
       "Resize by width, height, or percentage",
       "Maintain aspect ratio option",
@@ -363,8 +369,8 @@
   },
   "bulkImageConverter": {
     "title": "Bulk Image Converter",
-    "subtitle": "Convert multiple images between formats",
-    "description": "Convert batches of images between JPEG, PNG, WebP, GIF, BMP, and TIFF formats. Apply consistent settings across all files.",
+    "subtitle": "Convert many images between formats at once",
+    "description": "Batch convert JPG, PNG, WebP, GIF, BMP, TIFF with consistent settings. ZIP download.",
     "features": [
       "Convert between all major image formats",
       "Batch process up to 50 images",
@@ -400,14 +406,14 @@
   },
   "pdfMerger": {
     "title": "PDF Merger",
-    "subtitle": "Combine multiple PDF files into one",
-    "description": "Merge PDF documents in any order. Reorder pages, remove unwanted pages, and create a single organized PDF. All processing happens locally.",
+    "subtitle": "Combine multiple PDFs into one file",
+    "description": "Merge PDFs in any order. Reorder pages, remove unwanted pages. 100% local processing.",
     "features": [
       "Drag to reorder files",
       "Page-level reordering",
       "Remove specific pages",
       "Merge up to 50 PDFs",
-      "No file size limit for local processing"
+      "No file size limit"
     ],
     "useCases": [
       "Combine scanned documents",
@@ -432,8 +438,8 @@
   },
   "pdfSplitter": {
     "title": "PDF Splitter",
-    "subtitle": "Split PDF into separate files",
-    "description": "Extract pages from PDF documents. Split by page ranges, extract individual pages, or split every page into a separate file. Process locally in your browser.",
+    "subtitle": "Split PDF into separate files or pages",
+    "description": "Extract pages by range, split every page, or remove pages. 100% local in your browser.",
     "features": [
       "Split by page ranges (e.g., 1-5, 8, 10-15)",
       "Extract every page as separate file",
@@ -460,8 +466,8 @@
   },
   "wordCounter": {
     "title": "Word Counter",
-    "subtitle": "Count words, characters, and reading time",
-    "description": "Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for writers, students, and content creators.",
+    "subtitle": "Count words, chars, reading time instantly",
+    "description": "Real-time word, character, sentence, paragraph counts + reading/speaking time. Type or paste.",
     "features": [
       "Real-time counting as you type",
       "Words, characters, sentences, paragraphs",
@@ -489,8 +495,8 @@
   },
   "jsonFormatter": {
     "title": "JSON Formatter",
-    "subtitle": "Format, validate, and beautify JSON",
-    "description": "Format minified JSON with syntax highlighting, validate JSON structure, minify formatted JSON, and detect errors with line numbers. Essential for developers and API debugging.",
+    "subtitle": "Format, validate, beautify JSON",
+    "description": "Pretty-print, validate, minify JSON with syntax highlighting & error line numbers. Essential for developers.",
     "features": [
       "Pretty print with indentation",
       "Syntax highlighting",
@@ -518,8 +524,8 @@
   },
   "qrCodeGenerator": {
     "title": "QR Code Generator",
-    "subtitle": "Create QR codes for URLs, text, WiFi, and more",
-    "description": "Generate QR codes instantly for websites, contact info, WiFi networks, calendar events, SMS, email, and plain text. Customize colors, size, and error correction.",
+    "subtitle": "Create QR codes for URLs, WiFi, text, more",
+    "description": "Generate QR codes for URLs, WiFi, contacts, calendar, SMS, email. Customize colors, size, error correction.",
     "features": [
       "Multiple data types (URL, Text, WiFi, vCard, Email, SMS, Calendar)",
       "Customizable colors and size",
@@ -551,8 +557,8 @@
   },
   "passwordGenerator": {
     "title": "Password Generator",
-    "subtitle": "Generate secure random passwords",
-    "description": "Create cryptographically secure passwords with customizable length, character sets, and entropy. Generate multiple passwords at once. All generation happens locally.",
+    "subtitle": "Generate secure random passwords locally",
+    "description": "Cryptographically secure passwords: custom length, charsets, entropy. Multiple at once. 100% local.",
     "features": [
       "Adjustable length (4-128 characters)",
       "Character set options (uppercase, lowercase, numbers, symbols)",
@@ -584,8 +590,8 @@
   },
   "percentageCalculator": {
     "title": "Percentage Calculator",
-    "subtitle": "Calculate percentages, increases, and decreases",
-    "description": "Quick percentage calculations: find percentages of numbers, calculate percentage increase/decrease, find original values, and more. Instant results as you type.",
+    "subtitle": "Calculate percentages, increases, decreases",
+    "description": "Quick % calculations: X% of Y, % increase/decrease, original from %, difference. Instant results.",
     "features": [
       "X% of Y",
       "X is what % of Y",
@@ -611,10 +617,185 @@
       }
     ]
   },
+  "heicToJpg": {
+    "title": "HEIC to JPG",
+    "subtitle": "Convert HEIC/HEIF photos to JPG or PNG",
+    "description": "Convert Apple HEIC/HEIF photos to JPG or PNG. Adjust quality, batch convert multiple files. 100% local with heic2any.",
+    "supportedFormats": "HEIC, HEIF",
+    "maxFiles": "Maximum 50 files",
+    "fileSelected": "file selected",
+    "filesSelected": "files selected",
+    "outputFormat": "Output format",
+    "quality": "Quality",
+    "preserveExif": "Preserve EXIF metadata",
+    "converting": "Converting...",
+    "convert": "Convert",
+    "errorConversion": "Conversion failed. Please try again.",
+    "results": "Results",
+    "features": [
+      "Convert HEIC/HEIF to JPG or PNG",
+      "Batch convert multiple photos",
+      "Adjustable output quality",
+      "Preserve EXIF metadata option",
+      "100% local - no uploads"
+    ],
+    "useCases": [
+      "Share iPhone photos on non-Apple devices",
+      "Upload HEIC photos to websites",
+      "Archive photos in universal format"
+    ],
+    "faq": [
+      {
+        "question": "Are my photos uploaded?",
+        "answer": "No. Conversion happens entirely in your browser using heic2any. Your photos never leave your device."
+      },
+      {
+        "question": "Does it preserve EXIF data?",
+        "answer": "Yes, you can choose to preserve EXIF metadata (location, camera settings, date) in the converted JPG."
+      },
+      {
+        "question": "What formats are supported?",
+        "answer": "Input: HEIC, HEIF. Output: JPG, PNG."
+      }
+    ]
+  },
+  "pdfCompressor": {
+    "title": "PDF Compressor",
+    "subtitle": "Reduce PDF file size with quality presets",
+    "description": "Compress PDFs with quality presets (screen, ebook, printer, prepress). Downsample images, remove unused objects. Local processing with pdf-lib.",
+    "supportedFormats": "PDF",
+    "maxFiles": "Maximum 50 files",
+    "fileSelected": "file selected",
+    "filesSelected": "files selected",
+    "qualityPreset": "Quality preset",
+    "qualityScreen": "Smallest file size, best for web viewing",
+    "qualityEbook": "Balanced quality and size, best for e-readers",
+    "qualityPrinter": "High quality, best for printing",
+    "qualityPrepress": "Maximum quality, best for professional printing",
+    "compressing": "Compressing...",
+    "compress": "Compress",
+    "errorCompression": "Compression failed. Please try again.",
+    "results": "Results",
+    "originalSize": "Original size",
+    "compressedSize": "Compressed size",
+    "saved": "Saved",
+    "features": [
+      "Quality presets: Screen, eBook, Printer, Prepress",
+      "Downsample and compress images",
+      "Remove unused objects and metadata",
+      "Batch compress multiple PDFs",
+      "100% local - no uploads"
+    ],
+    "useCases": [
+      "Email large PDFs within attachment limits",
+      "Optimize PDFs for web upload",
+      "Reduce storage space for archives"
+    ],
+    "faq": [
+      {
+        "question": "Is there quality loss?",
+        "answer": "Screen/ebook presets reduce image quality for smaller files. Printer/prepress maintain higher quality. Original PDF is never modified."
+      },
+      {
+        "question": "What's the max file size?",
+        "answer": "Up to 50MB per file, 500MB total per session, limited by browser memory."
+      }
+    ]
+  },
+  "imagesToPdf": {
+    "title": "Images to PDF",
+    "subtitle": "Combine multiple images into a single PDF",
+    "description": "Combine JPG, PNG, WebP, BMP, TIFF images into one PDF. Reorder pages, set page size, margins, auto-rotate. Local with pdf-lib.",
+    "supportedFormats": "JPG, PNG, WebP, BMP, TIFF",
+    "maxFiles": "Maximum 50 files",
+    "imageSelected": "image selected",
+    "imagesSelected": "images selected",
+    "pageSize": "Page size",
+    "customSize": "Custom size",
+    "widthMm": "Width (mm)",
+    "heightMm": "Height (mm)",
+    "marginMm": "Margin (mm)",
+    "autoRotate": "Auto-rotate for best fit",
+    "outputName": "Output filename",
+    "generatePdf": "Generate PDF",
+    "generating": "Generating PDF...",
+    "errorGeneration": "PDF generation failed. Please try again.",
+    "result": "Result",
+    "imagesCombined": "{count} images combined into PDF",
+    "features": [
+      "Combine multiple images to one PDF",
+      "Support: JPG, PNG, WebP, BMP, TIFF",
+      "Drag to reorder pages",
+      "Custom page size (A4, Letter, custom)",
+      "Margins and auto-rotate options",
+      "100% local - no uploads"
+    ],
+    "useCases": [
+      "Scan multiple pages to single PDF",
+      "Create photo albums as PDF",
+      "Compile screenshots into document"
+    ],
+    "faq": [
+      {
+        "question": "Can I reorder images?",
+        "answer": "Yes, drag and drop to reorder pages before generating the PDF."
+      },
+      {
+        "question": "What page sizes are supported?",
+        "answer": "A4, Letter, Legal, and custom dimensions. Images are fitted to page with optional margins."
+      }
+    ]
+  },
+  "pdfOrganizer": {
+    "title": "PDF Organizer",
+    "subtitle": "Reorder, rotate, delete pages in PDFs",
+    "description": "Reorder, rotate, delete pages in PDFs. Drag to reorder, rotate 90° increments, remove pages. Local with pdf-lib.",
+    "supportedFormats": "PDF",
+    "singleFile": "Single PDF file only",
+    "pagesTotal": "pages total",
+    "pagesActive": "pages active",
+    "page": "Page",
+    "rotated": "Rotated",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "rotate": "Rotate",
+    "delete": "Delete",
+    "restore": "Restore",
+    "outputName": "Output filename",
+    "organizePdf": "Organize PDF",
+    "organizing": "Organizing...",
+    "errorLoading": "Failed to load PDF. Please try again.",
+    "errorGeneration": "PDF organization failed. Please try again.",
+    "errorNoPages": "At least one page must be kept.",
+    "result": "Result",
+    "pagesInResult": "{count} pages in result",
+    "features": [
+      "Drag to reorder pages",
+      "Rotate pages 90°/180°/270°",
+      "Delete unwanted pages",
+      "Preview all pages as thumbnails",
+      "100% local - no uploads"
+    ],
+    "useCases": [
+      "Fix page order in merged PDFs",
+      "Remove blank or unwanted pages",
+      "Rotate scanned pages"
+    ],
+    "faq": [
+      {
+        "question": "Can I save multiple versions?",
+        "answer": "Yes, download the organized PDF. Original file is unchanged - you can re-upload and reorganize differently."
+      },
+      {
+        "question": "Does it work with password-protected PDFs?",
+        "answer": "No, password-protected PDFs must be unlocked first. pdf-lib cannot read encrypted PDFs."
+      }
+    ]
+  },
   "pdfToWord": {
     "title": "PDF to Word",
-    "subtitle": "Convert PDF to editable Word document",
-    "description": "Extract text, tables, and formatting from PDF files and convert them to editable .docx documents. All processing happens locally in your browser.",
+    "subtitle": "Convert PDF to editable Word (.docx)",
+    "description": "Extract text, tables, formatting from PDF to editable Word. 100% local, no uploads.",
     "features": [
       "Extract text with formatting preserved",
       "Convert tables to Word tables",
@@ -645,8 +826,8 @@
   },
   "wordToPdf": {
     "title": "Word to PDF",
-    "subtitle": "Convert Word documents and text to PDF",
-    "description": "Convert .docx, .doc, or plain text files to professionally formatted PDF documents. Supports custom margins, page size, and metadata.",
+    "subtitle": "Convert Word or text to PDF",
+    "description": "Convert .docx, .doc, or text to PDF. Custom margins, page size, metadata. Local processing.",
     "features": [
       "Convert .docx and .doc files",
       "Plain text to PDF conversion",
@@ -677,8 +858,8 @@
   },
   "videoToLink": {
     "title": "Video to Link",
-    "subtitle": "Create instant shareable links for video files",
-    "description": "Upload any video file and get an instant blob URL for sharing. Includes video preview player, metadata extraction, and thumbnail generation.",
+    "subtitle": "Create instant shareable links for videos",
+    "description": "Drop a video, get an instant blob link with preview. No upload, works instantly in browser.",
     "features": [
       "Instant blob URL generation",
       "Built-in video preview player",
@@ -710,8 +891,8 @@
   },
   "videoToMp3": {
     "title": "Video to MP3",
-    "subtitle": "Extract audio from video files",
-    "description": "Extract audio tracks from MP4, WebM, MOV, and other video formats. Convert to MP3 or WAV with adjustable quality. All processing happens in your browser.",
+    "subtitle": "Extract audio from video as MP3 or WAV",
+    "description": "Extract audio from MP4, WebM, MOV, AVI, MKV. Output MP3 or WAV, adjustable bitrate. Local only.",
     "features": [
       "Extract audio from MP4, WebM, MOV, AVI, MKV",
       "Output as MP3 or WAV format",
@@ -743,8 +924,8 @@
   },
   "imageOcr": {
     "title": "Image OCR",
-    "subtitle": "Extract text from images and screenshots",
-    "description": "Use optical character recognition (OCR) to extract text from images, screenshots, photos of documents, and scanned pages. Supports multiple languages with high accuracy.",
+    "subtitle": "Extract text from images & screenshots",
+    "description": "OCR text from JPG, PNG, WebP, BMP, TIFF. 100+ languages. Works offline after first load.",
     "features": [
       "Extract text from JPG, PNG, WebP, BMP, TIFF",
       "Multiple language support (ENG, SPA, FRA, DEU, etc.)",
@@ -776,14 +957,14 @@
   },
   "pdfMerger": {
     "title": "PDF Merger",
-    "subtitle": "Combine multiple PDF files into one",
-    "description": "Merge PDF documents in any order. Reorder pages, remove unwanted pages, and create a single organized PDF. All processing happens locally.",
+    "subtitle": "Combine multiple PDFs into one file",
+    "description": "Merge PDFs in any order. Reorder pages, remove unwanted pages. 100% local processing.",
     "features": [
       "Drag to reorder files",
       "Page-level reordering",
       "Remove specific pages",
       "Merge up to 50 PDFs",
-      "No file size limit for local processing"
+      "No file size limit"
     ],
     "useCases": [
       "Combine scanned documents",
@@ -808,8 +989,8 @@
   },
   "pdfSplitter": {
     "title": "PDF Splitter",
-    "subtitle": "Split PDF into separate files",
-    "description": "Extract pages from PDF documents. Split by page ranges, extract individual pages, or split every page into a separate file. Process locally in your browser.",
+    "subtitle": "Split PDF into separate files or pages",
+    "description": "Extract pages by range, split every page, or remove pages. 100% local in your browser.",
     "features": [
       "Split by page ranges (e.g., 1-5, 8, 10-15)",
       "Extract every page as separate file",
@@ -836,8 +1017,8 @@
   },
   "wordCounter": {
     "title": "Word Counter",
-    "subtitle": "Count words, characters, and reading time",
-    "description": "Instantly count words, characters (with and without spaces), sentences, paragraphs, and estimated reading time. Perfect for writers, students, and content creators.",
+    "subtitle": "Count words, chars, reading time instantly",
+    "description": "Real-time word, character, sentence, paragraph counts + reading/speaking time. Type or paste.",
     "features": [
       "Real-time counting as you type",
       "Words, characters, sentences, paragraphs",
@@ -865,8 +1046,8 @@
   },
   "jsonFormatter": {
     "title": "JSON Formatter",
-    "subtitle": "Format, validate, and beautify JSON",
-    "description": "Format minified JSON with syntax highlighting, validate JSON structure, minify formatted JSON, and detect errors with line numbers. Essential for developers and API debugging.",
+    "subtitle": "Format, validate, beautify JSON",
+    "description": "Pretty-print, validate, minify JSON with syntax highlighting & error line numbers. Essential for developers.",
     "features": [
       "Pretty print with indentation",
       "Syntax highlighting",
@@ -894,8 +1075,8 @@
   },
   "qrCodeGenerator": {
     "title": "QR Code Generator",
-    "subtitle": "Create QR codes for URLs, text, WiFi, and more",
-    "description": "Generate QR codes instantly for websites, contact info, WiFi networks, calendar events, SMS, email, and plain text. Customize colors, size, and error correction.",
+    "subtitle": "Create QR codes for URLs, WiFi, text, more",
+    "description": "Generate QR codes for URLs, WiFi, contacts, calendar, SMS, email. Customize colors, size, error correction.",
     "features": [
       "Multiple data types (URL, Text, WiFi, vCard, Email, SMS, Calendar)",
       "Customizable colors and size",
@@ -927,8 +1108,8 @@
   },
   "passwordGenerator": {
     "title": "Password Generator",
-    "subtitle": "Generate secure random passwords",
-    "description": "Create cryptographically secure passwords with customizable length, character sets, and entropy. Generate multiple passwords at once. All generation happens locally.",
+    "subtitle": "Generate secure random passwords locally",
+    "description": "Cryptographically secure passwords: custom length, charsets, entropy. Multiple at once. 100% local.",
     "features": [
       "Adjustable length (4-128 characters)",
       "Character set options (uppercase, lowercase, numbers, symbols)",

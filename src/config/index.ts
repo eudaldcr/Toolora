@@ -237,6 +237,44 @@ export const tools = [
     icon: 'Percent',
     featured: true,
   },
+  // New Image Tools
+  {
+    id: 'heic-to-jpg',
+    category: 'image',
+    name: { en: 'HEIC to JPG', es: 'HEIC a JPG' },
+    description: { en: 'Convert HEIC/HEIF photos to JPG or PNG', es: 'Convierte fotos HEIC/HEIF a JPG o PNG' },
+    href: { en: '/heic-to-jpg', es: '/heic-to-jpg' },
+    icon: 'FileImage',
+    featured: true,
+  },
+  // New PDF Tools
+  {
+    id: 'pdf-compressor',
+    category: 'pdf',
+    name: { en: 'PDF Compressor', es: 'Compresor de PDF' },
+    description: { en: 'Reduce PDF file size with quality presets', es: 'Reduce el tamaño de PDF con presets de calidad' },
+    href: { en: '/pdf-compressor', es: '/pdf-compressor' },
+    icon: 'Archive',
+    featured: true,
+  },
+  {
+    id: 'images-to-pdf',
+    category: 'pdf',
+    name: { en: 'Images to PDF', es: 'Imágenes a PDF' },
+    description: { en: 'Combine multiple images into a single PDF', es: 'Combina múltiples imágenes en un solo PDF' },
+    href: { en: '/images-to-pdf', es: '/images-to-pdf' },
+    icon: 'FilePlus',
+    featured: true,
+  },
+  {
+    id: 'pdf-organizer',
+    category: 'pdf',
+    name: { en: 'PDF Organizer', es: 'Organizador de PDF' },
+    description: { en: 'Reorder, rotate, delete pages in PDFs', es: 'Reordena, rota, elimina páginas en PDFs' },
+    href: { en: '/pdf-organizer', es: '/pdf-organizer' },
+    icon: 'List',
+    featured: true,
+  },
 ];
 
 export const presets = {

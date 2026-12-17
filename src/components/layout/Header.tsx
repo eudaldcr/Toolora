@@ -40,7 +40,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-[var(--z-sticky)] w-full h-16 bg-background/95 backdrop-blur-md border-b border-border">
+    <header className="sticky top-0 z-[var(--z-sticky)] w-full h-16 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-8">

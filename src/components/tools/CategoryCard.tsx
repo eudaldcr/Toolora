@@ -6,12 +6,14 @@ import { Category } from '@/types';
 import { renderIcon } from '@/lib/icons';
 
 const categoryColors: Record<string, string> = {
-  image: 'bg-gradient-to-br from-pink-500 to-rose-500',
-  pdf: 'bg-gradient-to-br from-red-500 to-orange-500',
-  text: 'bg-gradient-to-br from-blue-500 to-cyan-500',
-  developer: 'bg-gradient-to-br from-violet-500 to-purple-500',
-  calculators: 'bg-gradient-to-br from-emerald-500 to-teal-500',
-  productivity: 'bg-gradient-to-br from-amber-500 to-yellow-500',
+  image: 'bg-gradient-to-br from-indigo-500 to-purple-600',
+  pdf: 'bg-gradient-to-br from-rose-500 to-red-600',
+  video: 'bg-gradient-to-br from-violet-500 to-fuchsia-600',
+  ocr: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+  text: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+  developer: 'bg-gradient-to-br from-violet-500 to-indigo-600',
+  calculators: 'bg-gradient-to-br from-amber-500 to-orange-600',
+  productivity: 'bg-gradient-to-br from-cyan-500 to-blue-600',
 };
 
 interface CategoryCardProps {
@@ -41,9 +43,8 @@ export function CategoryCard({ category, locale, toolCount, commonTranslations }
       <Card
         variant="outlined"
         padding="lg"
-        className="h-full card-interactive text-center group relative overflow-hidden"
+        className="h-full card-interactive text-center group relative overflow-hidden bg-slate-900/80 border-slate-800 hover:border-indigo-500/60 hover:bg-slate-800/80"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-brand-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
         <div className="relative z-10">
           <div className={`
             mx-auto mb-4 h-14 w-14 rounded-2xl flex items-center justify-center
@@ -51,16 +52,16 @@ export function CategoryCard({ category, locale, toolCount, commonTranslations }
           `}>
             {renderIcon(category.icon, 'h-7 w-7 text-white')}
           </div>
-          <h3 className="font-semibold text-foreground group-hover:text-brand-600 transition-colors mb-2">
+          <h3 className="font-semibold text-white group-hover:text-indigo-300 transition-colors mb-2">
             {name}
           </h3>
-          <p className="text-sm text-foreground-muted mb-4">{description}</p>
+          <p className="text-sm text-slate-400 mb-4">{description}</p>
           {toolCount !== undefined && (
-            <span className="text-xs text-foreground-muted mb-3 block">
+            <span className="text-xs text-slate-500 mb-3 block">
               {toolCount} {toolCount === 1 ? t.tool : t.tools}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 group-hover:underline">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-indigo-400 group-hover:underline">
             {t.viewAll || 'View all'}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>

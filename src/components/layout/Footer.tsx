@@ -8,6 +8,7 @@ import { Link } from '@/lib/i18n/navigation';
 
 export function Footer() {
   const t = useTranslations('footer');
+  const tRoot = useTranslations();
   const currentLocale = useLocale() as Locale;
 
   const allCategories = [
@@ -42,7 +43,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-surface-50 border-t border-border" role="contentinfo">
+    <footer className="bg-slate-900/80 border-t border-slate-800" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="xl:grid xl:grid-cols-4 xl:gap-8">
           <div className="space-y-8 xl:col-span-1">
@@ -101,7 +102,7 @@ export function Footer() {
                         href={`/tools/${cat.id}` as `/tools/image` | `/tools/pdf` | `/tools/text` | `/tools/developer` | `/tools/calculators` | `/tools/productivity` | `/tools/video` | `/tools/ocr`}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors capitalize"
                       >
-                        {t(`categories.${cat.label}.title`) || cat.label}
+                        {tRoot(`categories.${cat.id}.title`) || cat.label}
                       </Link>
                     </li>
                   ))}
@@ -119,7 +120,7 @@ export function Footer() {
                         href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
-                        {t(`${tool.label}.title`) || tool.label}
+                        {tRoot(`${tool.label}.title`) || tool.label}
                       </Link>
                     </li>
                   ))}
@@ -134,7 +135,7 @@ export function Footer() {
                         href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
-                        {t(`${tool.label}.title`) || tool.label}
+                        {tRoot(`${tool.label}.title`) || tool.label}
                       </Link>
                     </li>
                   ))}
@@ -149,7 +150,7 @@ export function Footer() {
                         href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
-                        {t(`${tool.label}.title`) || tool.label}
+                        {tRoot(`${tool.label}.title`) || tool.label}
                       </Link>
                     </li>
                   ))}
