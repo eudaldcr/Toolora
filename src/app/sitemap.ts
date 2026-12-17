@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'cookies',
     'tools',
     'categories',
+    'guides',
   ];
 
   const localeStaticRoutes = localePages.flatMap(page =>
@@ -72,10 +73,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     );
 
+  // Guide article pages
+  const guideArticleSlugs = [
+    'compress-pdf',
+    'heic-to-jpg',
+    'merge-organize-pdf',
+  ];
+
+  const guideArticleRoutes = guideArticleSlugs.flatMap(slug =>
+    ['es', 'en'].map(locale => ({
+      url: `${BASE_URL}/${locale}/guides/${slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
+  );
+
   return [
     ...staticRoutes,
     ...localeStaticRoutes,
     ...toolRoutes,
     ...categoryRoutes,
+    ...guideArticleRoutes,
   ];
 }
