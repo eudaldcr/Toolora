@@ -1,5 +1,5 @@
 export async function GET() {
-  const baseUrl = 'https://polset.com';
+  const baseUrl = 'https://zeroup.com';
 
   const robots = `User-agent: *
 Allow: /

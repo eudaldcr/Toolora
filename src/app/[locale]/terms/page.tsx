@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Terms of Service - ${t('defaultTitle')}`,
-    description: 'Polset Terms of Service - Terms and conditions for using our free online tools.',
+    description: 'ZeroUp Terms of Service - Terms and conditions for using our free online tools.',
     alternates: {
-      canonical: `https://polset.com/${locale}/terms`,
+      canonical: `https://zeroup.com/${locale}/terms`,
       languages: {
-        en: 'https://polset.com/en/terms',
-        es: 'https://polset.com/es/terminos',
-        'x-default': 'https://polset.com/en/terms',
+        en: 'https://zeroup.com/en/terms',
+        es: 'https://zeroup.com/es/terminos',
+        'x-default': 'https://zeroup.com/en/terms',
       },
     },
   };

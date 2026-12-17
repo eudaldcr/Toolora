@@ -92,7 +92,7 @@ export function WorkspaceLayout({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 h-10 text-sm" aria-label="Breadcrumb">
             <a href={`/${locale}`} className="flex items-center gap-1.5 text-gray-500 hover:text-gray-700 transition-colors">
-              <span className="font-medium">Polset</span>
+              <span className="font-medium">ZeroUp</span>
               <ChevronRight className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
             </a>
             {breadcrumbs.map((item, index) => (

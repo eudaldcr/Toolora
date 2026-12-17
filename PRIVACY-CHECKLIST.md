@@ -2,7 +2,7 @@
 
 ## Overview
 
-This checklist ensures Polset complies with GDPR, ePrivacy, CCPA/CPRA, and other privacy regulations.
+This checklist ensures ZeroUp complies with GDPR, ePrivacy, CCPA/CPRA, and other privacy regulations.
 
 ## Legal Basis
 
@@ -159,7 +159,7 @@ This checklist ensures Polset complies with GDPR, ePrivacy, CCPA/CPRA, and other
 
 ### Contact
 
-- **DPO/Privacy Lead**: privacy@polset.com
+- **DPO/Privacy Lead**: privacy@zeroup.com
 - **Authority**: AEPD (Spain) / relevant EU authority
 
 ## Privacy by Design

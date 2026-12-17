@@ -61,8 +61,8 @@ export default function ContactForm() {
                 {t('info.email')}
               </h3>
               <p className="text-gray-600 mb-4">{t('info.responseTime')}</p>
-              <a href="mailto:hello@polset.com" className="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1">
-                hello@polset.com
+              <a href="mailto:hello@zeroup.com" className="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1">
+                hello@zeroup.com
               </a>
             </Card>
 

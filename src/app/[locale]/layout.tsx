@@ -18,16 +18,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://polset.com'),
+  metadataBase: new URL('https://zeroup.com'),
   title: {
-    default: 'Polset - Free Online Tools. Simple. Fast.',
-    template: '%s | Polset',
+    default: 'ZeroUp - Free Online Tools. Simple. Fast.',
+    template: '%s | ZeroUp',
   },
   description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
   keywords: ['free tools', 'image compressor', 'pdf merger', 'qr code generator', 'json formatter', 'password generator', 'word counter'],
-  authors: [{ name: 'Polset' }],
-  creator: 'Polset',
-  publisher: 'Polset',
+  authors: [{ name: 'ZeroUp' }],
+  creator: 'ZeroUp',
+  publisher: 'ZeroUp',
   robots: {
     index: true,
     follow: true,
@@ -42,31 +42,31 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://polset.com',
-    siteName: 'Polset',
-    title: 'Polset - Free Online Tools. Simple. Fast.',
+    url: 'https://zeroup.com',
+    siteName: 'ZeroUp',
+    title: 'ZeroUp - Free Online Tools. Simple. Fast.',
     description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Polset - Free Online Tools',
+        alt: 'ZeroUp - Free Online Tools',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Polset - Free Online Tools',
+    title: 'ZeroUp - Free Online Tools',
     description: 'Free online tools for image processing, PDF manipulation, and productivity.',
     images: ['/images/og-image.png'],
   },
   alternates: {
-    canonical: 'https://polset.com',
+    canonical: 'https://zeroup.com',
     languages: {
-      en: 'https://polset.com/en',
-      es: 'https://polset.com/es',
-      'x-default': 'https://polset.com/en',
+      en: 'https://zeroup.com/en',
+      es: 'https://zeroup.com/es',
+      'x-default': 'https://zeroup.com/en',
     },
   },
   verification: {

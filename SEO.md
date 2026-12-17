@@ -2,7 +2,7 @@
 
 ## Overview
 
-Polset implements comprehensive SEO best practices for organic traffic acquisition.
+ZeroUp implements comprehensive SEO best practices for organic traffic acquisition.
 
 ## Technical SEO
 
@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: t('defaultTitle'),
     description: t('defaultDescription'),
     alternates: {
-      canonical: `https://polset.com/${locale}/tool-name`,
+      canonical: `https://zeroup.com/${locale}/tool-name`,
       languages: {
-        en: 'https://polset.com/en/tool-name',
-        es: 'https://polset.com/es/herramienta-nombre',
-        'x-default': 'https://polset.com/en/tool-name',
+        en: 'https://zeroup.com/en/tool-name',
+        es: 'https://zeroup.com/es/herramienta-nombre',
+        'x-default': 'https://zeroup.com/en/tool-name',
       },
     },
     openGraph: { ... },
@@ -47,9 +47,9 @@ Each tool page includes:
 Automatic hreflang for all pages:
 
 ```html
-<link rel="alternate" hreflang="en" href="https://polset.com/en/tool" />
-<link rel="alternate" hreflang="es" href="https://polset.com/es/herramienta" />
-<link rel="alternate" hreflang="x-default" href="https://polset.com/en/tool" />
+<link rel="alternate" hreflang="en" href="https://zeroup.com/en/tool" />
+<link rel="alternate" hreflang="es" href="https://zeroup.com/es/herramienta" />
+<link rel="alternate" hreflang="x-default" href="https://zeroup.com/en/tool" />
 ```
 
 ### Canonical URLs
@@ -74,7 +74,7 @@ Dynamic sitemap at `/api/sitemap` (rewritten to `/sitemap.xml`):
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://polset.com/en/image-compressor</loc>
+    <loc>https://zeroup.com/en/image-compressor</loc>
     <lastmod>2025-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -93,7 +93,7 @@ Located at `/api/robots` (rewritten to `/robots.txt`):
 User-agent: *
 Allow: /
 
-Sitemap: https://polset.com/api/sitemap
+Sitemap: https://zeroup.com/api/sitemap
 
 Disallow: /api/
 Disallow: /_next/
@@ -182,9 +182,9 @@ Optimizations:
 
 ### Google Search Console
 
-1. Add property: `https://polset.com`
+1. Add property: `https://zeroup.com`
 2. Verify ownership (DNS or HTML tag)
-3. Submit sitemap: `https://polset.com/sitemap.xml`
+3. Submit sitemap: `https://zeroup.com/sitemap.xml`
 4. Monitor:
    - Index coverage
    - Search performance
@@ -193,7 +193,7 @@ Optimizations:
 
 ### Bing Webmaster Tools
 
-1. Add site: `https://polset.com`
+1. Add site: `https://zeroup.com`
 2. Verify ownership
 3. Submit sitemap
 4. Configure IndexNow (optional)
@@ -205,7 +205,7 @@ For faster indexing of new/updated content:
 
 ```bash
 # Submit URL
-curl "https://www.bing.com/indexnow?url=https://polset.com/en/new-tool&key=YOUR_KEY"
+curl "https://www.bing.com/indexnow?url=https://zeroup.com/en/new-tool&key=YOUR_KEY"
 ```
 
 ## Monitoring & Reporting

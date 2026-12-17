@@ -76,7 +76,7 @@ export function Footer() {
               <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="text-foreground-muted hover:text-brand-600 transition-colors" aria-label="X">
                 <Send className="h-5 w-5" />
               </a>
-              <a href="mailto:hello@polset.com" className="text-foreground-muted hover:text-brand-600 transition-colors" aria-label="Email">
+              <a href="mailto:hello@zeroup.com" className="text-foreground-muted hover:text-brand-600 transition-colors" aria-label="Email">
                 <Mail className="h-5 w-5" />
               </a>
             </div>

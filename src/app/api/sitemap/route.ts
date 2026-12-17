@@ -1,7 +1,7 @@
 import { tools, categories } from '@/config';
 
 export async function GET() {
-  const baseUrl = 'https://polset.com';
+  const baseUrl = 'https://zeroup.com';
   const locales = ['en', 'es'];
 
   const staticPaths = [

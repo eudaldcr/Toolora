@@ -25,13 +25,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Blog - ${t('defaultTitle')}`,
-    description: 'Latest updates, tutorials, and tips from the Polset team.',
+    description: 'Latest updates, tutorials, and tips from the ZeroUp team.',
     alternates: {
-      canonical: `https://polset.com/${locale}/blog`,
+      canonical: `https://zeroup.com/${locale}/blog`,
       languages: {
-        en: 'https://polset.com/en/blog',
-        es: 'https://polset.com/es/blog',
-        'x-default': 'https://polset.com/en/blog',
+        en: 'https://zeroup.com/en/blog',
+        es: 'https://zeroup.com/es/blog',
+        'x-default': 'https://zeroup.com/en/blog',
       },
     },
   };

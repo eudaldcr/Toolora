@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for image processing, conversion, and optimization.`,
+    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for image processing, conversion, and optimization.`,
     alternates: {
-      canonical: `https://polset.com/${locale}/tools/image`,
+      canonical: `https://zeroup.com/${locale}/tools/image`,
       languages: {
-        en: 'https://polset.com/en/tools/image',
-        es: 'https://polset.com/es/herramientas/imagen',
-        'x-default': 'https://polset.com/en/tools/image',
+        en: 'https://zeroup.com/en/tools/image',
+        es: 'https://zeroup.com/es/herramientas/imagen',
+        'x-default': 'https://zeroup.com/en/tools/image',
       },
     },
   };

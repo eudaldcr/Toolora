@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for JSON formatting, code utilities, and development workflows.`,
+    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for JSON formatting, code utilities, and development workflows.`,
     alternates: {
-      canonical: `https://polset.com/${locale}/tools/developer`,
+      canonical: `https://zeroup.com/${locale}/tools/developer`,
       languages: {
-        en: 'https://polset.com/en/tools/developer',
-        es: 'https://polset.com/es/herramientas/desarrollador',
-        'x-default': 'https://polset.com/en/tools/developer',
+        en: 'https://zeroup.com/en/tools/developer',
+        es: 'https://zeroup.com/es/herramientas/desarrollador',
+        'x-default': 'https://zeroup.com/en/tools/developer',
       },
     },
   };

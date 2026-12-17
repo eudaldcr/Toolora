@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Cookie Policy - ${t('defaultTitle')}`,
-    description: 'Polset Cookie Policy - How we use cookies and similar technologies on our website.',
+    description: 'ZeroUp Cookie Policy - How we use cookies and similar technologies on our website.',
     alternates: {
-      canonical: `https://polset.com/${locale}/cookies`,
+      canonical: `https://zeroup.com/${locale}/cookies`,
       languages: {
-        en: 'https://polset.com/en/cookies',
-        es: 'https://polset.com/es/cookies',
-        'x-default': 'https://polset.com/en/cookies',
+        en: 'https://zeroup.com/en/cookies',
+        es: 'https://zeroup.com/es/cookies',
+        'x-default': 'https://zeroup.com/en/cookies',
       },
     },
   };

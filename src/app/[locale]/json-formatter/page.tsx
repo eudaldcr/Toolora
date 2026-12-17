@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `JSON Formatter - ${t('defaultTitle')}`,
     description: 'Format, validate, and beautify JSON online. Syntax highlighting, error detection, minify, and download as .json file.',
     alternates: {
-      canonical: `https://polset.com/${locale}/json-formatter`,
+      canonical: `https://zeroup.com/${locale}/json-formatter`,
       languages: {
-        en: 'https://polset.com/en/json-formatter',
-        es: 'https://polset.com/es/formatear-json',
-        'x-default': 'https://polset.com/en/json-formatter',
+        en: 'https://zeroup.com/en/json-formatter',
+        es: 'https://zeroup.com/es/formatear-json',
+        'x-default': 'https://zeroup.com/en/json-formatter',
       },
     },
   };

@@ -108,8 +108,8 @@ export function generateToolStructuredData(
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Polset',
-      url: 'https://polset.com',
+      name: 'ZeroUp',
+      url: 'https://zeroup.com',
     },
     inLanguage: locale,
   };
@@ -119,21 +119,21 @@ export function generateWebSiteStructuredData(): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Polset',
-    url: 'https://polset.com',
+    name: 'ZeroUp',
+    url: 'https://zeroup.com',
     description: 'Free online tools for image processing, PDF manipulation, and productivity.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://polset.com/search?q={search_term_string}',
+        urlTemplate: 'https://zeroup.com/search?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Polset',
-      url: 'https://polset.com',
+      name: 'ZeroUp',
+      url: 'https://zeroup.com',
     },
   };
 }

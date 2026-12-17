@@ -2,7 +2,7 @@
 
 ## Overview
 
-Polset uses **Umami Analytics** for privacy-friendly, cookie-less web analytics.
+ZeroUp uses **Umami Analytics** for privacy-friendly, cookie-less web analytics.
 
 ## Why Umami?
 

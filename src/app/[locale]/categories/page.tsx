@@ -17,13 +17,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Categories - ${t('defaultTitle')}`,
-    description: 'Browse tools by category on Polset. Image tools, PDF tools, text utilities, developer tools, calculators, and productivity tools.',
+    description: 'Browse tools by category on ZeroUp. Image tools, PDF tools, text utilities, developer tools, calculators, and productivity tools.',
     alternates: {
-      canonical: `https://polset.com/${locale}/categories`,
+      canonical: `https://zeroup.com/${locale}/categories`,
       languages: {
-        en: 'https://polset.com/en/categories',
-        es: 'https://polset.com/es/categorias',
-        'x-default': 'https://polset.com/en/categories',
+        en: 'https://zeroup.com/en/categories',
+        es: 'https://zeroup.com/es/categorias',
+        'x-default': 'https://zeroup.com/en/categories',
       },
     },
   };

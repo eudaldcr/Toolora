@@ -82,7 +82,7 @@
     "cancelled": "Cancelado"
   },
   "header": {
-    "logo": "Polset",
+    "logo": "ZeroUp",
     "tagline": "Herramientas gratuitas. Fáciles y rápidas.",
     "searchPlaceholder": "Buscar herramientas...",
     "tools": "Herramientas",
@@ -110,7 +110,7 @@
     "resources": "Recursos",
     "blog": "Blog",
     "help": "Centro de ayuda",
-    "copyright": "© 2026 Polset. Todos los derechos reservados.",
+    "copyright": "© 2026 ZeroUp. Todos los derechos reservados.",
     "madeWith": "Hecho con cuidado para creadores de todo el mundo."
   },
   "home": {
@@ -123,7 +123,7 @@
       "trustedBy": "Confiado por creadores, desarrolladores y empresas en todo el mundo"
     },
     "features": {
-      "title": "¿Por qué elegir Polset?",
+      "title": "¿Por qué elegir ZeroUp?",
       "items": [
         {
           "title": "Procesamiento local",
@@ -160,7 +160,7 @@
       "viewAll": "Ver todas las herramientas"
     },
     "imageStudio": {
-      "title": "Polset Editor de Imágenes",
+      "title": "ZeroUp Editor de Imágenes",
       "description": "Nuestra herramienta principal para procesamiento profesional de imágenes por lotes. Redimensiona, comprime, convierte y renombra múltiples imágenes con potentes presets diseñados para ecommerce y redes sociales.",
       "features": [
         "Procesa hasta 50 imágenes por lote",
@@ -204,7 +204,7 @@
           "answer": "Navegadores modernos: Chrome, Firefox, Safari, Edge (últimas versiones). Algunas funciones requieren soporte WebAssembly o Web Workers."
         },
         {
-          "question": "¿Puedo usar Polset comercialmente?",
+          "question": "¿Puedo usar ZeroUp comercialmente?",
           "answer": "Sí. Los archivos procesados son tuyos para usarlos como quieras, incluyendo proyectos comerciales."
         }
       ]
@@ -1174,7 +1174,7 @@
     }
   },
   "about": {
-    "title": "Sobre Polset",
+    "title": "Sobre ZeroUp",
     "mission": "Nuestra Misión",
     "missionText": "Proporcionar herramientas online gratuitas, rápidas y respetuosas con la privacidad que cualquiera pueda usar sin barreras. Creemos que las utilidades útiles deben ser accesibles para todos, en todas partes.",
     "values": {
@@ -1200,12 +1200,12 @@
     },
     "team": {
       "title": "El Equipo",
-      "description": "Polset está construido por un pequeño equipo de desarrolladores y diseñadores que aman crear herramientas útiles. Somos independientes, autofinanciados y comprometidos a mantener nuestras herramientas gratuitas."
+      "description": "ZeroUp está construido por un pequeño equipo de desarrolladores y diseñadores que aman crear herramientas útiles. Somos independientes, autofinanciados y comprometidos a mantener nuestras herramientas gratuitas."
     },
     "contact": {
       "title": "Contacto",
       "description": "¿Tienes comentarios, sugerencias o quieres reportar un problema? Nos encantaría saber de ti.",
-      "email": "hello@polset.com"
+      "email": "hello@zeroup.com"
     }
   },
   "contact": {
@@ -1230,7 +1230,7 @@
   "privacy": {
     "title": "Política de Privacidad",
     "lastUpdated": "Última actualización: Enero 2025",
-    "intro": "Polset (\"nosotros\", \"nuestro\", \"nos\") está comprometido con proteger tu privacidad. Esta política explica cómo manejamos la información cuando usas nuestras herramientas.",
+    "intro": "ZeroUp (\"nosotros\", \"nuestro\", \"nos\") está comprometido con proteger tu privacidad. Esta política explica cómo manejamos la información cuando usas nuestras herramientas.",
     "sections": [
       {
         "title": "Datos que recopilamos",
@@ -1262,14 +1262,14 @@
       },
       {
         "title": "Contacto",
-        "content": "¿Preguntas sobre esta política? Contacta en privacy@polset.com"
+        "content": "¿Preguntas sobre esta política? Contacta en privacy@zeroup.com"
       }
     ]
   },
   "cookies": {
     "title": "Política de Cookies",
     "lastUpdated": "Última actualización: Enero 2025",
-    "intro": "Esta política explica cómo Polset usa cookies y tecnologías similares.",
+    "intro": "Esta política explica cómo ZeroUp usa cookies y tecnologías similares.",
     "sections": [
       {
         "title": "Qué son las cookies",
@@ -1296,7 +1296,7 @@
   "terms": {
     "title": "Términos de Servicio",
     "lastUpdated": "Última actualización: Enero 2025",
-    "intro": "Al usar Polset, aceptas estos términos. Por favor, léelos con atención.",
+    "intro": "Al usar ZeroUp, aceptas estos términos. Por favor, léelos con atención.",
     "sections": [
       {
         "title": "Uso de las herramientas",
@@ -1312,7 +1312,7 @@
       },
       {
         "title": "Propiedad intelectual",
-        "content": "Marca Polset, diseño y código son nuestra propiedad. Archivos procesados y sus salidas te pertenecen. No reclamamos derechos sobre tu contenido."
+        "content": "Marca ZeroUp, diseño y código son nuestra propiedad. Archivos procesados y sus salidas te pertenecen. No reclamamos derechos sobre tu contenido."
       },
       {
         "title": "Modificaciones",
@@ -1324,14 +1324,14 @@
       },
       {
         "title": "Contacto",
-        "content": "¿Preguntas sobre estos términos? Contacta en legal@polset.com"
+        "content": "¿Preguntas sobre estos términos? Contacta en legal@zeroup.com"
       }
     ]
   },
   "seo": {
-    "defaultTitle": "Polset - Herramientas gratuitas. Fáciles y rápidas.",
+    "defaultTitle": "ZeroUp - Herramientas gratuitas. Fáciles y rápidas.",
     "defaultDescription": "Herramientas online gratuitas para procesamiento de imágenes, manipulación de PDF y productividad. Sin registro, sin marcas de agua, enfocadas en privacidad. Disponible en inglés y español.",
-    "ogTitle": "Polset - Herramientas online gratuitas",
+    "ogTitle": "ZeroUp - Herramientas online gratuitas",
     "ogDescription": "Procesa imágenes, PDFs y texto sin subidas. Sin registro, sin marcas de agua, sin rastreo.",
     "twitterCard": "summary_large_image"
   },
@@ -1341,13 +1341,13 @@
   },
   "blog": {
     "title": "Blog",
-    "subtitle": "Últimas actualizaciones, tutoriales y consejos del equipo de Polset.",
+    "subtitle": "Últimas actualizaciones, tutoriales y consejos del equipo de ZeroUp.",
     "morePosts": "Próximamente más artículos. ¡Vuelve a visitarnos!",
     "tryTools": "Prueba nuestras herramientas"
   },
   "help": {
     "title": "Centro de Ayuda",
-    "subtitle": "Encuentra respuestas a preguntas frecuentes sobre Polset. Aprende a usar nuestras herramientas, soluciona problemas y obtén soporte.",
+    "subtitle": "Encuentra respuestas a preguntas frecuentes sobre ZeroUp. Aprende a usar nuestras herramientas, soluciona problemas y obtén soporte.",
     "searchPlaceholder": "Buscar artículos de ayuda...",
     "contactSupport": "Contactar Soporte",
     "stillNeedHelp": "¿Sigues necesitando ayuda?",

@@ -12,13 +12,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Contact - ${t('defaultTitle')}`,
-    description: 'Contact the Polset team. We\'d love to hear your feedback, suggestions, or bug reports.',
+    description: 'Contact the ZeroUp team. We\'d love to hear your feedback, suggestions, or bug reports.',
     alternates: {
-      canonical: `https://polset.com/${locale}/contact`,
+      canonical: `https://zeroup.com/${locale}/contact`,
       languages: {
-        en: 'https://polset.com/en/contact',
-        es: 'https://polset.com/es/contacto',
-        'x-default': 'https://polset.com/en/contact',
+        en: 'https://zeroup.com/en/contact',
+        es: 'https://zeroup.com/es/contacto',
+        'x-default': 'https://zeroup.com/en/contact',
       },
     },
   };

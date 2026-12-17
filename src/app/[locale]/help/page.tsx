@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Help Center - ${t('defaultTitle')}`,
-    description: 'Find answers to common questions about Polset. Learn how to use our tools, troubleshoot issues, and get support.',
+    description: 'Find answers to common questions about ZeroUp. Learn how to use our tools, troubleshoot issues, and get support.',
     alternates: {
-      canonical: `https://polset.com/${locale}/help`,
+      canonical: `https://zeroup.com/${locale}/help`,
       languages: {
-        en: 'https://polset.com/en/help',
-        es: 'https://polset.com/es/help',
-        'x-default': 'https://polset.com/en/help',
+        en: 'https://zeroup.com/en/help',
+        es: 'https://zeroup.com/es/help',
+        'x-default': 'https://zeroup.com/en/help',
       },
     },
   };

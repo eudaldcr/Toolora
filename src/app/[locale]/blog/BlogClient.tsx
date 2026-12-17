@@ -4,9 +4,9 @@ import { ArrowRight, FileText, Calendar, Tag, ChevronLeft } from 'lucide-react';
 
 const blogPosts = [
   {
-    slug: 'welcome-to-polset',
-    title: { en: 'Welcome to Polset', es: 'Bienvenidos a Polset' },
-    excerpt: { en: 'Introducing Polset: free, fast, privacy-first online tools for everyone.', es: 'Presentamos Polset: herramientas online gratuitas, rápidas y enfocadas en la privacidad para todos.' },
+    slug: 'welcome-to-zeroup',
+    title: { en: 'Welcome to ZeroUp', es: 'Bienvenidos a ZeroUp' },
+    excerpt: { en: 'Introducing ZeroUp: free, fast, privacy-first online tools for everyone.', es: 'Presentamos ZeroUp: herramientas online gratuitas, rápidas y enfocadas en la privacidad para todos.' },
     date: '2025-01-15',
     tags: [{ en: 'Announcement', es: 'Anuncio' }, { en: 'Launch', es: 'Lanzamiento' }],
   },

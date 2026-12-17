@@ -2,7 +2,7 @@
 
 ## Overview
 
-Polset is designed for deployment on **Vercel** with **Cloudflare** for DNS.
+ZeroUp is designed for deployment on **Vercel** with **Cloudflare** for DNS.
 
 ## Vercel Deployment
 
@@ -75,7 +75,7 @@ BING_SITE_VERIFICATION=your-code
 
 - Every push to main = production
 - Every PR = preview deployment
-- Preview URLs: `polset-git-branch-username.vercel.app`
+- Preview URLs: `zeroup-git-branch-username.vercel.app`
 
 ## Domain Configuration
 
@@ -90,7 +90,7 @@ BING_SITE_VERIFICATION=your-code
 | CNAME | @ | cname.vercel-dns.com | Proxied |
 | CNAME | www | cname.vercel-dns.com | Proxied |
 
-4. In Vercel: Settings → Domains → Add `polset.com` and `www.polset.com`
+4. In Vercel: Settings → Domains → Add `zeroup.com` and `www.zeroup.com`
 5. Vercel auto-configures SSL
 
 ### Cloudflare Settings
@@ -103,8 +103,8 @@ BING_SITE_VERIFICATION=your-code
 **Early Hints**: On
 
 **Page Rules** (optional):
-- `polset.com/api/*` → Cache Level: Bypass
-- `polset.com/*` → Cache Level: Standard
+- `zeroup.com/api/*` → Cache Level: Bypass
+- `zeroup.com/*` → Cache Level: Standard
 
 ## CI/CD Pipeline
 

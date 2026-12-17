@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `Image to WebP Converter - ${t('defaultTitle')}`,
     description: 'Convert JPEG, PNG, GIF, BMP, and TIFF images to WebP format. Lossy and lossless options, adjustable quality, batch conversion.',
     alternates: {
-      canonical: `https://polset.com/${locale}/image-to-webp`,
+      canonical: `https://zeroup.com/${locale}/image-to-webp`,
       languages: {
-        en: 'https://polset.com/en/image-to-webp',
-        es: 'https://polset.com/es/convertir-a-webp',
-        'x-default': 'https://polset.com/en/image-to-webp',
+        en: 'https://zeroup.com/en/image-to-webp',
+        es: 'https://zeroup.com/es/convertir-a-webp',
+        'x-default': 'https://zeroup.com/en/image-to-webp',
       },
     },
   };

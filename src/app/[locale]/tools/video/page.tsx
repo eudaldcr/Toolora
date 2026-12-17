@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for video processing, conversion, and audio extraction.`,
+    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for video processing, conversion, and audio extraction.`,
     alternates: {
-      canonical: `https://polset.com/${locale}/tools/video`,
+      canonical: `https://zeroup.com/${locale}/tools/video`,
       languages: {
-        en: 'https://polset.com/en/tools/video',
-        es: 'https://polset.com/es/herramientas/video',
-        'x-default': 'https://polset.com/en/tools/video',
+        en: 'https://zeroup.com/en/tools/video',
+        es: 'https://zeroup.com/es/herramientas/video',
+        'x-default': 'https://zeroup.com/en/tools/video',
       },
     },
   };

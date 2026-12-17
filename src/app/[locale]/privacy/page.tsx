@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `Privacy Policy - ${t('defaultTitle')}`,
-    description: 'Polset Privacy Policy - How we handle your data, local processing, analytics, and your rights.',
+    description: 'ZeroUp Privacy Policy - How we handle your data, local processing, analytics, and your rights.',
     alternates: {
-      canonical: `https://polset.com/${locale}/privacy`,
+      canonical: `https://zeroup.com/${locale}/privacy`,
       languages: {
-        en: 'https://polset.com/en/privacy',
-        es: 'https://polset.com/es/privacidad',
-        'x-default': 'https://polset.com/en/privacy',
+        en: 'https://zeroup.com/en/privacy',
+        es: 'https://zeroup.com/es/privacidad',
+        'x-default': 'https://zeroup.com/en/privacy',
       },
     },
   };

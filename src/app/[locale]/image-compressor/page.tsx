@@ -213,7 +213,7 @@ export default function ImageCompressorPage() {
       const url = URL.createObjectURL(content);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `polset-compressed-${new Date().toISOString().split('T')[0]}.zip`;
+      a.download = `zeroup-compressed-${new Date().toISOString().split('T')[0]}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

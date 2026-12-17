@@ -157,11 +157,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `Image Studio - ${t('defaultTitle')}`,
     description: 'Professional batch image processing tool. Resize, compress, convert, and rename multiple images with powerful presets.',
     alternates: {
-      canonical: `https://polset.com/${locale}/image-studio`,
+      canonical: `https://zeroup.com/${locale}/image-studio`,
       languages: {
-        en: 'https://polset.com/en/image-studio',
-        es: 'https://polset.com/es/editor-imagenes',
-        'x-default': 'https://polset.com/en/image-studio',
+        en: 'https://zeroup.com/en/image-studio',
+        es: 'https://zeroup.com/es/editor-imagenes',
+        'x-default': 'https://zeroup.com/en/image-studio',
       },
     },
   };

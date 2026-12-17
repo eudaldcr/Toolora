@@ -2,7 +2,7 @@
 
 ## Overview
 
-Polset's monetization strategy follows a user-first approach: free tools, privacy-respecting, with non-intrusive revenue streams.
+ZeroUp's monetization strategy follows a user-first approach: free tools, privacy-respecting, with non-intrusive revenue streams.
 
 ## Revenue Streams
 
@@ -59,7 +59,7 @@ ADSENSE_SLOT_TOOL_FOOTER=1234567890
 **Disclosure**:
 ```tsx
 <AffiliateLink
-  href="https://example.com/ref=polset"
+  href="https://example.com/ref=zeroup"
   label="Recommended Hosting"
   description="Fast hosting for optimized images"
 />

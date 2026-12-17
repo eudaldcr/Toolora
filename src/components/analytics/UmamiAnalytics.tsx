@@ -37,7 +37,7 @@ export function UmamiAnalytics(): null {
     script.defer = true;
     script.src = SCRIPT_URL;
     script.setAttribute('data-website-id', WEBSITE_ID);
-    script.setAttribute('data-domains', 'polset.com');
+    script.setAttribute('data-domains', 'zeroup.com');
     script.setAttribute('data-auto-track', 'false');
 
     document.head.appendChild(script);

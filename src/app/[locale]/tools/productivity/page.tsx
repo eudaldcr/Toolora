@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${catName} - ${t('defaultTitle')}`,
-    description: `Browse all ${catName.toLowerCase()} on Polset. Free online tools for QR codes, passwords, and productivity utilities.`,
+    description: `Browse all ${catName.toLowerCase()} on ZeroUp. Free online tools for QR codes, passwords, and productivity utilities.`,
     alternates: {
-      canonical: `https://polset.com/${locale}/tools/productivity`,
+      canonical: `https://zeroup.com/${locale}/tools/productivity`,
       languages: {
-        en: 'https://polset.com/en/tools/productivity',
-        es: 'https://polset.com/es/herramientas/productividad',
-        'x-default': 'https://polset.com/en/tools/productivity',
+        en: 'https://zeroup.com/en/tools/productivity',
+        es: 'https://zeroup.com/es/herramientas/productividad',
+        'x-default': 'https://zeroup.com/en/tools/productivity',
       },
     },
   };
