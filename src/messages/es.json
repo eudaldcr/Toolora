@@ -79,7 +79,18 @@
     "totalReduction": "Reducción total de tamaño",
     "averageReduction": "Reducción media",
     "error": "Errores",
-    "cancelled": "Cancelado"
+    "cancelled": "Cancelado",
+    "siteTagline": "Herramientas gratuitas. Fáciles y rápidas.",
+    "siteDescription": "Herramientas online gratuitas para procesamiento de imágenes, manipulación de PDF, herramientas de video, OCR y productividad. Sin registro, sin marcas de agua, 100% procesamiento local en tu navegador.",
+    "siteKeywords": "herramientas gratis, compresor imagen, combinar pdf, generador qr, formateador json, generador contraseñas, contador palabras, video a mp3, heic a jpg, ocr imagen, procesamiento local, sin subidas, privacidad",
+    "image": "Herramientas de Imagen",
+    "pdf": "PDF y Documentos",
+    "video": "Vídeo y Audio",
+    "ocr": "OCR y Texto",
+    "developer": "Herramientas para Desarrolladores",
+    "calculators": "Calculadoras",
+    "productivity": "Herramientas de Productividad",
+    "tools": "Herramientas"
   },
   "header": {
     "logo": "ZeroUp",

@@ -8,7 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { UmamiAnalytics } from '@/components/analytics/UmamiAnalytics';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import './globals.css';
 
 const inter = Inter({
@@ -17,62 +17,95 @@ const inter = Inter({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://zeroup.com'),
-  title: {
-    default: 'ZeroUp - Free Online Tools. Simple. Fast.',
-    template: '%s | ZeroUp',
-  },
-  description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
-  keywords: ['free tools', 'image compressor', 'pdf merger', 'qr code generator', 'json formatter', 'password generator', 'word counter'],
-  authors: [{ name: 'ZeroUp' }],
-  creator: 'ZeroUp',
-  publisher: 'ZeroUp',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zeroup.com';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'common' });
+  const siteName = 'ZeroUp';
+  const canonicalUrl = `${BASE_URL}/${locale}`;
+  const alternates: Record<string, string> = {
+    en: `${BASE_URL}/en`,
+    es: `${BASE_URL}/es`,
+    'x-default': `${BASE_URL}/en`,
+  };
+
+  return {
+    metadataBase: new URL(BASE_URL),
+    title: {
+      default: `${siteName} - ${await t('siteTagline')}`,
+      template: `%s | ${siteName}`,
+    },
+    description: await t('siteDescription'),
+    keywords: await t('siteKeywords'),
+    authors: [{ name: siteName }],
+    creator: siteName,
+    publisher: siteName,
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://zeroup.com',
-    siteName: 'ZeroUp',
-    title: 'ZeroUp - Free Online Tools. Simple. Fast.',
-    description: 'Free online tools for image processing, PDF manipulation, and productivity. No registration, no watermarks, privacy-focused.',
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'ZeroUp - Free Online Tools',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ZeroUp - Free Online Tools',
-    description: 'Free online tools for image processing, PDF manipulation, and productivity.',
-    images: ['/images/og-image.png'],
-  },
-  alternates: {
-    canonical: 'https://zeroup.com',
-    languages: {
-      en: 'https://zeroup.com/en',
-      es: 'https://zeroup.com/es',
-      'x-default': 'https://zeroup.com/en',
     },
-  },
-  verification: {
-    google: 'google-site-verification-code',
-  },
-};
+    openGraph: {
+      type: 'website',
+      locale: locale === 'es' ? 'es_ES' : 'en_US',
+      url: canonicalUrl,
+      siteName,
+      title: `${siteName} - ${await t('siteTagline')}`,
+      description: await t('siteDescription'),
+      images: [
+        {
+          url: '/images/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${siteName} - ${await t('siteTagline')}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${siteName} - ${await t('siteTagline')}`,
+      description: await t('siteDescription'),
+      images: ['/images/og-image.png'],
+    },
+    alternates: {
+      canonical: canonicalUrl,
+      languages: alternates,
+    },
+    verification: {
+      google: 'google-site-verification-code',
+    },
+    other: {
+      'script:ld+json': JSON.stringify(getOrganizationSchema(siteName, BASE_URL, locale)),
+    },
+  };
+}
+
+function getOrganizationSchema(name: string, url: string, locale: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name,
+    url,
+    logo: `${url}/images/logo.png`,
+    sameAs: [
+      'https://github.com/eudaldcr/Toolora',
+      'https://twitter.com/zeroup',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '',
+      contactType: 'customer service',
+      availableLanguage: locale === 'es' ? 'Spanish' : 'English',
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -85,12 +118,16 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale: resolvedParams.locale });
 
   return (
-    <html lang={routing.defaultLocale} className={inter.variable} suppressHydrationWarning>
+    <html lang={resolvedParams.locale} className={inter.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getOrganizationSchema('ZeroUp', BASE_URL, resolvedParams.locale)) }}
+        />
       </head>
       <body className="min-h-screen font-sans antialiased flex flex-col bg-slate-950 text-slate-100">
         <Suspense fallback={null}>

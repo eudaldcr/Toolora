@@ -79,7 +79,18 @@
     "totalReduction": "Total size reduction",
     "averageReduction": "Average reduction",
     "error": "Errors",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "siteTagline": "Free Online Tools. Simple. Fast.",
+    "siteDescription": "Free online tools for image processing, PDF manipulation, video tools, OCR, and productivity. No registration, no watermarks, 100% local processing in your browser.",
+    "siteKeywords": "free tools, image compressor, pdf merger, qr code generator, json formatter, password generator, word counter, video to mp3, heic to jpg, image ocr, local processing, no uploads, privacy focused",
+    "image": "Image Tools",
+    "pdf": "PDF & Documents",
+    "video": "Video & Audio",
+    "ocr": "OCR & Text",
+    "developer": "Developer Tools",
+    "calculators": "Calculators",
+    "productivity": "Productivity Tools",
+    "tools": "Tools"
   },
   "header": {
     "logo": "ZeroUp",
