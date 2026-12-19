@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Tool } from '@/types';
 import { useTranslations } from 'next-intl';
 import { renderIcon } from '@/lib/icons';
-import Link from 'next/link';
+import { Link } from '@/lib/i18n/navigation';
 
 const categoryIconBg: Record<string, string> = {
   image: 'bg-gradient-to-br from-indigo-500 to-purple-600',
