@@ -5,7 +5,7 @@ import { tools } from '@/config';
 import { ToolCard } from '@/components/tools/ToolCard';
 import { Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import Link from 'next/link';
+import { Link } from '@/lib/i18n/navigation';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -78,6 +78,10 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
       })
     : [];
 
+  // Type-safe access to translations
+  const searchPlaceholder = header('searchPlaceholder') as string;
+  const startProcessing = common('startProcessing') as string;
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
@@ -101,9 +105,9 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
               type="search"
               name="q"
               value={query}
-              placeholder={header.searchPlaceholder}
+              placeholder={searchPlaceholder}
               className="w-full pl-12 pr-16 py-4 text-lg bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-              aria-label={header.searchPlaceholder}
+              aria-label={searchPlaceholder}
               autoFocus
             />
             {query && (
@@ -123,7 +127,7 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
               aria-label="Search"
             >
               <Button size="sm" className="px-4">
-                {common.startProcessing || 'Search'}
+                {startProcessing}
               </Button>
             </button>
           </form>
@@ -152,7 +156,7 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
                   : 'Enter a keyword above to search our collection of free online tools.'}
               </p>
               {query && (
-                <Link href={`/${locale}/tools`}>
+                <Link href="/tools">
                   <Button variant="secondary" className="gap-2">
                     View All Tools
                     <Search className="h-4 w-4" aria-hidden="true" />
@@ -179,7 +183,7 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
               ].map(cat => (
                 <Link
                   key={cat.id}
-                  href={cat.href}
+                  href={cat.href as any}
                   className="p-6 bg-white border border-gray-200 rounded-xl hover:border-indigo-500 hover:shadow-md transition-all text-center"
                 >
                   <div className="h-12 w-12 mx-auto mb-3 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center">

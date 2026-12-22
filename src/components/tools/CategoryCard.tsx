@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Category } from '@/types';
 import { renderIcon } from '@/lib/icons';
+import { Link } from '@/lib/i18n/navigation';
 
 const categoryColors: Record<string, string> = {
   image: 'bg-gradient-to-br from-indigo-500 to-purple-600',
@@ -31,12 +32,14 @@ export function CategoryCard({ category, locale, toolCount, commonTranslations }
   const t = commonTranslations;
   const name = category.name[locale as keyof typeof category.name] || category.name.en;
   const description = category.description[locale as keyof typeof category.description] || category.description.en;
-  const href = category.href[locale as keyof typeof category.href] || category.href.en;
   const iconBg = categoryColors[category.id] || 'bg-gradient-to-br from-brand-500 to-brand-600';
 
+  // Use the routing config to generate proper localized URLs via route key
+  const routeKey = `/tools/${category.id}`;
+
   return (
-    <a
-      href={`/${locale}${href}`}
+    <Link
+      href={routeKey as any}
       className="group"
       aria-label={`${name} - ${description}`}
     >
@@ -67,6 +70,6 @@ export function CategoryCard({ category, locale, toolCount, commonTranslations }
           </span>
         </div>
       </Card>
-    </a>
+    </Link>
   );
 }

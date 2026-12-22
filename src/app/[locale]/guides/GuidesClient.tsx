@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/lib/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { FileText, Image, FilePlus, ChevronRight, Shield, Lock, Download, Zap, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -29,7 +29,7 @@ export function GuidesClient({ locale }: GuidesClientProps) {
       title: t('pdfCompress.h1'),
       description: t('pdfCompress.intro'),
       icon: <FileText className="h-8 w-8 text-red-500" />,
-      toolUrl: `/${locale}/pdf-compressor`,
+      toolUrl: '/pdf-compressor',
       toolLabel: t('pdfCompress.tool_button'),
       highlights: [
         t('pdfCompress.h2_why'),
@@ -42,7 +42,7 @@ export function GuidesClient({ locale }: GuidesClientProps) {
       title: t('heicToJpg.h1'),
       description: t('heicToJpg.intro'),
       icon: <Image className="h-8 w-8 text-blue-500" />,
-      toolUrl: `/${locale}/heic-to-jpg`,
+      toolUrl: '/heic-to-jpg',
       toolLabel: t('heicToJpg.tool_button'),
       highlights: [
         t('heicToJpg.h2_why'),
@@ -55,7 +55,7 @@ export function GuidesClient({ locale }: GuidesClientProps) {
       title: t('pdfMergeOrganize.h1'),
       description: t('pdfMergeOrganize.intro'),
       icon: <FilePlus className="h-8 w-8 text-indigo-500" />,
-      toolUrl: `/${locale}/pdf-merger`,
+      toolUrl: '/pdf-merger',
       toolLabel: t('pdfMergeOrganize.tool_button_merger'),
       highlights: [
         t('pdfMergeOrganize.h2_why'),
@@ -71,10 +71,10 @@ export function GuidesClient({ locale }: GuidesClientProps) {
       <header className="border-b border-gray-200 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <Link href={`/${locale}`} className="text-xl font-bold text-gray-900">ZeroUp</Link>
+            <Link href="/" className="text-xl font-bold text-gray-900">ZeroUp</Link>
             <nav className="hidden md:flex items-center gap-6">
-              <Link href={`/${locale}/tools`} className="text-sm font-medium text-gray-600 hover:text-gray-900">Tools</Link>
-              <Link href={`/${locale}/guides`} className="text-sm font-medium text-indigo-600">Guides</Link>
+              <Link href="/tools" className="text-sm font-medium text-gray-600 hover:text-gray-900">Tools</Link>
+              <Link href="/guides" className="text-sm font-medium text-indigo-600">Guides</Link>
             </nav>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function GuidesClient({ locale }: GuidesClientProps) {
 
                   <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
                     <Link
-                      href={`/${locale}/guides/${guide.slug}`}
+                      href={`/guides/${guide.slug}` as any}
                       className="flex-1 text-center"
                     >
                       <Button variant="outline" className="w-full">
@@ -125,7 +125,7 @@ export function GuidesClient({ locale }: GuidesClientProps) {
                         <ChevronRight className="h-4 w-4 ml-2" />
                       </Button>
                     </Link>
-                    <Link href={guide.toolUrl} className="flex-1 text-center">
+                    <Link href={guide.toolUrl as any} className="flex-1 text-center">
                       <Button variant="primary" className="w-full">
                         <ExternalLink className="h-4 w-4 mr-2" />
                         {guide.toolLabel}
@@ -144,25 +144,25 @@ export function GuidesClient({ locale }: GuidesClientProps) {
             All tools are 100% free, run locally in your browser, and require no registration. Your files never leave your device.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href={`/${locale}/pdf-compressor`}>
+            <Link href={"/pdf-compressor" as any}>
               <Button variant="primary" size="lg">
                 <Shield className="h-5 w-5 mr-2" />
                 Compress PDF
               </Button>
             </Link>
-            <Link href={`/${locale}/heic-to-jpg`}>
+            <Link href={"/heic-to-jpg" as any}>
               <Button variant="outline" size="lg">
                 <Image className="h-5 w-5 mr-2" />
                 HEIC to JPG
               </Button>
             </Link>
-            <Link href={`/${locale}/pdf-merger`}>
+            <Link href={"/pdf-merger" as any}>
               <Button variant="outline" size="lg">
                 <FilePlus className="h-5 w-5 mr-2" />
                 Merge PDFs
               </Button>
             </Link>
-            <Link href={`/${locale}/tools`}>
+            <Link href={"/tools" as any}>
               <Button variant="ghost" size="lg">
                 View All Tools
                 <ChevronRight className="h-4 w-4 ml-2" />

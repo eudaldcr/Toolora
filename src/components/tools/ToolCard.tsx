@@ -29,12 +29,14 @@ export function ToolCard({ tool, locale, featured = false }: ToolCardProps) {
   const t = useTranslations('common');
   const name = tool.name[locale as keyof typeof tool.name] || tool.name.en;
   const description = tool.description[locale as keyof typeof tool.description] || tool.description.en;
-  const href = tool.href[locale as keyof typeof tool.href] || tool.href.en;
   const iconBg = categoryIconBg[tool.category] || 'bg-gradient-to-br from-brand-500 to-brand-600';
+
+  // Use the tool.id as the route key (matches routing config)
+  const routeKey = `/${tool.id}`;
 
   return (
     <Link
-      href={`/${locale}${href}`}
+      href={routeKey as any}
       className="group"
       aria-label={`${name} - ${description}`}
       prefetch={false}

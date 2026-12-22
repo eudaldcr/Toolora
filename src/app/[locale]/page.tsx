@@ -7,6 +7,7 @@ import { siteConfig, categories, tools } from '@/config';
 import { ToolCard } from '@/components/tools/ToolCard';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { CategoryFilterWrapper } from './CategoryFilter';
 import { LayoutDashboard, Shield, ArrowRight, Search, Sparkles, Zap, FileText, Code, Calculator, Video, ScanText, Image as ImageIcon } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -54,17 +55,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
   };
 }
-
-const categoryTabData = [
-  { id: 'all', label: { en: 'All', es: 'Todas' }, icon: LayoutDashboard },
-  { id: 'image', label: { en: 'Images', es: 'Imágenes' }, icon: ImageIcon },
-  { id: 'pdf', label: { en: 'PDF & Docs', es: 'PDF y Docs' }, icon: FileText },
-  { id: 'video', label: { en: 'Video & Audio', es: 'Vídeo y Audio' }, icon: Video },
-  { id: 'ocr', label: { en: 'OCR & Text', es: 'OCR y Texto' }, icon: ScanText },
-  { id: 'developer', label: { en: 'Developer', es: 'Desarrollador' }, icon: Code },
-  { id: 'calculators', label: { en: 'Calculators', es: 'Calculadoras' }, icon: Calculator },
-  { id: 'productivity', label: { en: 'Productivity', es: 'Productividad' }, icon: Zap },
-];
 
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
@@ -167,97 +157,80 @@ export default async function HomePage({ params }: PageProps) {
               </kbd>
             </div>
 
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Filter tools by category">
-              {categoryTabData.map((tab) => {
-                const Icon = tab.icon;
-                const tabLabel = tab.label[locale as keyof typeof tab.label] || tab.label.en;
-                return (
-                  <button
-                    key={tab.id}
-                    role="tab"
-                    aria-selected={tab.id === 'all'}
-                    className={`
-                      px-4 py-2 rounded-full text-sm font-medium transition-all duration-200
-                      ${tab.id === 'all'
-                        ? 'bg-slate-800 text-white border border-slate-700'
-                        : 'bg-slate-900/80 text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-white hover:border-slate-700'}
-                    `}
-                  >
-                    <Icon className="h-4 w-4 inline mr-1.5" aria-hidden="true" />
-                    {tabLabel}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Tools Grid */}
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <h2 id="tools-title" className="text-2xl sm:text-3xl font-bold text-white">
-                {homeT.popularTools.title}
-              </h2>
-              <p className="text-slate-400 mt-0.5">{allTools.length} {homeT.popularTools.viewAll}</p>
-            </div>
-            <Button variant="ghost" className="gap-2 text-slate-400 hover:text-white">
-              <a href={toolsHref} className="flex items-center gap-2">
-                {homeT.popularTools.viewAll}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
-
-          <Suspense fallback={
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-hidden="true">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div key={i} className="animate-pulse h-56 bg-slate-900/50 border border-slate-800 rounded-2xl" />
-              ))}
-            </div>
-          }>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {allTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} locale={locale} featured={tool.featured} />
-              ))}
-            </div>
-          </Suspense>
-
-          {/* Quick CTA to Image Studio */}
-          {imageStudioTool && (
-            <div className="mt-12 relative rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-600/30 via-violet-600/20 to-slate-950 border border-indigo-500/20">
-              <div className="mx-auto max-w-7xl px-6 py-8 lg:py-12">
-                <div className="grid lg:grid-cols-2 gap-8 items-center">
-                  <div>
-                    <Badge variant="outline" className="mb-4 inline-flex bg-white/10 border-white/20 text-white/80" dot>
-                      <Zap className="h-3 w-3 mr-1" aria-hidden="true" />
-                      {common.featured || 'Featured'}
-                    </Badge>
-                    <h2 className="text-2xl lg:text-3xl font-bold text-white mb-3">
-                      {t('imageStudio.title')}
-                    </h2>
-                    <p className="text-indigo-100 text-base mb-6 max-w-xl">
-                      {t('imageStudio.description')}
-                    </p>
-                    <Button size="lg" variant="secondary" className="w-full sm:w-auto gap-2">
-                      <a href={imageStudioHref} className="flex items-center gap-2">
-                        {t('imageStudio.cta')}
-                        <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            {/* Category Filter Tabs - Client Component */}
+            <CategoryFilterWrapper locale={locale} tools={allTools}>
+              {(filteredTools) => (
+                <>
+                  {/* Tools Grid */}
+                  <div className="mb-8 flex items-center justify-between">
+                    <div>
+                      <h2 id="tools-title" className="text-2xl sm:text-3xl font-bold text-white">
+                        {homeT.popularTools.title}
+                      </h2>
+                      <p className="text-slate-400 mt-0.5">{filteredTools.length} {homeT.popularTools.viewAll}</p>
+                    </div>
+                    <Button variant="ghost" className="gap-2 text-slate-400 hover:text-white">
+                      <a href={toolsHref} className="flex items-center gap-2">
+                        {homeT.popularTools.viewAll}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                     </Button>
                   </div>
-                  <div className="relative hidden lg:block">
-                    <div className="aspect-video rounded-xl bg-slate-900/50 border border-indigo-500/20 flex items-center justify-center overflow-hidden">
-                      <div className="text-center p-8">
-                        <LayoutDashboard className="h-20 w-20 text-indigo-400 mx-auto mb-3" aria-hidden="true" />
-                        <p className="text-indigo-200 font-medium">Image Studio</p>
-                        <p className="text-indigo-500 text-sm mt-1">Batch processing with presets</p>
+
+                  <Suspense fallback={
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-hidden="true">
+                      {Array.from({ length: 16 }).map((_, i) => (
+                        <div key={i} className="animate-pulse h-56 bg-slate-900/50 border border-slate-800 rounded-2xl" />
+                      ))}
+                    </div>
+                  }>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                      {filteredTools.map((tool) => (
+                        <ToolCard key={tool.id} tool={tool} locale={locale} featured={tool.featured} />
+                      ))}
+                    </div>
+                  </Suspense>
+                </>
+              )}
+            </CategoryFilterWrapper>
+
+            {/* Quick CTA to Image Studio */}
+            {imageStudioTool && (
+              <div className="mt-12 relative rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-600/30 via-violet-600/20 to-slate-950 border border-indigo-500/20">
+                <div className="mx-auto max-w-7xl px-6 py-8 lg:py-12">
+                  <div className="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                      <Badge variant="outline" className="mb-4 inline-flex bg-white/10 border-white/20 text-white/80" dot>
+                        <Zap className="h-3 w-3 mr-1" aria-hidden="true" />
+                        {common.featured || 'Featured'}
+                      </Badge>
+                      <h2 className="text-2xl lg:text-3xl font-bold text-white mb-3">
+                        {t('imageStudio.title')}
+                      </h2>
+                      <p className="text-indigo-100 text-base mb-6 max-w-xl">
+                        {t('imageStudio.description')}
+                      </p>
+                      <Button size="lg" variant="secondary" className="w-full sm:w-auto gap-2">
+                        <a href={imageStudioHref} className="flex items-center gap-2">
+                          {t('imageStudio.cta')}
+                          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                        </a>
+                      </Button>
+                    </div>
+                    <div className="relative hidden lg:block">
+                      <div className="aspect-video rounded-xl bg-slate-900/50 border border-indigo-500/20 flex items-center justify-center overflow-hidden">
+                        <div className="text-center p-8">
+                          <LayoutDashboard className="h-20 w-20 text-indigo-400 mx-auto mb-3" aria-hidden="true" />
+                          <p className="text-indigo-200 font-medium">Image Studio</p>
+                          <p className="text-indigo-500 text-sm mt-1">Batch processing with presets</p>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 

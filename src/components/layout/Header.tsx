@@ -26,9 +26,8 @@ export function Header() {
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      const form = e.currentTarget;
-      form.action = `/${currentLocale}/search`;
-      form.submit();
+      const searchHref = `/${currentLocale}/search`;
+      window.location.href = `${searchHref}?q=${encodeURIComponent(searchQuery.trim())}`;
       setSearchOpen(false);
       setSearchQuery('');
     }

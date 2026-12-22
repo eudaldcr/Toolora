@@ -12,34 +12,34 @@ export function Footer() {
   const currentLocale = useLocale() as Locale;
 
   const allCategories = [
-    { id: 'image', label: 'image' },
-    { id: 'pdf', label: 'pdf' },
-    { id: 'text', label: 'text' },
-    { id: 'developer', label: 'developer' },
-    { id: 'calculators', label: 'calculators' },
-    { id: 'productivity', label: 'productivity' },
-    { id: 'video', label: 'video' },
-    { id: 'ocr', label: 'ocr' },
+    { id: 'image', label: 'image', routeKey: '/tools/image' },
+    { id: 'pdf', label: 'pdf', routeKey: '/tools/pdf' },
+    { id: 'text', label: 'text', routeKey: '/tools/text' },
+    { id: 'developer', label: 'developer', routeKey: '/tools/developer' },
+    { id: 'calculators', label: 'calculators', routeKey: '/tools/calculators' },
+    { id: 'productivity', label: 'productivity', routeKey: '/tools/productivity' },
+    { id: 'video', label: 'video', routeKey: '/tools/video' },
+    { id: 'ocr', label: 'ocr', routeKey: '/tools/ocr' },
   ];
 
   const footerTools = [
-    { id: 'image-compressor', label: 'imageCompressor' },
-    { id: 'image-to-webp', label: 'imageToWebp' },
-    { id: 'image-resizer', label: 'imageResizer' },
-    { id: 'bulk-image-converter', label: 'bulkImageConverter' },
-    { id: 'image-studio', label: 'imageStudio' },
-    { id: 'pdf-merger', label: 'pdfMerger' },
-    { id: 'pdf-splitter', label: 'pdfSplitter' },
-    { id: 'pdf-to-word', label: 'pdfToWord' },
-    { id: 'word-to-pdf', label: 'wordToPdf' },
-    { id: 'video-to-link', label: 'videoToLink' },
-    { id: 'video-to-mp3', label: 'videoToMp3' },
-    { id: 'image-ocr', label: 'imageOcr' },
-    { id: 'word-counter', label: 'wordCounter' },
-    { id: 'json-formatter', label: 'jsonFormatter' },
-    { id: 'qr-code-generator', label: 'qrCodeGenerator' },
-    { id: 'password-generator', label: 'passwordGenerator' },
-    { id: 'percentage-calculator', label: 'percentageCalculator' },
+    { id: 'image-compressor', label: 'imageCompressor', routeKey: '/image-compressor' },
+    { id: 'image-to-webp', label: 'imageToWebp', routeKey: '/image-to-webp' },
+    { id: 'image-resizer', label: 'imageResizer', routeKey: '/image-resizer' },
+    { id: 'bulk-image-converter', label: 'bulkImageConverter', routeKey: '/bulk-image-converter' },
+    { id: 'image-studio', label: 'imageStudio', routeKey: '/image-studio' },
+    { id: 'pdf-merger', label: 'pdfMerger', routeKey: '/pdf-merger' },
+    { id: 'pdf-splitter', label: 'pdfSplitter', routeKey: '/pdf-splitter' },
+    { id: 'pdf-to-word', label: 'pdfToWord', routeKey: '/pdf-to-word' },
+    { id: 'word-to-pdf', label: 'wordToPdf', routeKey: '/word-to-pdf' },
+    { id: 'video-to-link', label: 'videoToLink', routeKey: '/video-to-link' },
+    { id: 'video-to-mp3', label: 'videoToMp3', routeKey: '/video-to-mp3' },
+    { id: 'image-ocr', label: 'imageOcr', routeKey: '/image-ocr' },
+    { id: 'word-counter', label: 'wordCounter', routeKey: '/word-counter' },
+    { id: 'json-formatter', label: 'jsonFormatter', routeKey: '/json-formatter' },
+    { id: 'qr-code-generator', label: 'qrCodeGenerator', routeKey: '/qr-code-generator' },
+    { id: 'password-generator', label: 'passwordGenerator', routeKey: '/password-generator' },
+    { id: 'percentage-calculator', label: 'percentageCalculator', routeKey: '/percentage-calculator' },
   ];
 
   return (
@@ -87,10 +87,10 @@ export function Footer() {
               <div>
                 <h3 className="text-sm font-semibold text-foreground">{t('product')}</h3>
                 <ul className="mt-4 space-y-3">
-                  <li><Link href="/tools" className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('tools')}</Link></li>
-                  <li><Link href="/image-studio" className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('imageStudio')}</Link></li>
-                  <li><Link href="/categories" className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('categories')}</Link></li>
-                  <li><Link href="/search" className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('search') || 'Search'}</Link></li>
+                  <li><Link href={"/tools" as any} className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('tools')}</Link></li>
+                  <li><Link href={"/image-studio" as any} className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('imageStudio')}</Link></li>
+                  <li><Link href={"/categories" as any} className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('categories')}</Link></li>
+                  <li><Link href={"/search" as any} className="text-sm text-foreground-muted hover:text-brand-600 transition-colors">{t('search') || 'Search'}</Link></li>
                 </ul>
               </div>
               <div>
@@ -99,7 +99,7 @@ export function Footer() {
                   {allCategories.map(cat => (
                     <li key={cat.id}>
                       <Link
-                        href={`/tools/${cat.id}` as `/tools/image` | `/tools/pdf` | `/tools/text` | `/tools/developer` | `/tools/calculators` | `/tools/productivity` | `/tools/video` | `/tools/ocr`}
+                        href={cat.routeKey as any}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors capitalize"
                       >
                         {tRoot(`categories.${cat.id}.title`) || cat.label}
@@ -117,7 +117,7 @@ export function Footer() {
                   {footerTools.slice(0, 6).map(tool => (
                     <li key={tool.id}>
                       <Link
-                        href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
+                        href={tool.routeKey as any}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
                         {tRoot(`${tool.label}.title`) || tool.label}
@@ -132,7 +132,7 @@ export function Footer() {
                   {footerTools.slice(6, 12).map(tool => (
                     <li key={tool.id}>
                       <Link
-                        href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
+                        href={tool.routeKey as any}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
                         {tRoot(`${tool.label}.title`) || tool.label}
@@ -147,7 +147,7 @@ export function Footer() {
                   {footerTools.slice(12).map(tool => (
                     <li key={tool.id}>
                       <Link
-                        href={`/${tool.id}` as `/image-compressor` | `/image-to-webp` | `/image-resizer` | `/bulk-image-converter` | `/image-studio` | `/pdf-merger` | `/pdf-splitter` | `/pdf-to-word` | `/word-to-pdf` | `/video-to-link` | `/video-to-mp3` | `/image-ocr` | `/word-counter` | `/json-formatter` | `/qr-code-generator` | `/password-generator` | `/percentage-calculator`}
+                        href={tool.routeKey as any}
                         className="text-sm text-foreground-muted hover:text-brand-600 transition-colors"
                       >
                         {tRoot(`${tool.label}.title`) || tool.label}
@@ -164,9 +164,9 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-center md:text-left text-sm text-foreground-muted">{t('copyright')}</p>
             <div className="flex items-center gap-6 text-sm text-foreground-muted">
-              <Link href="/privacy" className="hover:text-brand-600 transition-colors">{t('privacy')}</Link>
-              <Link href="/cookies" className="hover:text-brand-600 transition-colors">{t('cookies')}</Link>
-              <Link href="/terms" className="hover:text-brand-600 transition-colors">{t('terms')}</Link>
+              <Link href={"/privacy" as any} className="hover:text-brand-600 transition-colors">{t('privacy')}</Link>
+              <Link href={"/cookies" as any} className="hover:text-brand-600 transition-colors">{t('cookies')}</Link>
+              <Link href={"/terms" as any} className="hover:text-brand-600 transition-colors">{t('terms')}</Link>
             </div>
           </div>
         </div>
